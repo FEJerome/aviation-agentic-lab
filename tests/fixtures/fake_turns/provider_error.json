@@ -1,0 +1,5 @@
+{
+  "turns": [
+    {"type": "error", "kind": "timeout", "message": "scripted timeout"}
+  ]
+}

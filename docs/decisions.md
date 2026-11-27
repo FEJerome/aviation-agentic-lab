@@ -77,3 +77,39 @@ This log preserves confirmed decisions, their rationale, rejected alternatives, 
 **Decision:** Engineering canon lives in `aviation-agentic-lab`; private task orchestration lives in the separate planning system. Public repository documentation uses one canonical language: English.
 **Why:** This avoids temporary-document migration, mixed public/private state, and bilingual drift while keeping implementation sessions close to their code and specifications.
 **Revisit:** Only if the document map becomes too heavy for a new planning or implementation session to restore accurately.
+
+## D011 — Local dependency mechanism for M1
+
+**Date:** 2026-11-27
+**Decision:** Use the standard-library `venv` and `pip` inside the worktree, with `pyproject.toml` and an exact `requirements.lock`. Do not add `requirements.txt` or install `uv` for M1.
+**Why:** `uv` is not installed locally, and the architecture permits a locally verified fallback. The lock records exact versions and is the installation source for the experiment environment.
+**Rejected:** A duplicate dependency file, a global installation, or installing a new tool solely to match a stated preference.
+**Consequence:** Reproducibility is exact-version-level rather than hash-pinned; Python version and platform are recorded with the lock. This limitation is reported rather than hidden.
+**Revisit:** If `uv` becomes available, or if hash-pinned cross-platform reproduction is required.
+
+## D012 — Corpus license and byte preservation
+
+**Date:** 2026-11-27
+**Decision:** Copy the three synthetic quickstart documents and the upstream MIT `LICENSE` verbatim from commit `daf1229bebb9384b71a4fa7c30e6e7383bcd81ee`. Keep `LICENSE`, `PROVENANCE.md`, `manifest.json`, and a `data/corpus/** -text` rule in `.gitattributes`.
+**Why:** MIT requires the copyright and permission notice to travel with substantial copies; the corpus hashes are part of the evidence contract. Windows `core.autocrlf=true` would otherwise rewrite the bytes.
+**Rejected:** A one-line “MIT” note without the full notice, or reading beyond the allowed corpus and license files.
+**Consequence:** The upstream license applies to the copied corpus files, not to the Aviation Agentic Lab project as a whole. Corpus bytes and hashes are verified before use.
+**Revisit:** If the upstream license, pinned commit, or corpus files change.
+
+## D013 — Behavior-based M1 evaluation
+
+**Date:** 2026-11-27
+**Decision:** Label PY-M1-001 by final behavior rather than by the response `kind`. Explicit missing hour interval with no supplied threshold is `correct_abstention` for both `answer` and `abstain`; supported related information plus explicit missing is also correct; generic or ambiguous behavior is `needs_review`; an unsupported interval is `unsupported_answer`; clearly negated example thresholds are not treated as supplied.
+**Why:** A structurally valid `answer` can be a semantic abstention, and a guardrail `PASS` is not answer quality.
+**Rejected:** Mechanical `kind`-based pass/fail and upgrading a generic guardrail fallback to correct.
+**Consequence:** Citation validity and evidence relevance are recorded separately. A generic guardrail fallback is `needs_review` with `unsupported_answer_prevented=true` unless it explicitly states the missing interval.
+**Revisit:** After M2 case review identifies new acceptable behaviors or evaluator disagreements.
+
+## D014 — Real-run boundary for M1
+
+**Date:** 2026-11-27
+**Decision:** Real runs use the fixed OpenAI-compatible endpoint `https://api.deepseek.com` and model `deepseek-flash`, a local-only preflight with no `GET /models`, an explicit run order, the versioned official price table, and pair caps of eight agent calls, 40k tokens, and USD 0.05 estimated cost. The owner-declared CNY ceiling remains private and is not converted with a guessed exchange rate.
+**Why:** This prevents autonomous provider/model switching, accidental paid calls, and pricing assumptions that would contaminate the evidence.
+**Rejected:** Ad-hoc provider selection, network preflight, FX-rate guessing, or repeated sampling until a favorable result appears.
+**Consequence:** Missing price source/tier or an unverified holiday calendar blocks real preflight. Real off/on remains frozen until an explicit order. Implementation-executed pairs are labeled separately from maintainer runs and do not alone complete M1.
+**Revisit:** When the endpoint, model, pricing policy, or budget boundary changes.

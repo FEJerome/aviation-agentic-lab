@@ -1,0 +1,13 @@
+{
+  "turns": [
+    {"type": "tool_call", "tool": "read_section", "arguments": {"section_id": "sample-engine-oil-check#s3"}},
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The manual describes a 10-minute oil level check and a top-up procedure.",
+        "evidence_ids": ["sample-engine-oil-check#s3"]
+      }
+    }
+  ]
+}

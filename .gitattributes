@@ -1,0 +1,3 @@
+# Preserve exact bytes for the synthetic corpus and upstream license.
+# The SHA-256 values in data/corpus/manifest.json are part of the evidence contract.
+data/corpus/** -text

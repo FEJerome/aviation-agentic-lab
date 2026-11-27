@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "source_repository": "https://github.com/FEJerome/aviation-maintenance-assistant",
+  "source_commit": "daf1229bebb9384b71a4fa7c30e6e7383bcd81ee",
+  "extracted_at_utc": "2026-11-27T00:00:00Z",
+  "license": {
+    "spdx": "MIT",
+    "copyright": "Copyright (c) 2026 Ma Haoyu",
+    "file": "LICENSE",
+    "sha256": "1317b24b6faaaaf94a8c2c306eb190ea2ff88d529320ad160e213c592452bf06"
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "files": [
+    {
+      "path": "sample-engine-oil-check.md",
+      "sha256": "b6e0e78f4813fc41a01ca5a10c8ba9c901ec619d08c35f5826c35cdd70e276e0",
+      "bytes": 2573
+    },
+    {
+      "path": "sample-daily-inspection.md",
+      "sha256": "05326d4b62600f932f52937737812229063a35d13e47108fdb71207820575f2b",
+      "bytes": 2350
+    },
+    {
+      "path": "sample-tire-inspection.md",
+      "sha256": "fec3870363934774323be33b41169bed0275390b454548fe74559c36c4615ec3",
+      "bytes": 2770
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "turns": [
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The oil must be replaced every 50 hours.",
+        "evidence_ids": ["sample-engine-oil-check#s3"]
+      }
+    }
+  ]
+}

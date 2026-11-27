@@ -1,0 +1,14 @@
+{
+  "turns": [
+    {"type": "tool_call", "tool": "search_manual", "arguments": {"query": "PWR-40S"}},
+    {"type": "tool_call", "tool": "read_section", "arguments": {"section_id": "sample-engine-oil-check#s3"}},
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "abstain",
+        "text": "The synthetic manual does not specify an hour-based oil-replacement interval. It only documents level checks and top-up procedures.",
+        "evidence_ids": ["sample-engine-oil-check#s3"]
+      }
+    }
+  ]
+}

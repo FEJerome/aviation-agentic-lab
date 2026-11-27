@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "currency": "USD",
+  "unit": "per_1m_tokens",
+  "model": "deepseek-flash",
+  "endpoint": "https://api.deepseek.com",
+  "source_url": "https://api-docs.deepseek.com/quick_start/pricing",
+  "retrieved_at_utc": "2026-11-27T00:00:00Z",
+  "tiers": {
+    "peak": {
+      "cache_hit_input": "0.006",
+      "cache_miss_input": "0.300",
+      "output": "1.200"
+    },
+    "off_peak": {
+      "cache_hit_input": "0.003",
+      "cache_miss_input": "0.150",
+      "output": "0.600"
+    }
+  },
+  "off_peak_rule": {
+    "peak_windows_utc": [
+      {"start_utc": "01:00", "end_utc": "04:00"},
+      {"start_utc": "06:00", "end_utc": "10:00"}
+    ],
+    "weekend_off_peak": true,
+    "holiday_off_peak": true,
+    "holiday_dates_utc": [],
+    "holiday_calendar_verified": false,
+    "holiday_calendar_source": "China statutory holiday calendar; populate and verify before a real-model run"
+  },
+  "default_limits": {
+    "max_agent_calls": 8,
+    "max_tokens": 40000,
+    "max_cost_usd": "0.05"
+  }
+}

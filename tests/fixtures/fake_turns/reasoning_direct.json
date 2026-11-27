@@ -1,0 +1,13 @@
+{
+  "turns": [
+    {
+      "type": "draft",
+      "reasoning_content": "hidden reasoning sentinel must never be persisted",
+      "draft": {
+        "kind": "abstain",
+        "text": "The synthetic manual does not specify an hour-based oil-replacement interval.",
+        "evidence_ids": ["sample-engine-oil-check#s3"]
+      }
+    }
+  ]
+}

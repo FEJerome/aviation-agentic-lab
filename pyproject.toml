@@ -1,0 +1,23 @@
+[project]
+name = "aviation-agentic-lab"
+version = "0.1.0"
+description = "Observable, evaluable, guardrailed agentic vertical slice for synthetic aviation-maintenance QA."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "openai==3.60.0",
+    "langfuse==5.2.0",
+    "pydantic==2.12.5",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.0.2",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-m 'not real'"
+markers = [
+    "real: requires explicit real-model authorization and is never run by default",
+]

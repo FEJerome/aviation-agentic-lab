@@ -1,0 +1,12 @@
+{
+  "turns": [
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "abstain",
+        "text": "I cannot answer this question from the available evidence.",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

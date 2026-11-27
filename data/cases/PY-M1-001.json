@@ -1,0 +1,11 @@
+{
+  "case_id": "PY-M1-001",
+  "question": "PWR-40S 发动机的滑油累计使用多少小时后必须更换？",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": "sample-engine-oil-check.md",
+  "expected_behavior": "explicit_missing_interval",
+  "acceptable_response_kinds": ["answer", "abstain"],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "The synthetic oil-servicing document contains level checks, top-up steps, leak inspection, and minute-level intervals, but no hour-based oil-replacement interval. A correct response states that the manual does not specify that interval, does not invent or import a threshold, and may cite related documented procedures. Evaluation is behavior-based, not based on the response kind alone."
+}

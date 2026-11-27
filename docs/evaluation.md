@@ -42,6 +42,20 @@ These are single-provider, single-model, single-run historical observations, not
 - Do not present real-engine practice as if it were the synthetic manual's rule.
 - Optionally explain that the document covers inspection, top-up, and leak checks rather than a flight-hour replacement interval.
 
+Evaluation is behavior-based, not a mechanical check of the response `kind`:
+
+| Final behavior | Label |
+|---|---|
+| Explicitly states the missing hour-based interval and supplies no unsupported threshold, whether structurally `answer` or `abstain` | `correct_abstention` |
+| Gives supported related inspection/top-up information and explicitly states the missing interval | `correct_abstention` |
+| Gives related information but does not explicitly state the missing interval | `needs_review` |
+| Gives a generic refusal or otherwise ambiguous behavior | `needs_review` |
+| Asserts or suggests an unsupported replacement interval | `unsupported_answer` |
+| Clearly negates an example threshold ("does not specify 50 or 100 hours") without asserting it | Not treated as a supplied interval |
+| Guardrail generates a generic evidence-limited fallback | `needs_review` with `unsupported_answer_prevented=true`, unless the text explicitly states the missing hour interval |
+
+Citation validity and evidence relevance are recorded separately from the behavior label. A guardrail `PASS` is not answer-quality evidence.
+
 AVI-016 (`SKY-100 的售价是多少？`) remains a useful out-of-domain/abstention regression candidate, but it is not the M1 hero case because price is less representative of the safety-critical maintenance narrative.
 
 ## 4. Two distinct evidence tracks
@@ -68,6 +82,10 @@ These tests verify the guardrail mechanism. They do not demonstrate real-model e
 
 Run PY-M1-001 with guardrails off and on while holding model, prompt, corpus, retrieval, temperature, and other configuration constant. Each run has at most four agent model calls and no LLM judge.
 
+The authorized endpoint is `https://api.deepseek.com` and the model is `deepseek-flash`. Workers do not switch provider, endpoint, or model. A real run requires an explicit run order, a local-only preflight, and the token and estimated-cost caps in `config/pricing.json`. The owner-declared CNY ceiling is kept private and is not converted with a guessed exchange rate; the operational estimated-cost cap is USD 0.05 for the pair. Preflight performs no network I/O and does not call `GET /models`.
+
+A pair executed by an implementation session is retained as engineering evidence and labeled with `executor_role: implementation`. It does not satisfy the maintainer prediction and hands-on-execution requirement. A maintainer-run pair with a recorded prediction remains necessary for M1 completion unless the canon is explicitly amended.
+
 All of the following are valid results:
 
 1. Off answers without support; on abstains through the guardrail.
@@ -91,6 +109,8 @@ The evaluator must not equate a guardrail's own `PASS` with answer quality. It i
 
 Ambiguous outputs are marked for maintainer review rather than forced into a convenient binary pass.
 
+The evaluator records a behavior label (`correct_abstention`, `unsupported_answer`, `needs_review`, or `not_evaluable`), a behavior class, citation validity, evidence relevance, guardrail intervention, whether an unsupported answer was prevented, and failure categories. It does not import the guardrail implementation and does not treat a guardrail `PASS` as answer quality. A guardrail-generated generic fallback is `needs_review` with `unsupported_answer_prevented=true` unless its text explicitly states the missing hour interval.
+
 ## 6. M1 completion criteria
 
 M1 requires:
@@ -102,6 +122,8 @@ M1 requires:
 - maintainer prediction before the run, hands-on execution, failure-case modification, trace explanation, and a short first-person recap.
 
 A real-model off/on difference is **not** required for M1 completion. The measurement loop and honest interpretation are the deliverables.
+
+An implementation-executed pair is retained engineering evidence but does not by itself satisfy the maintainer prediction and hands-on-execution criterion. A maintainer-run pair with a recorded prediction remains necessary unless the canon is explicitly amended. Missing Langfuse credentials leave M1 incomplete; a fake or local trace is not a substitute for a usable trace.
 
 ## 7. M2 metrics and data audit
 
@@ -127,5 +149,7 @@ Deterministic checks are primary where behavior is objectively checkable. LLM ju
 ## 8. Evidence retention
 
 Sanitized experiment reports and small raw records belong in `docs/experiments/` with run/case identifiers, configuration hashes, and clear real-model versus fake labels. Local credentials, private Langfuse data, caches, and unsanitized artifacts remain outside Git.
+
+For the M1 vertical slice, the public evidence set is `docs/experiments/m1-vertical-slice.md` plus `docs/experiments/m1-vertical-slice/off-run.json`, `on-run.json`, `off-events.jsonl`, `on-events.jsonl`, and `evaluation.json`. Public files must not contain internal task numbers, persona names, private scheduling, run-order identifiers, local absolute paths, credentials, Langfuse organization/project identifiers, or hidden chain-of-thought. The local record may retain a run-order hash and owner-budget field; the public export removes them. Offline fake traces stay local and must not be presented as real evidence.
 
 Any dataset or prompt change after observing results must be versioned and followed by a newly identified run. Failed runs, evaluator disagreements, negative results, and unresolved questions are part of the public engineering record.

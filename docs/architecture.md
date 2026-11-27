@@ -1,6 +1,6 @@
 # M1 Architecture
 
-**Status:** Approved for documentation bootstrap. Implementation requires a separate task authorization.
+**Status:** Implementation authorized for the M1 vertical slice on 2026-11-27. Real-model runs remain gated by an explicit order.
 
 ## 1. Vertical-slice boundary
 
@@ -21,6 +21,8 @@ M1 includes:
 - Langfuse and local evidence records;
 - deterministic offline fault injection and one paired real-model run;
 - maintainer prediction, execution, and explanation.
+
+The real pair remains frozen until an explicit order. An implementation-executed pair is retained engineering evidence and is labeled separately; the maintainer prediction and hands-on run remain required for M1 completion unless the canon is explicitly amended.
 
 M1 excludes full golden-set runs, LLM judging, vector databases, multi-turn memory, multi-agent orchestration, automatic repair loops, Web UI, MCP, asynchronous jobs, Java environment restoration, and production deployment.
 
@@ -66,6 +68,7 @@ The agent is not required to follow a fixed translate-retrieve-validate-answer p
 - The model decides whether to search, read a section, continue retrieval, answer, or abstain.
 - Maximum step/time budgets are infrastructure controls, not domain-safety guardrails.
 - M1 allows at most four agent model calls per run. Malformed final output fails explicitly rather than entering an unbounded retry loop.
+- Real-model runs require an explicit run order and a local-only preflight. The endpoint and model are fixed by the task configuration; preflight validates them without network I/O and never calls `GET /models`. Token and estimated-cost caps are tracked per run and per pair.
 - The system prompt requires evidence-grounded answers or abstention in both modes; the guardrail is the only intended experimental difference.
 - Model-reported confidence is not used as a calibrated safety signal.
 
@@ -149,7 +152,9 @@ Langfuse is the observation interface, not the sole evidence store. Sanitized lo
 - `pydantic`: structured draft and run-contract validation.
 - `pytest`: deterministic offline tests.
 
-Retrieval initially uses the standard library. `uv` and a lockfile are the preferred reproducibility mechanism, subject to local environment verification. No LangChain, Chroma, FastAPI, Pydantic AI, or similar dependency is part of M1.
+Retrieval initially uses the standard library. M1 uses the standard-library `venv`, `pip`, `pyproject.toml`, and an exact `requirements.lock` generated in the repository-local `.venv`; `uv` is not installed locally and is not used. The lock pins exact versions but not hashes, a cross-platform limitation recorded in the experiment report. Dependencies are installed only in `.venv`, never globally. No LangChain, Chroma, FastAPI, Pydantic AI, or similar dependency is part of M1.
+
+Supporting data includes `data/prompts/m1-v1.txt`, `data/cases/PY-M1-001.json`, `config/pricing.json`, and `.gitattributes` for byte-exact corpus storage. Pricing and budget tracking live in `provider.py`; no ninth runtime module is added.
 
 ## 10. Planned module layout
 
