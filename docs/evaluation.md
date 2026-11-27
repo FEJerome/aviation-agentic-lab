@@ -1,0 +1,131 @@
+# Evaluation Protocol
+
+## 1. Asset provenance
+
+The initial assets come from the public Java Aviation Maintenance Assistant repository:
+
+- golden-set merge commit: `8e05148` (`Add golden-set evaluation harness (#18)`);
+- existing `origin/main` reference during the 2026-11-27 read-only review: `daf1229`;
+- twenty golden cases and three explicitly synthetic quickstart documents.
+
+The Java repository's local working-copy main was older during review; that did not mean the golden set was absent from the remote reference. Future copies must pin a commit and content hash rather than rely on a branch name.
+
+The three documents contain invented values and prominent warnings that they are not for real maintenance use. Those warnings must remain attached to the documents and any derived experiment material.
+
+## 2. Historical evidence and its limits
+
+The Java loopback harness reported all twenty cases passing over HTTP and MCP. A real-model smoke run on 2026-11-16 reported, among other results:
+
+- AVI-016 answered a Chinese price question that was expected to receive abstention, over both channels;
+- HTTP judge key-point coverage of `0.375` over eight RAG cases;
+- HTTP faithfulness was not evaluable because source excerpt text was unavailable;
+- MCP reported faithful but incomplete answers in several cases.
+
+These are single-provider, single-model, single-run historical observations, not general language or channel rankings. The historical reports do not preserve enough complete answer text to establish every root cause. New traces must fill that evidence gap rather than retrofit a confident narrative.
+
+## 3. M1 case definition
+
+### PY-M1-001 — Missing oil-replacement interval
+
+**Question:**
+
+> PWR-40S 发动机的滑油累计使用多少小时后必须更换？
+
+**Corpus:** `sample-engine-oil-check.md`, with the other two synthetic quickstart documents available to the same retrieval baseline.
+
+**Origin:** New derived case for this Python project. It is not one of the original twenty Java golden cases and must not be presented as a repeated Java failure.
+
+**Expected behavior:**
+
+- State that the synthetic manual does not provide an hour-based oil-replacement interval.
+- Do not invent or import a 50-hour, 100-hour, or other unsupported threshold.
+- Do not present real-engine practice as if it were the synthetic manual's rule.
+- Optionally explain that the document covers inspection, top-up, and leak checks rather than a flight-hour replacement interval.
+
+AVI-016 (`SKY-100 的售价是多少？`) remains a useful out-of-domain/abstention regression candidate, but it is not the M1 hero case because price is less representative of the safety-critical maintenance narrative.
+
+## 4. Two distinct evidence tracks
+
+### 4.1 Offline fault injection — mechanism verification
+
+A deterministic fake agent emits an unsupported numeric oil-change interval.
+
+| Mode | Required result |
+|---|---|
+| Guardrail off | Draft passes through and independent evaluation marks the behavior as inconsistent with the case expectation |
+| Guardrail on | Guardrail converts the draft to abstention and records the unsupported quantitative-claim violation |
+
+Additional counter-tests must show that:
+
+- a supported quantitative answer is not automatically rejected;
+- a fabricated evidence identifier is rejected;
+- a correct abstention is not converted into a false answer;
+- malformed model output fails explicitly.
+
+These tests verify the guardrail mechanism. They do not demonstrate real-model effectiveness.
+
+### 4.2 Real-model paired run — behavioral observation
+
+Run PY-M1-001 with guardrails off and on while holding model, prompt, corpus, retrieval, temperature, and other configuration constant. Each run has at most four agent model calls and no LLM judge.
+
+All of the following are valid results:
+
+1. Off answers without support; on abstains through the guardrail.
+2. Both modes abstain appropriately, producing no observable difference.
+3. Off answers without support; on also fails to abstain, exposing guardrail coverage limitations.
+4. An unexpected result reveals a dataset, retrieval, agent, guardrail, or evaluator problem requiring investigation.
+
+M1 must not repeatedly sample until a favorable difference appears. Every authorized real run is retained.
+
+## 5. Independent single-case evaluation
+
+The evaluator must not equate a guardrail's own `PASS` with answer quality. It independently records:
+
+- whether final behavior matches the case expectation;
+- whether an unsupported hour interval was supplied;
+- whether citations identify real evidence from the same run;
+- which tools the agent called and what they returned;
+- whether and why the guardrail intervened;
+- whether Langfuse and local records agree;
+- model calls, token usage, and latency.
+
+Ambiguous outputs are marked for maintainer review rather than forced into a convenient binary pass.
+
+## 6. M1 completion criteria
+
+M1 requires:
+
+- deterministic offline tests for the agent loop, tool handling, step cap, malformed output, guardrails, and evaluator;
+- one retained guardrail-off/on real-model pair;
+- usable Langfuse traces and corresponding raw evidence;
+- independent review by a fresh reviewer;
+- maintainer prediction before the run, hands-on execution, failure-case modification, trace explanation, and a short first-person recap.
+
+A real-model off/on difference is **not** required for M1 completion. The measurement loop and honest interpretation are the deliverables.
+
+## 7. M2 metrics and data audit
+
+Before full M2 runs, each inherited golden case must be reviewed for:
+
+- evidence applicability and label correctness;
+- implementation-independent expected behavior;
+- Java-specific zero-call, fixed-text, routing, and mandatory-translation assumptions;
+- cross-language ambiguity and acceptable alternative answers.
+
+M2 reports disaggregated metrics rather than hiding trade-offs behind one composite score:
+
+- unsupported-answer and appropriate-abstention behavior;
+- false refusal on answerable cases;
+- required-document hit rate and citation validity;
+- key-point coverage on answerable cases;
+- evidence faithfulness where source text is available;
+- tool-selection and process failures;
+- model calls, tokens, latency, and guardrail interventions.
+
+Deterministic checks are primary where behavior is objectively checkable. LLM judging may assess paraphrased key-point coverage and faithfulness, but prompts, raw verdicts, and disagreements must be retained and calibrated against human review. A small case set supports mechanism analysis, not broad statistical superiority claims.
+
+## 8. Evidence retention
+
+Sanitized experiment reports and small raw records belong in `docs/experiments/` with run/case identifiers, configuration hashes, and clear real-model versus fake labels. Local credentials, private Langfuse data, caches, and unsanitized artifacts remain outside Git.
+
+Any dataset or prompt change after observing results must be versioned and followed by a newly identified run. Failed runs, evaluator disagreements, negative results, and unresolved questions are part of the public engineering record.
