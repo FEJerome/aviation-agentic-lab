@@ -27,6 +27,9 @@ htmlcov/
 artifacts/local/
 *.log
 
+# Local-only private token list consumed by tests/test_public_hygiene.py
+tests/fixtures/private_tokens.local.txt
+
 # OS
 .DS_Store
 Thumbs.db
