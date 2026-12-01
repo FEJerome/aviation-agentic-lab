@@ -81,11 +81,52 @@ def test_private_tokens_absent_from_public_tree(repo_root: Path) -> None:
                 assert token not in text, f"private token leaked into {path}"
 
 
-def test_no_real_run_records_are_committed_before_the_real_pair(repo_root: Path) -> None:
-    evidence_dir = repo_root / "docs" / "experiments" / "m1-vertical-slice"
-    for path in evidence_dir.glob("*.json"):
-        payload = json.loads(path.read_text(encoding="utf-8"))
-        assert payload.get("provider") != "real", f"unexpected real run record: {path}"
+# Sanitized real off/on pair evidence (2026-12-01 window), committed per
+# docs/experiments/m1-vertical-slice.md. The guard below is the post-pair form
+# of the original "no real run records before the real pair" check: sanitized
+# real evidence is now expected and must be complete, while unsanitized real
+# evidence must still never enter the public tree.
+REAL_EVIDENCE_DIR = Path("docs") / "experiments" / "m1-vertical-slice"
+EXPECTED_REAL_EVIDENCE = (
+    "off-run.json",
+    "on-run.json",
+    "off-events.jsonl",
+    "on-events.jsonl",
+    "evaluation.json",
+)
+# Raw trace ids, run-order hashes, or reasoning content would appear as
+# string-valued fields; the sanitized export keeps only boolean *_present
+# flags, so a string value under these keys means a sanitization failure.
+UNSANITIZED_FIELD = re.compile(r'"(?:trace_id|run_order[A-Za-z_]*|reasoning)"\s*:\s*"')
+# Private budget fields and Langfuse host names must not appear at all.
+UNSANITIZED_LITERAL = re.compile(r"owner_budget|langfuse\.com", re.IGNORECASE)
+
+
+def test_real_pair_evidence_is_complete_and_sanitized(repo_root: Path) -> None:
+    evidence_dir = repo_root / REAL_EVIDENCE_DIR
+    assert evidence_dir.is_dir(), f"missing real evidence directory: {evidence_dir}"
+    for name in EXPECTED_REAL_EVIDENCE:
+        path = evidence_dir / name
+        assert path.is_file(), f"missing real evidence file: {path}"
+        text = path.read_text(encoding="utf-8")
+        assert _scan(path) == [], f"unsanitized content in {path}"
+        assert UNSANITIZED_FIELD.search(text) is None, (
+            f"raw trace id, run-order hash, or reasoning content in {path}"
+        )
+        assert UNSANITIZED_LITERAL.search(text) is None, (
+            f"private budget or Langfuse host leaked into {path}"
+        )
+    # The committed pair records must be the real off/on runs, not fakes.
+    for mode in ("off", "on"):
+        payload = json.loads(
+            (evidence_dir / f"{mode}-run.json").read_text(encoding="utf-8")
+        )
+        assert payload.get("provider") == "real"
+        assert payload.get("mode") == mode
+    # Any additional committed evidence file must pass the same generic scan.
+    for path in sorted(evidence_dir.glob("*")):
+        if path.is_file() and path.name not in EXPECTED_REAL_EVIDENCE:
+            assert _scan(path) == [], f"unsanitized extra evidence file: {path}"
 
 
 def test_pricing_config_is_public_and_has_no_private_budget(repo_root: Path) -> None:
