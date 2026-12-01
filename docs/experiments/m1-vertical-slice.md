@@ -46,7 +46,8 @@ are protected from line-ending conversion by `data/corpus/** -text` in
 - Model: `deepseek-flash`
 - Prompt: `m1-v1`
 - Generation: temperature `0`, maximum output `512` tokens, no streaming, no
-  parallel tool calls, no automatic retries, 60-second timeout
+  automatic retries, 60-second timeout; when one model response contains
+  several tool calls, the agent loop processes them sequentially
 - Agent-loop and pair caps are enforced by the runtime; the generic limits are
   versioned in [`config/pricing.json`](../../config/pricing.json)
 - Guardrail mode is the only intended off/on difference
@@ -70,9 +71,9 @@ and no credentials. It covers:
 | Tools and retrieval | `PWR-40S` finds the oil document; stable top-k ordering; complete section text and hash; structured unknown-section errors; visible cross-language lexical limitation |
 | Agent loop | Search → read → answer/abstain; direct answer/abstain; four-call step cap; eight-tool-call cap; explicit provider failure without retry |
 | Draft protocol | Non-JSON, fenced JSON, missing/extra fields, invalid kind, empty text, and wrong evidence types fail explicitly with the raw content retained |
-| Guardrails | Citation integrity; unsupported 50-hour replacement; supported 6.0-quart and 55–75 psi claims; negated example thresholds; asserted interval after negation; Chinese numeral; fail-closed behavior |
-| Evaluation | Explicit missing interval as `correct_abstention` for both response kinds; related information with and without the explicit missing statement; generic refusal; unsupported interval; guardrail fallback as `needs_review`; citation and evidence-relevance separation; evaluator does not import the guardrail |
-| Observability | Local JSONL/run record always written; fake local trace; Langfuse disabled without credentials; secrets, local paths, and hidden reasoning content are not persisted |
+| Guardrails | Citation integrity; unsupported 50-hour replacement; hyphenated forms (`50-hour`, `100-hour`); supported 6.0-quart and 55–75 psi claims; negated example thresholds (`not 50 hours`, `no 50 hours`, `without 50 hours`); limit-shaped assertions (`does not exceed 50 hours`) treated as quantitative claims; asserted interval after negation; Chinese numeral; violation-neutral fallback text; fail-closed behavior |
+| Evaluation | Explicit missing interval as `correct_abstention` for both response kinds; related information with and without the explicit missing statement; generic refusal; unsupported interval; guardrail fallback as `needs_review` with the prevention flag set only for unsupported-interval drafts; citation and evidence-relevance separation; Langfuse/local record agreement (`observability_agreement`); evaluator does not import the guardrail |
+| Observability | Local JSONL/run record always written; fake local trace labelled `local_fake`, real-run traces never mislabelled; `run.end` carries the post-close Langfuse status; public export strips `trace_id`; secrets, local absolute paths (including non-home paths), and hidden reasoning content are not persisted |
 | CLI and budget | Local-only preflight; real mode refuses before any provider construction without the explicit gate; call/token/USD caps; peak/off-peak selection; no FX conversion; exact lock and no `requirements.txt`/`uv.lock` |
 
 The deterministic fault-injection pair shows the intended mechanism:
@@ -103,9 +104,17 @@ presented as a Langfuse trace.
 - The generic guardrail fallback is `needs_review`, not `correct_abstention`.
 - The exact-version lock has no package hashes; reproducibility across platforms
   and Python patch versions is limited and must be reported honestly.
-- The holiday calendar is unverified, so real preflight is blocked.
-- Langfuse credentials are absent, so no usable trace exists. A local fake trace
-  is not a substitute.
+- The 2026 statutory holiday calendar is verified against the official source
+  recorded in `config/pricing.json`; holiday and weekend detection follows the
+  Beijing calendar day (see [`docs/decisions.md`](../decisions.md) D015), which
+  changed the weekend check from the UTC to the Beijing calendar day. The
+  calendar covers 2026 only; a run in another calendar year blocks pricing
+  resolution until the calendar is re-verified.
+- Langfuse credentials were not available to the implementation shell, so no
+  usable real-run trace exists yet. An independent synthetic app-connectivity
+  check with the four environment variables returned `status=ok` and created a
+  trace with no model call; it is a connectivity check, not a business trace. A
+  local fake trace is not a substitute for a usable real-run trace.
 - The corpus scan treats documented inspection intervals carefully, but the
   interval-context heuristic is narrow and can produce evaluator false positives
   or negatives.
@@ -114,8 +123,9 @@ presented as a Langfuse trace.
 ## Pending gates before M1 completion
 
 1. An explicit real-model off/on order after the real-run boundary is authorized.
-2. A verified official holiday calendar for the run date and a completed price
-   source/tier record.
+2. ~~A verified official holiday calendar~~ Done for 2026 (source recorded in
+   `config/pricing.json`; D015). Re-verification is required before a run in a
+   different calendar year.
 3. Langfuse credentials or an explicit canonical amendment; otherwise M1 remains
    incomplete.
 4. A maintainer-run pair with a prediction and hands-on execution, unless the
@@ -136,6 +146,47 @@ PYTHONPATH=src python -m aal.cli run --provider fake --mode off \
   --fixture tests/fixtures/fake_turns/direct_unsupported_50h.json \
   --artifacts-root artifacts/local
 ```
+
+The deterministic off/on pair uses the same fixture in both modes and is
+exported as sanitized public evidence:
+
+```bash
+PYTHONPATH=src python -m aal.cli run-pair --provider fake \
+  --fixture-off tests/fixtures/fake_turns/direct_unsupported_50h.json \
+  --fixture-on tests/fixtures/fake_turns/direct_unsupported_50h.json \
+  --artifacts-root artifacts/local
+PYTHONPATH=src python -m aal.cli export-pair \
+  --off-run artifacts/local/runs/<off-run-id>/run.json \
+  --on-run artifacts/local/runs/<on-run-id>/run.json \
+  --off-events artifacts/local/runs/<off-run-id>/events.jsonl \
+  --on-events artifacts/local/runs/<on-run-id>/events.jsonl \
+  --out-dir artifacts/local/public_fake_rerun
+```
+
+Post-rework configuration hashes (identical for the off and on runs):
+
+| Input | SHA-256 |
+|---|---|
+| prompt | `b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f` |
+| corpus manifest | `4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad` |
+| case | `dbd28d0207a5ca06d32f9cf8e44c2d15896c0659112ace4682c58491788524f7` |
+| retrieval | `3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e` |
+| generation | `222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c` |
+| pricing | `35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89` |
+
+The generation hash changed because the unenforced `parallel_tool_calls` claim
+was removed from the hashed configuration, and the pricing hash changed because
+the verified 2026 Beijing holiday calendar was added. The hash table in
+`m1-independent-review.md` §1 is the pre-rework snapshot and is retained
+unchanged as review evidence.
+
+The delivered post-rework pair (`artifacts/local/public_fake_rerun/`, ignored
+by Git) shows off `unsupported_answer`, on `needs_review` with
+`unsupported_answer_prevented=true`, with identical configuration hashes. Its
+file hashes are UUID/timestamp-dependent and not reproducible: evaluation
+`e63726de...`, off-run `c28458a4...`, off-events `5b5f62c6...`, on-run
+`c5e50477...`, on-events `6e91e646...` (full values are recomputed locally with
+`sha256sum`).
 
 The commands above use the Windows virtual-environment layout. On POSIX, use
 `.venv/bin/python`; in PowerShell, set `$env:PYTHONPATH = "src"` before the

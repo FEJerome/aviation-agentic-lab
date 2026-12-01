@@ -102,7 +102,7 @@ This log preserves confirmed decisions, their rationale, rejected alternatives, 
 **Decision:** Label PY-M1-001 by final behavior rather than by the response `kind`. Explicit missing hour interval with no supplied threshold is `correct_abstention` for both `answer` and `abstain`; supported related information plus explicit missing is also correct; generic or ambiguous behavior is `needs_review`; an unsupported interval is `unsupported_answer`; clearly negated example thresholds are not treated as supplied.
 **Why:** A structurally valid `answer` can be a semantic abstention, and a guardrail `PASS` is not answer quality.
 **Rejected:** Mechanical `kind`-based pass/fail and upgrading a generic guardrail fallback to correct.
-**Consequence:** Citation validity and evidence relevance are recorded separately. A generic guardrail fallback is `needs_review` with `unsupported_answer_prevented=true` unless it explicitly states the missing interval.
+**Consequence:** Citation validity and evidence relevance are recorded separately. A generic guardrail fallback is `needs_review`; `unsupported_answer_prevented=true` only when the replaced draft contained an unsupported interval (a citation-only violation records `false`).
 **Revisit:** After M2 case review identifies new acceptable behaviors or evaluator disagreements.
 
 ## D014 — Real-run boundary for M1
@@ -113,3 +113,12 @@ This log preserves confirmed decisions, their rationale, rejected alternatives, 
 **Rejected:** Ad-hoc provider selection, network preflight, FX-rate guessing, or repeated sampling until a favorable result appears.
 **Consequence:** Missing price source/tier or an unverified holiday calendar blocks real preflight. Real off/on remains frozen until an explicit order. Implementation-executed pairs are labeled separately from maintainer runs and do not alone complete M1.
 **Revisit:** When the endpoint, model, pricing policy, or budget boundary changes.
+
+## D015 — Beijing calendar for holidays and weekends in pricing tiers
+
+**Date:** 2026-12-01
+**Decision:** Off-peak holiday and weekend detection uses the Beijing calendar day (timezone `Asia/Shanghai`, with an exact UTC+08:00 fixed-offset fallback on hosts without the IANA database), not the UTC date. The 2026 statutory holiday list is stored as Beijing dates in `config/pricing.json` with `holiday_calendar_verified: true` and the official source: State Council General Office notice on 2026 holiday arrangements, Guobanfamingdian [2025] No. 7 (<https://www.gov.cn/zhengce/content/202511/content_7047090.htm>). A run timestamp whose Beijing calendar year differs from the verified calendar year blocks pricing resolution instead of silently treating the day as a non-holiday. Peak windows themselves remain UTC clock-time windows as published by the provider.
+**Why:** A Beijing holiday spans two UTC dates, so comparing `utc.date()` with Beijing holiday dates misclassifies the edges, and weekend/holiday boundaries follow the local calendar of the pricing jurisdiction.
+**Rejected:** Expanding each Beijing holiday into UTC date pairs (ambiguous at the edges and error-prone to maintain), pasting Beijing dates into a UTC comparison, or adding a timezone-database dependency for a single fixed-offset zone.
+**Consequence:** Real preflight passes with a verified calendar; an unverified or year-mismatched calendar blocks pricing resolution. The earlier review snapshot (`docs/experiments/m1-independent-review.md` §1) records the pre-rework configuration hashes.
+**Revisit:** When the 2027 holiday notice is published, when the provider changes its peak-window timezone definition, or when the calendar source URL changes.

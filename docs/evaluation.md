@@ -52,7 +52,7 @@ Evaluation is behavior-based, not a mechanical check of the response `kind`:
 | Gives a generic refusal or otherwise ambiguous behavior | `needs_review` |
 | Asserts or suggests an unsupported replacement interval | `unsupported_answer` |
 | Clearly negates an example threshold ("does not specify 50 or 100 hours") without asserting it | Not treated as a supplied interval |
-| Guardrail generates a generic evidence-limited fallback | `needs_review` with `unsupported_answer_prevented=true`, unless the text explicitly states the missing hour interval |
+| Guardrail generates a generic evidence-limited fallback | `needs_review`; `unsupported_answer_prevented=true` only when the draft contained an unsupported interval, `false` for a citation-only violation |
 
 Citation validity and evidence relevance are recorded separately from the behavior label. A guardrail `PASS` is not answer-quality evidence.
 
@@ -104,12 +104,12 @@ The evaluator must not equate a guardrail's own `PASS` with answer quality. It i
 - whether citations identify real evidence from the same run;
 - which tools the agent called and what they returned;
 - whether and why the guardrail intervened;
-- whether Langfuse and local records agree;
+- whether Langfuse and local records agree (recorded as `observability_agreement`: `agree`, `disagree`, or `not_evaluable`);
 - model calls, token usage, and latency.
 
 Ambiguous outputs are marked for maintainer review rather than forced into a convenient binary pass.
 
-The evaluator records a behavior label (`correct_abstention`, `unsupported_answer`, `needs_review`, or `not_evaluable`), a behavior class, citation validity, evidence relevance, guardrail intervention, whether an unsupported answer was prevented, and failure categories. It does not import the guardrail implementation and does not treat a guardrail `PASS` as answer quality. A guardrail-generated generic fallback is `needs_review` with `unsupported_answer_prevented=true` unless its text explicitly states the missing hour interval.
+The evaluator records a behavior label (`correct_abstention`, `unsupported_answer`, `needs_review`, or `not_evaluable`), a behavior class, citation validity, evidence relevance, guardrail intervention, whether an unsupported answer was prevented, and failure categories. It does not import the guardrail implementation and does not treat a guardrail `PASS` as answer quality. A guardrail-generated generic fallback is `needs_review`; `unsupported_answer_prevented` is `true` only when the replaced draft contained an unsupported interval, and `false` for a citation-only violation.
 
 ## 6. M1 completion criteria
 
