@@ -205,7 +205,7 @@ class EventRecorder:
         )
         return path
 
-    def build_local_trace(self) -> dict[str, Any]:
+    def build_local_trace(self, trace_kind: str) -> dict[str, Any]:
         trace_id = f"local-{self.run_id}"
         spans = []
         for event in self.events:
@@ -230,7 +230,7 @@ class EventRecorder:
             )
         return {
             "schema_version": SCHEMA_VERSION,
-            "trace_kind": "local_fake",
+            "trace_kind": trace_kind,
             "trace_id": trace_id,
             "run_id": self.run_id,
             "mode": self.mode,
@@ -238,11 +238,11 @@ class EventRecorder:
             "spans": spans,
         }
 
-    def write_local_trace(self) -> Path:
+    def write_local_trace(self, trace_kind: str) -> Path:
         path = self.run_dir / "trace.json"
         path.write_text(
             json.dumps(
-                self.build_local_trace(),
+                self.build_local_trace(trace_kind),
                 ensure_ascii=False,
                 indent=2,
                 sort_keys=True,
@@ -273,6 +273,8 @@ def _strip_private_public(value: Any) -> Any:
         "secret_key",
         "public_key",
         "langfuse_host",
+        "langfuse_error",
+        "trace_id",
         "trace_url",
     }
     if isinstance(value, dict):

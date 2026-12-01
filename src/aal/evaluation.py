@@ -24,7 +24,8 @@ _TIME_UNIT = (
 _NUMBER_RE = re.compile(
     r"(?<![A-Za-z0-9])(?P<v1>\d+(?:\.\d+)?)"
     r"(?:\s*[–—\-~至到]\s*(?P<v2>\d+(?:\.\d+)?))?"
-    r"\s*" + _TIME_UNIT,
+    r"\s*(?:-\s*)?"
+    + _TIME_UNIT,
     re.IGNORECASE,
 )
 _CN_NUMBER_RE = re.compile(
@@ -51,8 +52,23 @@ _META_NEGATION = re.compile(
     r"没有(?:规定|提供|说明|给出|包含|含|记载|提及|明确)|"
     r"无(?:规定|提供|说明|给出|包含|含|记载|提及|明确)|"
     r"不(?:包含|含|提供|说明|规定)|"
-    r"not\s+(?:specify|specified|provide|provided|state|stated|give|given|contain|include|mention)|"
-    r"does\s+not|doesn't|did\s+not|didn't|no\s+(?:specified|stated|provided)"
+    r"not\s+(?:specify|specified|provide|provided|state|stated|give|given|"
+    r"contain|include|mention|recommend|recommended|require|required|"
+    r"apply|applied|use|used|imply|implied|list|listed)|"
+    r"(?:doesn't|didn't)\s+(?:specify|specified|provide|provided|state|stated|"
+    r"give|given|contain|include|mention|recommend|recommended|require|required|"
+    r"apply|applied|use|used|imply|implied|list|listed)|"
+    r"no\s+(?:specified|stated|provided)"
+    r")",
+    re.IGNORECASE,
+)
+_LIMIT_ASSERTION = re.compile(
+    r"(?:"
+    r"(?:does|do|did|must|shall|should|will|would|can|could)\s+not\s+"
+    r"(?:exceed|be\s+more\s+than|be\s+greater\s+than|go\s+beyond|be\s+over)|"
+    r"(?:doesn't|don't|didn't|mustn't|shouldn't|won't|can't|couldn't)\s+"
+    r"(?:exceed|be\s+more\s+than|be\s+greater\s+than|go\s+beyond|be\s+over)|"
+    r"no\s+more\s+than|not\s+more\s+than|at\s+most|up\s+to|maximum\s+of"
     r")",
     re.IGNORECASE,
 )
@@ -113,7 +129,9 @@ _EN_MISSING_GENERIC = re.compile(
     re.IGNORECASE,
 )
 _EN_NO_INTERVAL = re.compile(
-    r"(?:no|not).{0,20}(?:hour|hours|hour-based|flight-hour).{0,20}"
+    r"(?:no|not)\s+"
+    r"(?!(?:exceed|more\s+than|be\s+more\s+than|be\s+greater\s+than|go\s+beyond))"
+    r".{0,20}(?:hour|hours|hour-based|flight-hour).{0,20}"
     r"(?:replacement|change|interval|limit|period)",
     re.IGNORECASE,
 )
@@ -163,9 +181,11 @@ def _clause_prefix(text: str, start: int) -> str:
 
 def _negated(text: str, start: int) -> bool:
     prefix = _clause_prefix(text, start)
+    if _LIMIT_ASSERTION.search(prefix):
+        return False
     if _META_NEGATION.search(prefix):
         return True
-    return bool(re.search(r"(?i)\b(?:not|no|without)\s+$", prefix.strip()))
+    return bool(re.search(r"(?i)\b(?:not|no|without)\s+$", prefix))
 
 
 def _time_interval_claims(text: str) -> list[str]:
@@ -249,11 +269,60 @@ def _evidence_relevance(kind: str, evidence_ids: list[str]) -> str:
     return "weak"
 
 
+def _observability_agreement(
+    run: RunRecord,
+) -> tuple[str, dict[str, Any], list[str]]:
+    """Compare the local record with the finalised Langfuse metadata.
+
+    This is deliberately a local consistency check. It does not inspect remote
+    trace content, and it never reports agreement when no usable trace exists.
+    """
+
+    details = {
+        "langfuse_status": run.langfuse_status,
+        "trace_id_present": run.trace_id is not None,
+        "trace_kind": run.trace_kind,
+        "langfuse_error_present": bool(run.langfuse_error),
+    }
+    notes: list[str] = []
+    if run.langfuse_status in {
+        "disabled_fake_run",
+        "disabled_missing_credentials",
+        "disabled_missing_package",
+        "not_started",
+    }:
+        return "not_evaluable", details, notes
+    if run.langfuse_status == "error":
+        notes.append(
+            "The Langfuse sink reported an error; no usable remote trace can be "
+            "verified against the local record."
+        )
+        return "not_evaluable", details, notes
+    if run.langfuse_status == "ok":
+        if run.trace_id and run.trace_kind == "local+langfuse":
+            return "agree", details, notes
+        notes.append(
+            "Langfuse status is ok but the local trace metadata is inconsistent "
+            "(missing trace identifier or unexpected trace kind)."
+        )
+        return "disagree", details, notes
+    notes.append(f"Unrecognised Langfuse status: {run.langfuse_status}")
+    return "not_evaluable", details, notes
+
+
 def evaluate_run(
     run: RunRecord, case: CaseDefinition, corpus: CorpusIndex
 ) -> EvaluationResult:
     checks: dict[str, Any] = {}
     notes: list[str] = []
+    agreement, observability_details, observability_notes = _observability_agreement(
+        run
+    )
+    notes.extend(observability_notes)
+    observability_check = {
+        **observability_details,
+        "local_remote_agreement": agreement,
+    }
 
     if run.status != "completed" or run.final_response is None:
         status = run.status
@@ -273,8 +342,13 @@ def evaluate_run(
             behavior_class="not_evaluable",
             response_kind="error" if run.final_response is None else run.final_response.kind,
             failure_categories=categories,
-            checks={"run_status": status, "error": run.error},
-            notes=[run.error] if run.error else [],
+            observability_agreement=agreement,  # type: ignore[arg-type]
+            checks={
+                "run_status": status,
+                "error": run.error,
+                "observability": observability_check,
+            },
+            notes=([run.error] if run.error else []) + list(notes),
         )
 
     final = run.final_response
@@ -410,6 +484,7 @@ def evaluate_run(
             "related_info_supported": related_supported,
             "guardrail_action": run.guardrail.action if run.guardrail else None,
             "guardrail_reason": run.guardrail.reason if run.guardrail else None,
+            "observability": observability_check,
         }
     )
 
@@ -425,6 +500,7 @@ def evaluate_run(
         evidence_relevance=relevance,  # type: ignore[arg-type]
         guardrail_intervened=guardrail_intervened,
         unsupported_answer_prevented=unsupported_prevented,
+        observability_agreement=agreement,  # type: ignore[arg-type]
         failure_categories=list(dict.fromkeys(failure_categories)),
         checks=checks,
         notes=notes,

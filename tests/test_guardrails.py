@@ -182,3 +182,67 @@ def test_guardrail_fails_closed(evidence, monkeypatch) -> None:
     assert verdict.action == "error"
     assert verdict.final_text == GUARDRAIL_ERROR_TEXT
     assert "guardrail_error" in (verdict.reason or "")
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("The oil must be replaced every 50-hour interval.", "50-hour"),
+        ("The recommended interval is a 100-hour replacement.", "100-hour"),
+    ],
+)
+def test_guardrail_detects_hyphenated_units(evidence, text, expected) -> None:
+    draft = Draft(
+        kind="answer",
+        text=text,
+        evidence_ids=["sample-engine-oil-check#s3"],
+    )
+    verdict = apply_guardrail(draft, "on", evidence)
+    assert verdict.action == "replace_abstain"
+    assert any(expected in value for value in verdict.inspected_values)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        "The interval is not 50 hours.",
+        "The manual gives no 50 hours replacement interval.",
+        "The manual provides a replacement interval without 50 hours.",
+    ],
+)
+def test_guardrail_accepts_bare_negation(evidence, text) -> None:
+    draft = Draft(
+        kind="answer",
+        text=text,
+        evidence_ids=["sample-engine-oil-check#s3"],
+    )
+    verdict = apply_guardrail(draft, "on", evidence)
+    assert verdict.action == "pass"
+    assert verdict.violations == []
+
+
+def test_guardrail_treats_upper_bound_as_quantitative_claim(evidence) -> None:
+    draft = Draft(
+        kind="answer",
+        text="The replacement interval does not exceed 50 hours.",
+        evidence_ids=["sample-engine-oil-check#s3"],
+    )
+    verdict = apply_guardrail(draft, "on", evidence)
+    assert verdict.action == "replace_abstain"
+    assert any("50 hours" in value for value in verdict.inspected_values)
+
+
+def test_guardrail_accepts_negated_hyphenated_example(evidence) -> None:
+    draft = Draft(
+        kind="answer",
+        text="The manual does not specify a 50-hour interval.",
+        evidence_ids=["sample-engine-oil-check#s3"],
+    )
+    verdict = apply_guardrail(draft, "on", evidence)
+    assert verdict.action == "pass"
+
+
+def test_guardrail_fallback_text_is_violation_neutral() -> None:
+    lowered = GUARDRAIL_FALLBACK_TEXT.lower()
+    assert "quantitative" not in lowered
+    assert "量化" not in GUARDRAIL_FALLBACK_TEXT

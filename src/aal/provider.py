@@ -32,6 +32,7 @@ from .contracts import (
     estimate_cost_for_tokens,
     estimate_cost_usd,
     sanitize_text,
+    timezone_source,
 )
 
 
@@ -506,9 +507,12 @@ def preflight(
             _check(
                 "holiday_calendar_verified",
                 pricing.off_peak_rule.holiday_calendar_verified,
-                "verified"
-                if pricing.off_peak_rule.holiday_calendar_verified
-                else "unverified; populate holiday_dates_utc before a real run",
+                (
+                    "verified via "
+                    + timezone_source(pricing.off_peak_rule.holiday_timezone)
+                    if pricing.off_peak_rule.holiday_calendar_verified
+                    else "unverified; populate holiday_dates_beijing before a real run"
+                ),
             )
         )
         try:

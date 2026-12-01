@@ -6,10 +6,11 @@ import hashlib
 import json
 import os
 import re
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from pathlib import Path
 from typing import Any, Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -85,12 +86,17 @@ _KEY_PATTERNS = (
     re.compile(r"(?<![A-Za-z0-9])sk-lf-[A-Za-z0-9_-]{8,}"),
     re.compile(r"(?i)Bearer\s+[A-Za-z0-9._~+/\-]+=*"),
 )
-_WINDOWS_USER_PATH = re.compile(r"[A-Za-z]:\\Users\\[^\\\s\"']+(?:\\[^\s\"']*)?")
-_POSIX_HOME_PATH = re.compile(r"/(?:home|Users)/[^/\s\"']+(?:/[^\s\"']*)?")
+_WINDOWS_ABS_PATH = re.compile(
+    r"(?i)(?<![A-Za-z0-9])[A-Z]:[\\/](?:[^\\/\s\"'<>|]+[\\/])*[^\\/\s\"'<>|]+"
+)
+_POSIX_ABS_PATH = re.compile(
+    r"(?<![\w:/])/(?:home|Users|root|opt|var|srv|mnt|workspace|projects|private|"
+    r"usr|etc|tmp)(?:/[^\s\"'<>|]*)?"
+)
 
 
 def sanitize_text(text: str, sensitive_values: list[str] | None = None) -> str:
-    """Redact credentials, bearer tokens, and local user paths from text."""
+    """Redact credentials, bearer tokens, and local absolute paths from text."""
 
     if not isinstance(text, str):
         return text
@@ -100,8 +106,8 @@ def sanitize_text(text: str, sensitive_values: list[str] | None = None) -> str:
     for value in sensitive_values or []:
         if value and len(value) >= 8:
             result = result.replace(value, "<redacted>")
-    result = _WINDOWS_USER_PATH.sub("<local-path>", result)
-    result = _POSIX_HOME_PATH.sub("<local-path>", result)
+    result = _WINDOWS_ABS_PATH.sub("<local-path>", result)
+    result = _POSIX_ABS_PATH.sub("<local-path>", result)
     return result
 
 
@@ -268,6 +274,32 @@ class PricingError(Exception):
     """Raised when a pricing tier cannot be determined safely."""
 
 
+def resolve_timezone(name: str) -> Any:
+    """Return a zoneinfo timezone, with an exact fixed-offset fallback.
+
+    China has used UTC+08:00 without daylight saving since 1991. Windows Python
+    installations may not ship the IANA database, so Asia/Shanghai falls back to
+    an exact fixed offset rather than introducing a new dependency.
+    """
+
+    try:
+        return ZoneInfo(name)
+    except ZoneInfoNotFoundError:
+        if name == "Asia/Shanghai":
+            return timezone(timedelta(hours=8), name="Asia/Shanghai")
+        raise PricingError(f"holiday_timezone_unavailable: {name}") from None
+
+
+def timezone_source(name: str = "Asia/Shanghai") -> str:
+    try:
+        ZoneInfo(name)
+    except ZoneInfoNotFoundError:
+        if name == "Asia/Shanghai":
+            return "fixed_utc+08:00"
+        return "unavailable"
+    return "zoneinfo"
+
+
 class PriceRates(StrictModel):
     cache_hit_input: Decimal = Field(ge=0)
     cache_miss_input: Decimal = Field(ge=0)
@@ -294,7 +326,9 @@ class OffPeakRule(StrictModel):
     peak_windows_utc: list[PeakWindow] = Field(default_factory=list)
     weekend_off_peak: bool = True
     holiday_off_peak: bool = True
-    holiday_dates_utc: list[str] = Field(default_factory=list)
+    holiday_dates_beijing: list[str] = Field(default_factory=list)
+    holiday_timezone: str = "Asia/Shanghai"
+    holiday_calendar_year: int | None = None
     holiday_calendar_verified: bool = False
     holiday_calendar_source: str | None = None
 
@@ -305,6 +339,34 @@ class OffPeakRule(StrictModel):
             end = datetime.strptime(window.end_utc, "%H:%M").time()
             if start >= end:
                 raise ValueError("peak windows must not cross midnight")
+        return self
+
+    @model_validator(mode="after")
+    def _validate_calendar(self) -> "OffPeakRule":
+        try:
+            resolve_timezone(self.holiday_timezone)
+        except PricingError as exc:
+            raise ValueError(str(exc)) from exc
+        if not self.holiday_calendar_verified:
+            return self
+        if not self.holiday_calendar_source or "https://" not in self.holiday_calendar_source:
+            raise ValueError(
+                "a verified holiday calendar requires an official HTTPS source"
+            )
+        if self.holiday_calendar_year is None:
+            raise ValueError("a verified holiday calendar requires a calendar year")
+        if not self.holiday_dates_beijing:
+            raise ValueError("a verified holiday calendar requires dates")
+        for value in self.holiday_dates_beijing:
+            try:
+                parsed = datetime.strptime(value, "%Y-%m-%d")
+            except ValueError as exc:
+                raise ValueError(f"invalid holiday date: {value}") from exc
+            if parsed.year != self.holiday_calendar_year:
+                raise ValueError(
+                    f"holiday date {value} is outside calendar year "
+                    f"{self.holiday_calendar_year}"
+                )
         return self
 
 
@@ -353,15 +415,23 @@ class PricingConfig(StrictModel):
             raise PricingError("timestamp must be timezone-aware")
         utc = when.astimezone(timezone.utc)
         rule = self.off_peak_rule
+        beijing = when.astimezone(resolve_timezone(rule.holiday_timezone))
 
-        if rule.weekend_off_peak and utc.weekday() >= 5:
-            return "off_peak"
-        if rule.holiday_off_peak and utc.date().isoformat() in set(
-            rule.holiday_dates_utc
+        if (
+            rule.holiday_off_peak
+            and rule.holiday_calendar_verified
+            and rule.holiday_calendar_year is not None
+            and beijing.year != rule.holiday_calendar_year
         ):
+            raise PricingError("holiday_calendar_year_mismatch")
+        if rule.weekend_off_peak and beijing.weekday() >= 5:
             return "off_peak"
-        if rule.holiday_off_peak and not rule.holiday_calendar_verified:
-            raise PricingError("holiday_calendar_unverified")
+        if rule.holiday_off_peak:
+            if rule.holiday_calendar_verified:
+                if beijing.date().isoformat() in set(rule.holiday_dates_beijing):
+                    return "off_peak"
+            else:
+                raise PricingError("holiday_calendar_unverified")
 
         current = utc.time()
         for window in rule.peak_windows_utc:
@@ -458,6 +528,9 @@ class EvaluationResult(StrictModel):
     ] = "not_applicable"
     guardrail_intervened: bool = False
     unsupported_answer_prevented: bool = False
+    observability_agreement: Literal[
+        "agree", "disagree", "not_evaluable"
+    ] = "not_evaluable"
     failure_categories: list[str] = Field(default_factory=list)
     checks: dict[str, Any] = Field(default_factory=dict)
     notes: list[str] = Field(default_factory=list)
@@ -491,6 +564,7 @@ class RunRecord(StrictModel):
     pricing_tiers: list[str] = Field(default_factory=list)
     pricing_source: str | None = None
     langfuse_status: str = "not_started"
+    langfuse_error: str | None = None
     trace_id: str | None = None
     trace_kind: str = "local_fake"
     evaluation: EvaluationResult | None = None
@@ -533,6 +607,16 @@ def parse_iso_utc(value: str) -> datetime:
     return parsed.astimezone(timezone.utc)
 
 
+GENERATION_CONFIG = {
+    "prompt_version": "m1-v1",
+    "temperature": 0.0,
+    "max_output_tokens": 512,
+    "stream": False,
+    "max_retries": 0,
+    "timeout_s": 60,
+}
+
+
 def build_config_hashes(
     *,
     prompt_text: str,
@@ -546,20 +630,11 @@ def build_config_hashes(
         "heading_boost": 0.75,
         "document_boost": 0.25,
     }
-    generation_config = {
-        "prompt_version": "m1-v1",
-        "temperature": 0.0,
-        "max_output_tokens": 512,
-        "stream": False,
-        "parallel_tool_calls": False,
-        "max_retries": 0,
-        "timeout_s": 60,
-    }
     return {
         "prompt_sha256": sha256_text(normalize_newlines(prompt_text)),
         "corpus_manifest_sha256": corpus_manifest_hash,
         "case_sha256": sha256_canonical(case),
         "retrieval_config_sha256": sha256_canonical(retrieval_config),
-        "generation_config_sha256": sha256_canonical(generation_config),
+        "generation_config_sha256": sha256_canonical(GENERATION_CONFIG),
         "pricing_config_sha256": sha256_canonical(pricing),
     }

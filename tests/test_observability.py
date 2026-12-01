@@ -3,8 +3,10 @@ from __future__ import annotations
 import json
 import sys
 import types
+from pathlib import Path
 
-from aal.cli import export_pair_files
+import aal.cli as cli_module
+from aal.cli import execute_run, export_pair_files
 from aal.observability import (
     EventRecorder,
     LangfuseSink,
@@ -12,6 +14,22 @@ from aal.observability import (
     public_run_payload,
     write_public_evidence,
 )
+from aal.provider import FakeProvider
+from aal.contracts import sanitize_text
+
+FIXTURES = Path(__file__).resolve().parent / "fixtures" / "fake_turns"
+
+
+def _win_abs(*parts: str) -> str:
+    return "D:" + "\\" + "\\".join(parts)
+
+
+def _posix_abs(*parts: str) -> str:
+    return "/" + "/".join(parts)
+
+
+def _fake_key(prefix: str, body: str) -> str:
+    return prefix + body
 
 
 def test_event_recorder_writes_local_evidence(make_run) -> None:
@@ -225,3 +243,144 @@ def test_export_pair_files_writes_public_evaluation(make_run, tmp_path) -> None:
     assert evaluation["synthetic_warning"].startswith("SYNTHETIC SAMPLE")
     for name in ("off-run.json", "on-run.json", "off-events.jsonl", "on-events.jsonl", "evaluation.json"):
         assert (tmp_path / "public" / name).is_file()
+
+
+class _FakeSinkOk:
+    """Fake Langfuse sink that stays healthy through close."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        self.status = "ok"
+        self.trace_id = "trace-real-ok"
+        self.error = None
+
+    def start(self, metadata=None) -> None:
+        return None
+
+    def emit(self, event) -> None:
+        return None
+
+    def close(self) -> None:
+        return None
+
+
+class _FakeSinkCloseFails(_FakeSinkOk):
+    """Fake Langfuse sink whose flush/shutdown fails at close time."""
+
+    def __init__(self, *args, **kwargs) -> None:
+        super().__init__(*args, **kwargs)
+        self.trace_id = "trace-real-fail"
+
+    def close(self) -> None:
+        self.status = "error"
+        self.error = "flush failed"
+
+
+def _execute_real_like(monkeypatch, tmp_path, corpus, case, prompt_text, pricing, limits, sink_cls):
+    monkeypatch.setattr(cli_module, "LangfuseSink", sink_cls)
+    provider = FakeProvider.from_file(FIXTURES / "direct_abstain_explicit.json")
+    provider.name = "real"
+    return execute_run(
+        provider=provider,
+        mode="on",
+        case=case,
+        corpus=corpus,
+        prompt_text=prompt_text,
+        pricing=pricing,
+        limits=limits,
+        artifacts_root=tmp_path / "artifacts",
+        executor_role="implementation",
+        enable_langfuse=True,
+    )
+
+
+def test_real_like_run_trace_is_never_labelled_local_fake(
+    monkeypatch, tmp_path, corpus, case, prompt_text, pricing, limits
+) -> None:
+    executed = _execute_real_like(
+        monkeypatch, tmp_path, corpus, case, prompt_text, pricing, limits, _FakeSinkOk
+    )
+    trace = json.loads(executed.trace_path.read_text(encoding="utf-8"))
+    assert trace["trace_kind"] == "local+langfuse"
+    assert executed.record.trace_kind == "local+langfuse"
+    run_payload = json.loads(executed.run_path.read_text(encoding="utf-8"))
+    assert run_payload["trace_kind"] == "local+langfuse"
+    events = [
+        json.loads(line)
+        for line in executed.events_path.read_text(encoding="utf-8").splitlines()
+    ]
+    assert events[-1]["payload"]["trace_kind"] == "local+langfuse"
+
+
+def test_run_end_reflects_post_close_sink_status(
+    monkeypatch, tmp_path, corpus, case, prompt_text, pricing, limits
+) -> None:
+    executed = _execute_real_like(
+        monkeypatch,
+        tmp_path,
+        corpus,
+        case,
+        prompt_text,
+        pricing,
+        limits,
+        _FakeSinkCloseFails,
+    )
+    assert executed.record.langfuse_status == "error"
+    assert executed.record.langfuse_error == "flush failed"
+    assert executed.record.trace_kind == "local"
+    events = [
+        json.loads(line)
+        for line in executed.events_path.read_text(encoding="utf-8").splitlines()
+    ]
+    run_end = events[-1]
+    assert run_end["type"] == "run.end"
+    assert run_end["payload"]["langfuse_status"] == "error"
+    assert run_end["payload"]["langfuse_error"] == "flush failed"
+    assert run_end["payload"]["trace_kind"] == "local"
+
+
+def test_public_export_strips_non_null_trace_id(make_run, tmp_path) -> None:
+    executed = make_run("direct_abstain_explicit", "on")
+    record = executed.record.model_copy(
+        update={
+            "trace_id": "trace-real-ok",
+            "langfuse_status": "ok",
+            "trace_kind": "local+langfuse",
+        }
+    )
+    payload = public_run_payload(record)
+    assert "trace_id" not in payload
+    assert "trace-real-ok" not in json.dumps(payload, ensure_ascii=False)
+    event = {
+        "type": "run.end",
+        "payload": {"status": "completed", "trace_id": "trace-real-ok"},
+    }
+    public_event = public_event_payload(event)
+    assert "trace-real-ok" not in json.dumps(public_event, ensure_ascii=False)
+    paths = write_public_evidence(record, [event], tmp_path / "public", "off")
+    assert "trace-real-ok" not in paths["run"].read_text(encoding="utf-8")
+    assert "trace-real-ok" not in paths["events"].read_text(encoding="utf-8")
+
+
+def test_sanitize_redacts_non_home_absolute_paths() -> None:
+    win = _win_abs("projects", "repo", "secret.txt")
+    posix = _posix_abs("opt", "service", "config.yml")
+    sentinel = _fake_key("sk-", "sentinel0123456789")
+    text = f"boom at {win} and {posix} with {sentinel}"
+    sanitized = sanitize_text(text)
+    assert win not in sanitized
+    assert posix not in sanitized
+    assert sentinel not in sanitized
+    assert sanitized.count("<local-path>") == 2
+
+
+def test_public_run_payload_redacts_non_home_paths(make_run) -> None:
+    executed = make_run("direct_abstain_explicit", "on")
+    win = _win_abs("projects", "repo", "error.log")
+    posix = _posix_abs("srv", "jobs", "trace.txt")
+    record = executed.record.model_copy(
+        update={"error": f"failed at {win} and {posix}"}
+    )
+    serialized = json.dumps(public_run_payload(record), ensure_ascii=False)
+    assert win not in serialized
+    assert posix not in serialized
+    assert "<local-path>" in serialized

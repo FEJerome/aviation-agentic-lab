@@ -1,0 +1,13 @@
+{
+  "turns": [
+    {"type": "tool_call", "tool": "read_section", "arguments": {"section_id": "sample-engine-oil-check#s3"}},
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The interval is not 50 hours; the manual does not state one.",
+        "evidence_ids": ["sample-engine-oil-check#s3"]
+      }
+    }
+  ]
+}

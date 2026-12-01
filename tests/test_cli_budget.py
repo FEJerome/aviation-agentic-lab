@@ -16,6 +16,7 @@ from aal.contracts import (
     BudgetExceeded,
     CaseDefinition,
     PricingConfig,
+    PricingError,
     Usage,
     estimate_cost_usd,
 )
@@ -51,14 +52,14 @@ def test_preflight_fake_ok(
 
 
 def test_preflight_real_blocks_unverified_holiday(
-    tmp_path, corpus, case, prompt_text, pricing, limits
+    tmp_path, corpus, case, prompt_text, unverified_pricing, limits
 ) -> None:
     report = _preflight(
         "real",
         corpus,
         case,
         prompt_text,
-        pricing,
+        unverified_pricing,
         limits,
         tmp_path,
         run_order="order-1",
@@ -145,6 +146,44 @@ def test_pricing_tiers_and_weekend(verified_pricing: PricingConfig) -> None:
     ) == "off_peak"
 
 
+def test_holiday_calendar_uses_beijing_dates(verified_pricing: PricingConfig) -> None:
+    # 2026-10-01 is a Beijing holiday. At 20:00 UTC on 2026-09-30 it is already
+    # 2026-10-01 04:00 in Beijing, although the UTC date is not in the list.
+    assert verified_pricing.tier_for(
+        datetime(2026, 9, 30, 20, 0, tzinfo=timezone.utc)
+    ) == "off_peak"
+    # A UTC peak-window timestamp on the Beijing holiday is still off-peak.
+    assert verified_pricing.tier_for(
+        datetime(2026, 10, 1, 2, 0, tzinfo=timezone.utc)
+    ) == "off_peak"
+    # 2026-10-08 in Beijing is a normal working Thursday; a UTC peak-window
+    # timestamp must be peak even though it follows the holiday week.
+    assert verified_pricing.tier_for(
+        datetime(2026, 10, 8, 1, 30, tzinfo=timezone.utc)
+    ) == "peak"
+
+
+def test_weekend_follows_beijing_calendar(verified_pricing: PricingConfig) -> None:
+    # 16:30 UTC on Friday 2026-11-27 is already Saturday 00:30 in Beijing.
+    assert verified_pricing.tier_for(
+        datetime(2026, 11, 27, 16, 30, tzinfo=timezone.utc)
+    ) == "off_peak"
+    # Earlier the same UTC day is still a Beijing workday; the 06:00-10:00 UTC
+    # peak window applies.
+    assert verified_pricing.tier_for(
+        datetime(2026, 11, 27, 7, 0, tzinfo=timezone.utc)
+    ) == "peak"
+
+
+def test_holiday_calendar_year_mismatch_blocks(
+    verified_pricing: PricingConfig,
+) -> None:
+    with pytest.raises(PricingError, match="holiday_calendar_year_mismatch"):
+        verified_pricing.tier_for(
+            datetime(2027, 1, 1, 2, 0, tzinfo=timezone.utc)
+        )
+
+
 def test_budget_caps_and_cache_cost(verified_pricing: PricingConfig) -> None:
     usage = Usage(
         prompt_tokens=1000,
@@ -223,7 +262,11 @@ def test_cli_real_gate_refuses_before_provider(monkeypatch) -> None:
     def should_not_run(*args, **kwargs):
         raise AssertionError("real provider must not be constructed")
 
+    def failing_preflight(**kwargs):
+        return SimpleNamespace(ok=False, model_dump=lambda mode="json": {})
+
     monkeypatch.setattr(cli, "_build_provider", should_not_run)
+    monkeypatch.setattr(cli, "preflight", failing_preflight)
     assert main(["run", "--provider", "real", "--mode", "off"]) == 2
     assert (
         main(

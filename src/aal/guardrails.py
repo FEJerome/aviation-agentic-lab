@@ -14,10 +14,9 @@ from .contracts import (
 )
 
 GUARDRAIL_FALLBACK_TEXT = (
-    "无法根据现有证据给出有依据的答案：所引证据不支持草稿中的量化主张，"
-    "因此不提供该数值。 / Unable to provide an evidence-supported answer: "
-    "the cited evidence does not support the draft's quantitative claims, "
-    "so the value is not provided."
+    "无法发布有证据支持的答案：草稿未通过引用与证据支持校验，因此不提供该内容。 / "
+    "No evidence-supported answer is released: the draft did not pass the citation "
+    "and evidence-support checks, so the content is not provided."
 )
 
 GUARDRAIL_ERROR_TEXT = (
@@ -42,7 +41,8 @@ _UNIT_PATTERN = (
 _NUMBER_RE = re.compile(
     r"(?<![A-Za-z0-9])(?P<v1>\d+(?:\.\d+)?)"
     r"(?:\s*[–—\-~至到]\s*(?P<v2>\d+(?:\.\d+)?))?"
-    r"\s*" + _UNIT_PATTERN,
+    r"\s*(?:-\s*)?"
+    + _UNIT_PATTERN,
     re.IGNORECASE,
 )
 
@@ -71,8 +71,26 @@ _META_NEGATION = re.compile(
     r"没有(?:规定|提供|说明|给出|包含|含|记载|提及|明确)|"
     r"无(?:规定|提供|说明|给出|包含|含|记载|提及|明确)|"
     r"不(?:包含|含|提供|说明|规定)|"
-    r"not\s+(?:specify|specified|provide|provided|state|stated|give|given|contain|include|mention)|"
-    r"does\s+not|doesn't|did\s+not|didn't|no\s+(?:specified|stated|provided)"
+    r"not\s+(?:specify|specified|provide|provided|state|stated|give|given|"
+    r"contain|include|mention|recommend|recommended|require|required|"
+    r"apply|applied|use|used|imply|implied|list|listed)|"
+    r"(?:doesn't|didn't)\s+(?:specify|specified|provide|provided|state|stated|"
+    r"give|given|contain|include|mention|recommend|recommended|require|required|"
+    r"apply|applied|use|used|imply|implied|list|listed)|"
+    r"no\s+(?:specified|stated|provided)"
+    r")",
+    re.IGNORECASE,
+)
+
+# Upper-bound statements such as "does not exceed 50 hours" assert a limit;
+# they are not negations of the quantity.
+_LIMIT_ASSERTION = re.compile(
+    r"(?:"
+    r"(?:does|do|did|must|shall|should|will|would|can|could)\s+not\s+"
+    r"(?:exceed|be\s+more\s+than|be\s+greater\s+than|go\s+beyond|be\s+over)|"
+    r"(?:doesn't|don't|didn't|mustn't|shouldn't|won't|can't|couldn't)\s+"
+    r"(?:exceed|be\s+more\s+than|be\s+greater\s+than|go\s+beyond|be\s+over)|"
+    r"no\s+more\s+than|not\s+more\s+than|at\s+most|up\s+to|maximum\s+of"
     r")",
     re.IGNORECASE,
 )
@@ -166,10 +184,14 @@ def _clause_prefix(text: str, start: int) -> str:
 
 def _negated(text: str, start: int, end: int) -> bool:
     prefix = _clause_prefix(text, start)
+    if _LIMIT_ASSERTION.search(prefix):
+        return False
     if _META_NEGATION.search(prefix):
         return True
-    # A short "not 50 hours" / "no 50 hours" pattern immediately before the number.
-    return bool(re.search(r"(?i)\b(?:not|no|without)\s+$", prefix.strip()))
+    # A short "not 50 hours" / "no 50 hours" / "without 50 hours" pattern
+    # immediately before the number. Keep the unstripped prefix so the trailing
+    # whitespace required by \s+$ can actually match.
+    return bool(re.search(r"(?i)\b(?:not|no|without)\s+$", prefix))
 
 
 def _interval_context(text: str, start: int, end: int, unit: str) -> bool:

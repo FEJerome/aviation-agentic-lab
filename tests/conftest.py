@@ -55,8 +55,13 @@ def pricing() -> PricingConfig:
 
 @pytest.fixture
 def verified_pricing(pricing: PricingConfig) -> PricingConfig:
+    return pricing
+
+
+@pytest.fixture
+def unverified_pricing(pricing: PricingConfig) -> PricingConfig:
     rule = pricing.off_peak_rule.model_copy(
-        update={"holiday_calendar_verified": True, "holiday_dates_utc": []}
+        update={"holiday_calendar_verified": False}
     )
     return pricing.model_copy(update={"off_peak_rule": rule})
 

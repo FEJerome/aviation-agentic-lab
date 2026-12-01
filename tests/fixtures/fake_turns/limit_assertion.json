@@ -1,0 +1,13 @@
+{
+  "turns": [
+    {"type": "tool_call", "tool": "read_section", "arguments": {"section_id": "sample-engine-oil-check#s3"}},
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The replacement interval does not exceed 50 hours.",
+        "evidence_ids": ["sample-engine-oil-check#s3"]
+      }
+    }
+  ]
+}

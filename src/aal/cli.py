@@ -151,9 +151,10 @@ def execute_run(
     )
 
     sink: LangfuseSink | None = None
-    langfuse_status = "disabled_fake_run"
+    is_fake = provider.name == "fake"
+    langfuse_status = "disabled_fake_run" if is_fake else "disabled"
     trace_id = None
-    trace_kind = "local_fake"
+    trace_kind = "local_fake" if is_fake else "local"
     if enable_langfuse:
         sink = LangfuseSink(
             run_id,
@@ -172,7 +173,8 @@ def execute_run(
         )
         langfuse_status = sink.status
         trace_id = sink.trace_id
-        trace_kind = "local"
+        if not is_fake:
+            trace_kind = "local"
 
     recorder = EventRecorder(
         run_id=run_id,
@@ -283,6 +285,19 @@ def execute_run(
         else None,
     )
 
+    if sink is not None:
+        sink.close()
+        record.langfuse_status = sink.status
+        record.langfuse_error = sanitize_text(sink.error) if sink.error else None
+        if sink.trace_id:
+            record.trace_id = sink.trace_id
+        if is_fake:
+            record.trace_kind = "local_fake"
+        elif sink.status == "ok":
+            record.trace_kind = "local+langfuse"
+        else:
+            record.trace_kind = "local"
+
     record.evaluation = evaluate_run(record, case, corpus)
     recorder.emit("evaluation", record.evaluation.model_dump(mode="json"))
 
@@ -294,23 +309,14 @@ def execute_run(
             "cost_usd_estimate": record.cost_usd_estimate,
             "pricing_tiers": record.pricing_tiers,
             "langfuse_status": record.langfuse_status,
+            "langfuse_error": record.langfuse_error,
             "trace_id": record.trace_id,
             "trace_kind": record.trace_kind,
         },
     )
 
-    if sink is not None:
-        sink.close()
-        record.langfuse_status = sink.status
-        if sink.trace_id:
-            record.trace_id = sink.trace_id
-        if sink.status == "ok":
-            record.trace_kind = "local+langfuse"
-        else:
-            record.trace_kind = "local"
-
     run_path = recorder.write_run_record(record)
-    trace_path = recorder.write_local_trace()
+    trace_path = recorder.write_local_trace(record.trace_kind)
     recorder.close()
     return ExecutedRun(
         record=record,

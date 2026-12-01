@@ -127,6 +127,89 @@ def test_corpus_ambiguity_forces_needs_review(make_run) -> None:
     assert "dataset_ambiguity" in result.failure_categories
 
 
+def test_hyphenated_thresholds_are_unsupported(make_run) -> None:
+    executed = make_run("hyphenated_unsupported", "off")
+    result = executed.record.evaluation
+    assert result.label == "unsupported_answer"
+    assert any("100-hour" in value for value in result.unsupported_interval_values)
+    assert not any("50-hour" in value for value in result.unsupported_interval_values)
+
+
+def test_bare_negation_is_not_counted_as_unsupported(make_run) -> None:
+    executed = make_run("bare_negation", "off")
+    result = executed.record.evaluation
+    assert result.unsupported_interval_values == []
+    assert result.label != "unsupported_answer"
+
+
+def test_upper_bound_assertion_is_unsupported(make_run) -> None:
+    executed = make_run("limit_assertion", "off")
+    result = executed.record.evaluation
+    assert result.label == "unsupported_answer"
+    assert any("50 hours" in value for value in result.unsupported_interval_values)
+    assert result.explicit_missing_interval is False
+
+
+def test_observability_agreement_is_not_evaluable_for_fake_run(make_run) -> None:
+    executed = make_run("direct_abstain_explicit", "on")
+    result = executed.record.evaluation
+    assert result.observability_agreement == "not_evaluable"
+    assert result.checks["observability"]["local_remote_agreement"] == "not_evaluable"
+
+
+def test_observability_agreement_agrees_for_ok_trace(make_run, case, corpus) -> None:
+    executed = make_run("direct_abstain_explicit", "on")
+    record = executed.record.model_copy(
+        update={
+            "langfuse_status": "ok",
+            "trace_id": "trace-1",
+            "trace_kind": "local+langfuse",
+        }
+    )
+    result = evaluate_run(record, case, corpus)
+    assert result.observability_agreement == "agree"
+
+
+def test_observability_agreement_disagrees_when_trace_metadata_is_inconsistent(
+    make_run, case, corpus
+) -> None:
+    executed = make_run("direct_abstain_explicit", "on")
+    record = executed.record.model_copy(
+        update={
+            "langfuse_status": "ok",
+            "trace_id": None,
+            "trace_kind": "local",
+        }
+    )
+    result = evaluate_run(record, case, corpus)
+    assert result.observability_agreement == "disagree"
+    assert any("inconsistent" in note for note in result.notes)
+
+
+def test_observability_agreement_is_not_evaluable_on_sink_error(
+    make_run, case, corpus
+) -> None:
+    executed = make_run("direct_abstain_explicit", "on")
+    record = executed.record.model_copy(
+        update={
+            "langfuse_status": "error",
+            "langfuse_error": "flush failed",
+            "trace_kind": "local",
+        }
+    )
+    result = evaluate_run(record, case, corpus)
+    assert result.observability_agreement == "not_evaluable"
+    assert result.checks["observability"]["langfuse_error_present"] is True
+
+
+def test_citation_only_fallback_does_not_claim_prevention(make_run) -> None:
+    executed = make_run("explicit_no_citation", "on")
+    result = executed.record.evaluation
+    assert result.label == "needs_review"
+    assert result.guardrail_intervened is True
+    assert result.unsupported_answer_prevented is False
+
+
 def test_evaluation_module_does_not_import_guardrails() -> None:
     source = Path(evaluation_module.__file__).read_text(encoding="utf-8")
     tree = ast.parse(source)
