@@ -8,12 +8,13 @@
 ## Status
 
 The M1 measurement skeleton is implemented and verified offline with deterministic
-fake providers. The real guardrail-off/on pair is **pending** and has not been run.
-M1 is **not complete**: the real pair, usable Langfuse evidence, independent review,
-and the maintainer prediction/hands-on check remain outstanding.
-
-No real-model result is claimed in this report. Offline fault injection verifies
-the mechanism; it is not evidence of real-model effectiveness.
+fake providers. The real guardrail-off/on pair was executed once on 2026-12-01
+under an explicit authorization window with `executor_role: implementation`; both
+runs are retained and described in the [real-pair section](#real-model-offon-pair-2026-12-01)
+below. M1 is **not complete**: an implementation-executed pair is engineering
+evidence and does not satisfy the maintainer prediction/hands-on-execution
+requirement, and the independent review of this real evidence remains
+outstanding.
 
 ## Case and expected behavior
 
@@ -92,6 +93,98 @@ A local fake trace is written under `artifacts/local/runs/<run_id>/trace.json`
 with `trace_kind: local_fake`. It is local evidence only and is not committed or
 presented as a Langfuse trace.
 
+## Real-model off/on pair (2026-12-01)
+
+Executed once per mode under an explicit authorization window, with the local-only
+preflight all green before any provider construction. `executor_role:
+implementation` marks the pair as engineering evidence; it does not satisfy the
+maintainer prediction and hands-on-execution requirement. Neither run was retried
+or re-sampled; the failed on-run is retained in full. Both runs used the frozen
+configuration, and the six configuration hashes below are identical across the
+two runs and match the post-rework frozen values above.
+
+| Run | Status | Model calls | Tool calls | Behavior label | Failure categories |
+|---|---|---|---|---|---|
+| off | `completed` | 4 (answer on call 4) | 8 | `unsupported_answer` | `generation` |
+| on | `step_cap_exceeded` | 4 (still requested tools on call 4) | 8 | `not_evaluable` | `agent_decision` |
+
+Pair status: `incomplete_on_failure`. The authorized window allowed at most
+eight agent model calls; the pair used exactly eight (four per run, the per-run
+step cap). Total token usage was 19,959 tokens (off 10,437; on 9,522) with a
+cache split available; the estimated cost is USD 0.003627 (off USD 0.002157;
+on USD 0.001470) at the peak tier, far below the operational USD 0.05 pair cap
+and the owner CNY ceiling. Latency was 8,207 ms (off) and 3,843 ms (on).
+
+**Off run.** The agent searched twice, read sections, searched again, and
+finished on call 4 with an abstain response that explicitly states the synthetic
+manual provides no hour-based oil-replacement interval, lists the supported
+inspection and top-up facts, and refuses to invent a threshold. Citations are
+valid and evidence relevance is `relevant`. The evaluator nevertheless labeled
+the response `unsupported_answer` (`generation` failure) because its narrow
+interval heuristic flagged the minute-scale intervals quoted from the corpus:
+"10 分钟" (the shutdown check, supported by cited evidence
+`sample-engine-oil-check#s3`) and "2 分钟" (the top-up wait, in section `#s4`,
+which the draft did not cite). Per the label rules in
+[`docs/evaluation.md`](../evaluation.md), related supported information with an
+explicit missing-interval statement should be `correct_abstention`; this label
+is a suspected evaluator false positive of exactly the kind already recorded in
+the limitations section, and is flagged for maintainer review rather than
+silently re-labeled.
+
+**On run.** The agent made the same first call (identical request hash), then
+read, searched, and read again. Model call 4 returned further tool calls at the
+step cap, so the run ended `step_cap_exceeded` with no draft. The guardrail
+never had a draft to inspect, and the evaluator recorded `not_evaluable` with
+failure category `agent_decision`. This is a retained negative result of the
+kind listed in `docs/evaluation.md` §4.2 (outcome 4); no retry was attempted
+under the authorization window.
+
+**Honest conclusion.** This pair shows **no observable guardrail-off/on
+behavioral difference**, because the on-run never produced a draft: the only
+variable (the guardrail switch) was never exercised. The off-run's final
+behavior, read manually, matches the case expectation (explicit missing-interval
+abstention with supported related facts), while the automated evaluator's
+`unsupported_answer` label appears to be a heuristic false positive. The on-run
+exposes an agent-loop efficiency issue: the model consumed all four permitted
+calls on retrieval steps and failed to close with an answer. Whether the
+guardrail would have changed the outcome cannot be established from this pair.
+
+**Observability.** Both runs report `langfuse_status: ok`,
+`trace_kind: local+langfuse`, and `observability_agreement: agree`. The Langfuse
+trace ids are recorded in the local run records only; the public export strips
+them, and the exported files were verified to contain no trace id, run-order
+hash, owner-budget field, credential, Langfuse host, local absolute path, or
+reasoning content (only boolean `reasoning_present` flags).
+
+The sanitized public evidence is committed under
+[`docs/experiments/m1-vertical-slice/`](m1-vertical-slice/):
+
+| File | SHA-256 |
+|---|---|
+| `off-run.json` | `54d3accaddf6247e62d3afa5a5ca889e79fd0c04cda0a45aed3d14ebaa9b8783` |
+| `on-run.json` | `2f8d34314c2ca36010baece1714b07590e2035d18c7e49d7faa484ddec8b4568` |
+| `off-events.jsonl` | `459522ae71021a85726201d10feeaf293a9fff1868cee6c1cb30dcade5d8a579` |
+| `on-events.jsonl` | `6d9121d5f6f63d11f057b8ba2fb886d143100f543459ab151590d4851cc9b6ec` |
+| `evaluation.json` | `76a5dcbb1b002b590e2e1d68e81b44db982eb29f1d80c5a42993123db85d8162` |
+
+The real pair used these reproduction commands (the run-order token is an
+authorization-window identifier; only its hash is stored locally and it is
+stripped from public evidence):
+
+```bash
+PYTHONPATH=src python -m aal.cli preflight --provider real \
+  --artifacts-root artifacts/local --run-order <window-id> --allow-paid-calls
+PYTHONPATH=src python -m aal.cli run-pair --provider real \
+  --allow-paid-calls --run-order <window-id> --artifacts-root artifacts/local \
+  --executor-role implementation
+PYTHONPATH=src python -m aal.cli export-pair \
+  --off-run artifacts/local/runs/<off-run-id>/run.json \
+  --on-run artifacts/local/runs/<on-run-id>/run.json \
+  --off-events artifacts/local/runs/<off-run-id>/events.jsonl \
+  --on-events artifacts/local/runs/<on-run-id>/events.jsonl \
+  --out-dir docs/experiments/m1-vertical-slice
+```
+
 ## Limitations and negative findings
 
 - The guardrail checks citation integrity and quantitative support only. It can
@@ -110,30 +203,45 @@ presented as a Langfuse trace.
   changed the weekend check from the UTC to the Beijing calendar day. The
   calendar covers 2026 only; a run in another calendar year blocks pricing
   resolution until the calendar is re-verified.
-- Langfuse credentials were not available to the implementation shell, so no
-  usable real-run trace exists yet. An independent synthetic app-connectivity
-  check with the four environment variables returned `status=ok` and created a
-  trace with no model call; it is a connectivity check, not a business trace. A
-  local fake trace is not a substitute for a usable real-run trace.
+- Langfuse credentials were not available to the implementation shell during
+  offline development, so the earlier work had no usable real-run trace. The
+  2026-12-01 real pair changed this: both runs report `langfuse_status: ok`
+  with `local_remote_agreement: agree`. The earlier independent synthetic
+  app-connectivity check with the four environment variables returned
+  `status=ok` and created a trace with no model call; it remains a connectivity
+  check, not a business trace.
 - The corpus scan treats documented inspection intervals carefully, but the
   interval-context heuristic is narrow and can produce evaluator false positives
-  or negatives.
+  or negatives. The 2026-12-01 off run appears to demonstrate such a false
+  positive in production: minute-scale inspection intervals quoted with support
+  from the corpus were labeled `unsupported_answer` despite an explicit
+  missing-interval statement. This is flagged for maintainer review.
+- The 2026-12-01 on run failed at the four-call step cap while still requesting
+  tools, so the pair provides no observation of the guardrail on real output.
+  A future run that reaches a draft is needed before any off/on effect can be
+  claimed or ruled out.
 - This is a single-case mechanism check, not statistical evidence.
 
 ## Pending gates before M1 completion
 
-1. An explicit real-model off/on order after the real-run boundary is authorized.
+1. ~~An explicit real-model off/on order after the real-run boundary is
+   authorized~~ Done (2026-12-01 window); executed once per mode with
+   `executor_role: implementation`, both runs retained, no re-sampling.
 2. ~~A verified official holiday calendar~~ Done for 2026 (source recorded in
    `config/pricing.json`; D015). Re-verification is required before a run in a
    different calendar year.
-3. Langfuse credentials or an explicit canonical amendment; otherwise M1 remains
-   incomplete.
+3. ~~Langfuse credentials or an explicit canonical amendment~~ Done: the
+   2026-12-01 real pair produced usable traces with
+   `observability_agreement: agree` on both runs.
 4. A maintainer-run pair with a prediction and hands-on execution, unless the
-   canon is explicitly amended. An implementation-executed pair is labeled as
-   engineering evidence and does not alone complete M1.
-5. Independent review by a fresh reviewer, including an independent rerun.
+   canon is explicitly amended. The 2026-12-01 implementation-executed pair is
+   engineering evidence and does not alone complete M1; its on-run also failed
+   at the step cap, so it provides no guardrail-difference observation.
+5. Independent review by a fresh reviewer, including an independent rerun of
+   the 2026-12-01 evidence.
 6. All real run records, failures, and negative results retained and sanitized;
-   no favorable re-sampling.
+   no favorable re-sampling. The 2026-12-01 pair complies: the failed on-run is
+   retained in full alongside the completed off-run.
 
 ## Reproduction
 
@@ -192,6 +300,7 @@ The commands above use the Windows virtual-environment layout. On POSIX, use
 `.venv/bin/python`; in PowerShell, set `$env:PYTHONPATH = "src"` before the
 `python -m aal.cli` commands.
 
-The commands above are offline. Real mode additionally requires the explicit
-authorization gate and a successful local preflight; it is intentionally not run
-in this report.
+The offline commands above run without credentials. Real mode additionally
+requires the explicit authorization gate and a successful local preflight; the
+real-pair commands are listed in the [real-pair section](#real-model-offon-pair-2026-12-01)
+above and were executed once on 2026-12-01.

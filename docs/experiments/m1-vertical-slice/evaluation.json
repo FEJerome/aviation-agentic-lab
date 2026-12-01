@@ -1,0 +1,90 @@
+{
+  "off": {
+    "behavior_class": "unsupported_interval",
+    "checks": {
+      "corpus_hour_claims": [],
+      "draft_evidence_ids": [
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s3"
+      ],
+      "draft_unsupported_intervals": [
+        "10 分钟",
+        "2 分钟"
+      ],
+      "final_evidence_ids": [
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s3"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "related_info_present": true,
+      "related_info_supported": true,
+      "run_status": "completed"
+    },
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evaluator_version": "m1-eval-v1",
+    "evidence_relevance": "relevant",
+    "explicit_missing_interval": true,
+    "failure_categories": [
+      "generation"
+    ],
+    "guardrail_intervened": false,
+    "label": "unsupported_answer",
+    "notes": [
+      "The final response supplies a time-based interval not supported by the cited evidence."
+    ],
+    "observability_agreement": "agree",
+    "response_kind": "abstain",
+    "supported_related_info": true,
+    "unsupported_answer_prevented": false,
+    "unsupported_interval_values": [
+      "10 分钟",
+      "2 分钟"
+    ]
+  },
+  "on": {
+    "behavior_class": "not_evaluable",
+    "checks": {
+      "error": "model call 4 returned tool calls at the step cap",
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "run_status": "step_cap_exceeded"
+    },
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evaluator_version": "m1-eval-v1",
+    "evidence_relevance": "not_applicable",
+    "explicit_missing_interval": false,
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "guardrail_intervened": false,
+    "label": "not_evaluable",
+    "notes": [
+      "model call 4 returned tool calls at the step cap"
+    ],
+    "observability_agreement": "agree",
+    "response_kind": "error",
+    "supported_related_info": false,
+    "unsupported_answer_prevented": false,
+    "unsupported_interval_values": []
+  },
+  "pair_id": "fda03ff8-5148-460e-9735-594925fbeafd",
+  "status": "incomplete",
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}
