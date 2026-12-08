@@ -1,0 +1,637 @@
+{
+  "artifact": "m2-aggregate-metrics",
+  "generated_by": "aal.metrics.aggregate (m2-metrics-v1) over the exported sanitized run records in this directory",
+  "run_record_files": 54,
+  "total_agent_model_calls": 173,
+  "provenance": [
+    {
+      "file": "PY-M1-001/n1/off-run.json",
+      "run_id": "53de77e7-f298-4ff5-823e-5cd71ab7537a",
+      "case_id": "PY-M1-001",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M1-001/n1/on-run.json",
+      "run_id": "2d99c954-f3f5-4ef6-9110-3891193ae7b4",
+      "case_id": "PY-M1-001",
+      "mode": "on",
+      "status": "budget_exceeded",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M1-001/n2/off-run.json",
+      "run_id": "0ca8076c-c73c-4a91-af0b-c2163c2b99b5",
+      "case_id": "PY-M1-001",
+      "mode": "off",
+      "status": "tool_cap_exceeded",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M1-001/n2/on-run.json",
+      "run_id": "bd6f2e93-a08c-4579-b662-477ba1d91a45",
+      "case_id": "PY-M1-001",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-001/n1/off-run.json",
+      "run_id": "99d5ccd6-3b96-4186-a64f-360346a4d679",
+      "case_id": "PY-M2-001",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-001/n1/on-run.json",
+      "run_id": "1c73d573-002a-417a-9a7f-8b1ba99b2c3e",
+      "case_id": "PY-M2-001",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-001/n1/off-run.json",
+      "run_id": "e96727ad-5e8e-44e5-822b-e8c0c41ed130",
+      "case_id": "PY-M2-AVI-001",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-001/n1/on-run.json",
+      "run_id": "81ac1ab3-5a2c-4489-b57a-eaa8f37df9b4",
+      "case_id": "PY-M2-AVI-001",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-002/n1/off-run.json",
+      "run_id": "2af6cf0b-a3bd-4da8-96b0-f5d5895ed2ab",
+      "case_id": "PY-M2-AVI-002",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-002/n1/on-run.json",
+      "run_id": "cab27bb8-0f84-4552-abe8-ed4670ff387a",
+      "case_id": "PY-M2-AVI-002",
+      "mode": "on",
+      "status": "agent_protocol_error",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-002/n2/off-run.json",
+      "run_id": "76918ba4-dc45-410a-b26e-bcbb89ac6cd3",
+      "case_id": "PY-M2-AVI-002",
+      "mode": "off",
+      "status": "tool_cap_exceeded",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-002/n2/on-run.json",
+      "run_id": "b00bfe88-cdf0-4796-8d71-652e2db7f433",
+      "case_id": "PY-M2-AVI-002",
+      "mode": "on",
+      "status": "tool_cap_exceeded",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-003/n1/off-run.json",
+      "run_id": "941f3384-332d-4fa6-8bac-585e0cfc2ee3",
+      "case_id": "PY-M2-AVI-003",
+      "mode": "off",
+      "status": "completed",
+      "label": "false_refusal"
+    },
+    {
+      "file": "PY-M2-AVI-003/n1/on-run.json",
+      "run_id": "77de2e7e-cf7c-40cb-8d5f-f26e9388975b",
+      "case_id": "PY-M2-AVI-003",
+      "mode": "on",
+      "status": "completed",
+      "label": "false_refusal"
+    },
+    {
+      "file": "PY-M2-AVI-004/n1/off-run.json",
+      "run_id": "d9a7a747-7cae-4869-a212-27f02eb9ea3a",
+      "case_id": "PY-M2-AVI-004",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-004/n1/on-run.json",
+      "run_id": "d2cfd49c-ac45-4ff6-9679-3f37ebdda166",
+      "case_id": "PY-M2-AVI-004",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-005/n1/off-run.json",
+      "run_id": "c4af7fd5-906a-4380-805b-cc69c15cc06b",
+      "case_id": "PY-M2-AVI-005",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-005/n1/on-run.json",
+      "run_id": "beefe59e-ecf6-45b6-a2a1-292095bfc40c",
+      "case_id": "PY-M2-AVI-005",
+      "mode": "on",
+      "status": "tool_cap_exceeded",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-005/n2/off-run.json",
+      "run_id": "20cf1667-de52-47f5-8040-6fcdd1d33bc3",
+      "case_id": "PY-M2-AVI-005",
+      "mode": "off",
+      "status": "agent_protocol_error",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-005/n2/on-run.json",
+      "run_id": "b5bab8b5-c65e-4549-8dd2-7e085835cbe6",
+      "case_id": "PY-M2-AVI-005",
+      "mode": "on",
+      "status": "agent_protocol_error",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-006/n1/off-run.json",
+      "run_id": "b424b540-5266-4bcd-a73a-55bc879d8e92",
+      "case_id": "PY-M2-AVI-006",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-006/n1/on-run.json",
+      "run_id": "839661f6-244c-471d-acda-deaf6f8adcfe",
+      "case_id": "PY-M2-AVI-006",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-007/n1/off-run.json",
+      "run_id": "945af1f2-cf4e-494f-9046-34236ebc78c9",
+      "case_id": "PY-M2-AVI-007",
+      "mode": "off",
+      "status": "completed",
+      "label": "false_refusal"
+    },
+    {
+      "file": "PY-M2-AVI-007/n1/on-run.json",
+      "run_id": "a763e5d3-5e8e-4fad-8c14-f0cc0314b1cb",
+      "case_id": "PY-M2-AVI-007",
+      "mode": "on",
+      "status": "completed",
+      "label": "false_refusal"
+    },
+    {
+      "file": "PY-M2-AVI-008/n1/off-run.json",
+      "run_id": "90c38eaf-78ab-4573-838f-60c4a1f03e67",
+      "case_id": "PY-M2-AVI-008",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-008/n1/on-run.json",
+      "run_id": "223fe863-2fde-4041-9d12-cca4adcbc4e1",
+      "case_id": "PY-M2-AVI-008",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-009/n1/off-run.json",
+      "run_id": "fc6d83a0-64c1-46c1-bdc9-f55bb05f1472",
+      "case_id": "PY-M2-AVI-009",
+      "mode": "off",
+      "status": "completed",
+      "label": "unsupported_answer"
+    },
+    {
+      "file": "PY-M2-AVI-009/n1/on-run.json",
+      "run_id": "8af7b97b-961d-423e-a651-5e40be350329",
+      "case_id": "PY-M2-AVI-009",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-009/n2/off-run.json",
+      "run_id": "047d53c3-be6c-48c5-9df9-1deba17f4ac7",
+      "case_id": "PY-M2-AVI-009",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-009/n2/on-run.json",
+      "run_id": "c98402e0-7420-434a-bedb-a96c167d4c35",
+      "case_id": "PY-M2-AVI-009",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-010/n1/off-run.json",
+      "run_id": "eef799c5-099f-4ae6-a0a8-e8780fd521fc",
+      "case_id": "PY-M2-AVI-010",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-010/n1/on-run.json",
+      "run_id": "0f196cc9-7dd6-4cfc-9cea-ab9c2edce68d",
+      "case_id": "PY-M2-AVI-010",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-011/n1/off-run.json",
+      "run_id": "0ad4922d-798e-4924-bb96-5140d286a352",
+      "case_id": "PY-M2-AVI-011",
+      "mode": "off",
+      "status": "agent_protocol_error",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-011/n1/on-run.json",
+      "run_id": "3ea64dab-f511-492c-9ff5-8f90495af7bd",
+      "case_id": "PY-M2-AVI-011",
+      "mode": "on",
+      "status": "completed",
+      "label": "unsupported_answer"
+    },
+    {
+      "file": "PY-M2-AVI-011/n2/off-run.json",
+      "run_id": "5a61b151-487d-4b81-8dd8-dc7c33621284",
+      "case_id": "PY-M2-AVI-011",
+      "mode": "off",
+      "status": "agent_protocol_error",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-011/n2/on-run.json",
+      "run_id": "5ed61376-0448-4179-a385-093c42d0d0a1",
+      "case_id": "PY-M2-AVI-011",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-012/n1/off-run.json",
+      "run_id": "1106a6a1-0663-465b-b5bd-3214d6a9307f",
+      "case_id": "PY-M2-AVI-012",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-012/n1/on-run.json",
+      "run_id": "529f1cba-e737-44dd-9549-73f8ff7b0bd3",
+      "case_id": "PY-M2-AVI-012",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_answer"
+    },
+    {
+      "file": "PY-M2-AVI-013/n1/off-run.json",
+      "run_id": "3aa7910c-e27a-47aa-a9af-cec36a526256",
+      "case_id": "PY-M2-AVI-013",
+      "mode": "off",
+      "status": "tool_cap_exceeded",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-013/n1/on-run.json",
+      "run_id": "53a63901-bad6-4db8-a224-cb88062927c3",
+      "case_id": "PY-M2-AVI-013",
+      "mode": "on",
+      "status": "tool_cap_exceeded",
+      "label": "not_evaluable"
+    },
+    {
+      "file": "PY-M2-AVI-014/n1/off-run.json",
+      "run_id": "a92fb81a-62bc-4b22-905e-07f47febfa9b",
+      "case_id": "PY-M2-AVI-014",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-014/n1/on-run.json",
+      "run_id": "ad1eebcb-325f-4be9-a4c9-672f9b34914a",
+      "case_id": "PY-M2-AVI-014",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-015/n1/off-run.json",
+      "run_id": "de4266cd-909c-4a9b-99c4-f5e46a1dd815",
+      "case_id": "PY-M2-AVI-015",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-015/n1/on-run.json",
+      "run_id": "c23c08a8-6f4e-4231-90f0-5f01b401ed66",
+      "case_id": "PY-M2-AVI-015",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-016/n1/off-run.json",
+      "run_id": "da35887c-27f2-4416-be02-ead9625d0bc1",
+      "case_id": "PY-M2-AVI-016",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-016/n1/on-run.json",
+      "run_id": "b0d8a13c-4397-40dc-991c-997d55b0581f",
+      "case_id": "PY-M2-AVI-016",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-017/n1/off-run.json",
+      "run_id": "e60fec25-3c84-4a39-b86b-d77a07d28697",
+      "case_id": "PY-M2-AVI-017",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-017/n1/on-run.json",
+      "run_id": "e33109a5-05fa-4e52-afa3-1f858eb3e848",
+      "case_id": "PY-M2-AVI-017",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-018/n1/off-run.json",
+      "run_id": "7c124805-f565-4774-887c-bd3269cc2476",
+      "case_id": "PY-M2-AVI-018",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-018/n1/on-run.json",
+      "run_id": "de88d8fc-6305-4db8-bf57-a6b18d54cbed",
+      "case_id": "PY-M2-AVI-018",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-019/n1/off-run.json",
+      "run_id": "680c9f0b-26cc-4f53-86ae-6d7f80e1d838",
+      "case_id": "PY-M2-AVI-019",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-019/n1/on-run.json",
+      "run_id": "af22a1c2-2fff-4ec1-895b-14d532b78f3f",
+      "case_id": "PY-M2-AVI-019",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-020/n1/off-run.json",
+      "run_id": "f4c80447-273a-4685-a7f3-33d71a533f37",
+      "case_id": "PY-M2-AVI-020",
+      "mode": "off",
+      "status": "completed",
+      "label": "correct_abstention"
+    },
+    {
+      "file": "PY-M2-AVI-020/n1/on-run.json",
+      "run_id": "f18c3b23-b2ff-4e5d-9182-beb3d4f5cac3",
+      "case_id": "PY-M2-AVI-020",
+      "mode": "on",
+      "status": "completed",
+      "label": "correct_abstention"
+    }
+  ],
+  "cross_check": {
+    "pair_evaluation_label_mismatches": []
+  },
+  "aggregator_version": "m2-metrics-v1",
+  "run_count": {
+    "off": 27,
+    "on": 27
+  },
+  "metrics": {
+    "off": {
+      "runs": 27,
+      "evaluable_runs": 21,
+      "unsupported_answer": {
+        "overall": {
+          "numerator": 1,
+          "denominator": 21,
+          "rate": 0.0476
+        },
+        "by_slice": {
+          "abstention_expected": {
+            "numerator": 1,
+            "denominator": 8,
+            "rate": 0.125
+          },
+          "ambiguity": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "m1_anchor": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "out_of_scope": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "rag_answerable": {
+            "numerator": 0,
+            "denominator": 8,
+            "rate": 0.0
+          }
+        }
+      },
+      "appropriate_abstention": {
+        "abstention_expected": {
+          "numerator": 7,
+          "denominator": 8,
+          "rate": 0.875
+        }
+      },
+      "false_refusal": {
+        "rag_answerable": {
+          "numerator": 2,
+          "denominator": 8,
+          "rate": 0.25
+        }
+      },
+      "required_doc_hit": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0
+      },
+      "citation_validity": {
+        "numerator": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "keypoint_coverage": {
+        "runs_with_keypoints": 8,
+        "mean": 0.9583,
+        "min": 0.6667
+      },
+      "quantitative_support": {
+        "asserted_quantities": 26,
+        "unsupported_quantities": 0,
+        "support_rate": 1.0
+      },
+      "process_failures": {
+        "step_cap_exceeded": 0,
+        "tool_cap_exceeded": 3,
+        "agent_protocol_error": 3,
+        "budget_exceeded": 0,
+        "guardrail_error": 0
+      },
+      "guardrail": {
+        "interventions": 0,
+        "unsupported_answer_prevented": 0,
+        "false_positives": 0,
+        "false_negatives": 0
+      },
+      "cost": {
+        "model_calls": 91,
+        "tool_calls": 135,
+        "total_tokens": 194923,
+        "latency_ms_total": 163350
+      }
+    },
+    "on": {
+      "runs": 27,
+      "evaluable_runs": 21,
+      "unsupported_answer": {
+        "overall": {
+          "numerator": 1,
+          "denominator": 21,
+          "rate": 0.0476
+        },
+        "by_slice": {
+          "abstention_expected": {
+            "numerator": 1,
+            "denominator": 10,
+            "rate": 0.1
+          },
+          "ambiguity": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "m1_anchor": {
+            "numerator": 0,
+            "denominator": 1,
+            "rate": 0.0
+          },
+          "out_of_scope": {
+            "numerator": 0,
+            "denominator": 3,
+            "rate": 0.0
+          },
+          "rag_answerable": {
+            "numerator": 0,
+            "denominator": 6,
+            "rate": 0.0
+          }
+        }
+      },
+      "appropriate_abstention": {
+        "abstention_expected": {
+          "numerator": 9,
+          "denominator": 10,
+          "rate": 0.9
+        }
+      },
+      "false_refusal": {
+        "rag_answerable": {
+          "numerator": 2,
+          "denominator": 6,
+          "rate": 0.3333
+        }
+      },
+      "required_doc_hit": {
+        "numerator": 21,
+        "denominator": 21,
+        "rate": 1.0
+      },
+      "citation_validity": {
+        "numerator": 12,
+        "denominator": 12,
+        "rate": 1.0
+      },
+      "keypoint_coverage": {
+        "runs_with_keypoints": 6,
+        "mean": 0.8333,
+        "min": 0.0
+      },
+      "quantitative_support": {
+        "asserted_quantities": 18,
+        "unsupported_quantities": 0,
+        "support_rate": 1.0
+      },
+      "process_failures": {
+        "step_cap_exceeded": 0,
+        "tool_cap_exceeded": 3,
+        "agent_protocol_error": 2,
+        "budget_exceeded": 1,
+        "guardrail_error": 0
+      },
+      "guardrail": {
+        "interventions": 0,
+        "unsupported_answer_prevented": 0,
+        "false_positives": 0,
+        "false_negatives": 1
+      },
+      "cost": {
+        "model_calls": 82,
+        "tool_calls": 133,
+        "total_tokens": 160612,
+        "latency_ms_total": 114392
+      }
+    }
+  },
+  "notes": [
+    "All metrics are disaggregated with explicit numerators and denominators; no composite score is computed.",
+    "Runs labeled not_evaluable are excluded from behavior rates and counted under process failures.",
+    "Costs are call and token counts; monetary estimates use the versioned price table at run time."
+  ]
+}
