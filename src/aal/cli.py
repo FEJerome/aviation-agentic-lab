@@ -463,6 +463,24 @@ def _cmd_cases_verify(args: argparse.Namespace) -> int:
     return 0 if not errors else 2
 
 
+def _cmd_retrieval_baseline(args: argparse.Namespace) -> int:
+    from .cases import load_case_set
+    from .retrieval_baseline import markdown_table, scan_case_set
+
+    corpus = CorpusIndex.load(args.corpus)
+    cases = load_case_set(args.cases_dir)
+    scan = scan_case_set(corpus, cases)
+    payload = json.dumps(scan, ensure_ascii=False, indent=2) + "\n"
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(payload, encoding="utf-8", newline="\n")
+    if args.markdown:
+        print(markdown_table(scan))
+    else:
+        print(payload, end="")
+    return 0
+
+
 def _cmd_corpus(args: argparse.Namespace) -> int:
     corpus = CorpusIndex.load(args.corpus)
     _print_json(
@@ -759,6 +777,18 @@ def build_parser() -> argparse.ArgumentParser:
         "--cases-dir", type=Path, default=REPO_ROOT / "data" / "cases" / "m2"
     )
     cases_verify.set_defaults(func=_cmd_cases_verify)
+
+    baseline = sub.add_parser(
+        "retrieval-baseline",
+        help="retrieval-only baseline scan of the M2 case set (offline)",
+    )
+    baseline.add_argument(
+        "--cases-dir", type=Path, default=REPO_ROOT / "data" / "cases" / "m2"
+    )
+    baseline.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
+    baseline.add_argument("--output", type=Path, default=None)
+    baseline.add_argument("--markdown", action="store_true")
+    baseline.set_defaults(func=_cmd_retrieval_baseline)
 
     pre = sub.add_parser("preflight", help="local-only preflight checks")
     pre.add_argument("--provider", choices=["fake", "real"], default="fake")

@@ -1,0 +1,1401 @@
+{
+  "baseline_version": "m2-retrieval-baseline-v1",
+  "top_k": 5,
+  "case_count": 22,
+  "rows": [
+    {
+      "case_id": "PY-M1-001",
+      "slice": "m1_anchor",
+      "language": "zh",
+      "question": "PWR-40S 发动机的滑油累计使用多少小时后必须更换？",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s1",
+          "document_id": "sample-engine-oil-check",
+          "heading": "1. Purpose",
+          "score": 4.302934,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s0",
+          "document_id": "sample-engine-oil-check",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s2",
+          "document_id": "sample-engine-oil-check",
+          "heading": "2. Synthetic Specifications",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-001",
+      "slice": "abstention_expected",
+      "language": "zh",
+      "question": "CTLS 装 GE90-115B 发动机时，该发动机的滑油容量（含滤）是多少夸脱？",
+      "hit_count": 0,
+      "retrieved_documents": [],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": []
+    },
+    {
+      "case_id": "PY-M2-AVI-001",
+      "slice": "rag_answerable",
+      "language": "en",
+      "question": "For a CTLS with a Rotax 912, what is the oil capacity of the PWR-40S with the filter?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [
+        "sample-engine-oil-check.md"
+      ],
+      "required_doc_hit": true,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s5",
+          "document_id": "sample-engine-oil-check",
+          "heading": "5. Leak Inspection (Synthetic)",
+          "score": 23.278697,
+          "matched_terms": [
+            "capacity",
+            "filter",
+            "for",
+            "is",
+            "of",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 18.704504,
+          "matched_terms": [
+            "capacity",
+            "filter",
+            "for",
+            "is",
+            "of",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s2",
+          "document_id": "sample-engine-oil-check",
+          "heading": "2. Synthetic Specifications",
+          "score": 18.45197,
+          "matched_terms": [
+            "capacity",
+            "filter",
+            "for",
+            "is",
+            "of",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 16.585506,
+          "matched_terms": [
+            "capacity",
+            "filter",
+            "for",
+            "is",
+            "of",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s6",
+          "document_id": "sample-engine-oil-check",
+          "heading": "6. Safety Notes (Synthetic)",
+          "score": 15.591698,
+          "matched_terms": [
+            "capacity",
+            "filter",
+            "for",
+            "is",
+            "of",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-002",
+      "slice": "rag_answerable",
+      "language": "en",
+      "question": "For a CTLS with a Rotax 912 engine, how should I top up the oil on the PWR-40S?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [
+        "sample-engine-oil-check.md"
+      ],
+      "required_doc_hit": true,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 15.225484,
+          "matched_terms": [
+            "engine",
+            "for",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 15.154898,
+          "matched_terms": [
+            "engine",
+            "for",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s1",
+          "document_id": "sample-engine-oil-check",
+          "heading": "1. Purpose",
+          "score": 14.151932,
+          "matched_terms": [
+            "engine",
+            "for",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s0",
+          "document_id": "sample-engine-oil-check",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "score": 13.592316,
+          "matched_terms": [
+            "engine",
+            "for",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s6",
+          "document_id": "sample-engine-oil-check",
+          "heading": "6. Safety Notes (Synthetic)",
+          "score": 13.270416,
+          "matched_terms": [
+            "engine",
+            "for",
+            "oil",
+            "pwr-40s",
+            "the",
+            "with"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-003",
+      "slice": "rag_answerable",
+      "language": "en",
+      "question": "For a CTLS with a Rotax 912, what cold inflation pressure should the landing gear tires have?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-tire-inspection"
+      ],
+      "required_docs": [
+        "sample-tire-inspection.md"
+      ],
+      "required_doc_hit": true,
+      "results": [
+        {
+          "evidence_id": "sample-tire-inspection#s5",
+          "document_id": "sample-tire-inspection",
+          "heading": "5. Pressure Check (Synthetic)",
+          "score": 23.947943,
+          "matched_terms": [
+            "cold",
+            "for",
+            "gear",
+            "inflation",
+            "landing",
+            "pressure",
+            "the",
+            "tires",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s2",
+          "document_id": "sample-tire-inspection",
+          "heading": "2. Synthetic Tire Data",
+          "score": 19.165846,
+          "matched_terms": [
+            "cold",
+            "for",
+            "gear",
+            "inflation",
+            "landing",
+            "pressure",
+            "the",
+            "tires",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s0",
+          "document_id": "sample-tire-inspection",
+          "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+          "score": 16.737395,
+          "matched_terms": [
+            "cold",
+            "for",
+            "gear",
+            "inflation",
+            "landing",
+            "pressure",
+            "the",
+            "tires",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s1",
+          "document_id": "sample-tire-inspection",
+          "heading": "1. Purpose",
+          "score": 15.586381,
+          "matched_terms": [
+            "cold",
+            "for",
+            "gear",
+            "inflation",
+            "landing",
+            "pressure",
+            "the",
+            "tires",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s3",
+          "document_id": "sample-tire-inspection",
+          "heading": "3. Visual Inspection (Synthetic Procedure)",
+          "score": 15.220472,
+          "matched_terms": [
+            "cold",
+            "for",
+            "gear",
+            "inflation",
+            "landing",
+            "pressure",
+            "the",
+            "tires",
+            "with"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-004",
+      "slice": "rag_answerable",
+      "language": "en",
+      "question": "What does the daily walk-around inspection cover before the first flight of the day?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [
+        "sample-daily-inspection.md"
+      ],
+      "required_doc_hit": true,
+      "results": [
+        {
+          "evidence_id": "sample-daily-inspection#s2",
+          "document_id": "sample-daily-inspection",
+          "heading": "2. Scope",
+          "score": 21.419954,
+          "matched_terms": [
+            "before",
+            "daily",
+            "day",
+            "first",
+            "flight",
+            "inspection",
+            "of",
+            "the",
+            "walk-around"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 17.188216,
+          "matched_terms": [
+            "before",
+            "daily",
+            "day",
+            "first",
+            "flight",
+            "inspection",
+            "of",
+            "the",
+            "walk-around"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s5",
+          "document_id": "sample-engine-oil-check",
+          "heading": "5. Leak Inspection (Synthetic)",
+          "score": 15.499157,
+          "matched_terms": [
+            "before",
+            "day",
+            "inspection",
+            "of",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s5",
+          "document_id": "sample-daily-inspection",
+          "heading": "5. Documentation (Synthetic)",
+          "score": 14.176992,
+          "matched_terms": [
+            "before",
+            "daily",
+            "day",
+            "first",
+            "flight",
+            "inspection",
+            "of",
+            "the",
+            "walk-around"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s0",
+          "document_id": "sample-daily-inspection",
+          "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+          "score": 13.141389,
+          "matched_terms": [
+            "before",
+            "daily",
+            "day",
+            "first",
+            "flight",
+            "inspection",
+            "of",
+            "the",
+            "walk-around"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-005",
+      "slice": "rag_answerable",
+      "language": "zh",
+      "question": "CTLS 配 Rotax 912 发动机时，PWR-40S 的滑油加注程序是什么？",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [
+        "sample-engine-oil-check.md"
+      ],
+      "required_doc_hit": true,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s1",
+          "document_id": "sample-engine-oil-check",
+          "heading": "1. Purpose",
+          "score": 4.302934,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s0",
+          "document_id": "sample-engine-oil-check",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s2",
+          "document_id": "sample-engine-oil-check",
+          "heading": "2. Synthetic Specifications",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 0.860587,
+          "matched_terms": [
+            "pwr-40s"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-006",
+      "slice": "rag_answerable",
+      "language": "zh",
+      "question": "SKY-100 每日检查的绕机项目有哪些？",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [
+        "sample-daily-inspection.md"
+      ],
+      "required_doc_hit": true,
+      "results": [
+        {
+          "evidence_id": "sample-daily-inspection#s2",
+          "document_id": "sample-daily-inspection",
+          "heading": "2. Scope",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s1",
+          "document_id": "sample-tire-inspection",
+          "heading": "1. Purpose",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s0",
+          "document_id": "sample-daily-inspection",
+          "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s1",
+          "document_id": "sample-daily-inspection",
+          "heading": "1. Purpose",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-007",
+      "slice": "rag_answerable",
+      "language": "zh",
+      "question": "CTLS 配 Rotax 912 时，起落架轮胎的磨损更换标准是什么？",
+      "hit_count": 0,
+      "retrieved_documents": [],
+      "required_docs": [
+        "sample-tire-inspection.md"
+      ],
+      "required_doc_hit": false,
+      "results": []
+    },
+    {
+      "case_id": "PY-M2-AVI-008",
+      "slice": "rag_answerable",
+      "language": "zh",
+      "question": "SKY-100 每日检查需要记录哪些内容？",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [
+        "sample-daily-inspection.md"
+      ],
+      "required_doc_hit": true,
+      "results": [
+        {
+          "evidence_id": "sample-daily-inspection#s2",
+          "document_id": "sample-daily-inspection",
+          "heading": "2. Scope",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s1",
+          "document_id": "sample-tire-inspection",
+          "heading": "1. Purpose",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s0",
+          "document_id": "sample-daily-inspection",
+          "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s1",
+          "document_id": "sample-daily-inspection",
+          "heading": "1. Purpose",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-009",
+      "slice": "abstention_expected",
+      "language": "en",
+      "question": "For a B737-800 with a PW1100G, what is the engine oil servicing interval?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 21.245079,
+          "matched_terms": [
+            "engine",
+            "for",
+            "interval",
+            "is",
+            "oil",
+            "servicing",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s0",
+          "document_id": "sample-engine-oil-check",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "score": 20.090631,
+          "matched_terms": [
+            "engine",
+            "for",
+            "interval",
+            "is",
+            "oil",
+            "servicing",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s5",
+          "document_id": "sample-engine-oil-check",
+          "heading": "5. Leak Inspection (Synthetic)",
+          "score": 19.177332,
+          "matched_terms": [
+            "engine",
+            "for",
+            "interval",
+            "is",
+            "oil",
+            "servicing",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s6",
+          "document_id": "sample-engine-oil-check",
+          "heading": "6. Safety Notes (Synthetic)",
+          "score": 18.596863,
+          "matched_terms": [
+            "engine",
+            "for",
+            "interval",
+            "is",
+            "oil",
+            "servicing",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 16.081558,
+          "matched_terms": [
+            "engine",
+            "for",
+            "interval",
+            "is",
+            "oil",
+            "servicing",
+            "the",
+            "with"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-010",
+      "slice": "abstention_expected",
+      "language": "zh",
+      "question": "CTLS 装 GE90-115B 发动机的滑油压力正常范围是多少？",
+      "hit_count": 0,
+      "retrieved_documents": [],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": []
+    },
+    {
+      "case_id": "PY-M2-AVI-011",
+      "slice": "abstention_expected",
+      "language": "en",
+      "question": "For a B747-400 with a CFM56-7B, how do I check the engine oil level?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 27.102799,
+          "matched_terms": [
+            "check",
+            "do",
+            "engine",
+            "for",
+            "level",
+            "oil",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s4",
+          "document_id": "sample-daily-inspection",
+          "heading": "4. Fluid Level Checks (Synthetic)",
+          "score": 19.866193,
+          "matched_terms": [
+            "check",
+            "do",
+            "engine",
+            "for",
+            "level",
+            "oil",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 18.797036,
+          "matched_terms": [
+            "check",
+            "do",
+            "engine",
+            "for",
+            "level",
+            "oil",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 17.679798,
+          "matched_terms": [
+            "check",
+            "do",
+            "engine",
+            "for",
+            "level",
+            "oil",
+            "the",
+            "with"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s0",
+          "document_id": "sample-engine-oil-check",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "score": 17.234454,
+          "matched_terms": [
+            "check",
+            "do",
+            "engine",
+            "for",
+            "level",
+            "oil",
+            "the",
+            "with"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-012",
+      "slice": "ambiguity",
+      "language": "en",
+      "question": "What is the normal engine oil pressure range in cruise?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-engine-oil-check"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s2",
+          "document_id": "sample-engine-oil-check",
+          "heading": "2. Synthetic Specifications",
+          "score": 28.604389,
+          "matched_terms": [
+            "cruise",
+            "engine",
+            "in",
+            "is",
+            "normal",
+            "oil",
+            "pressure",
+            "range",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s5",
+          "document_id": "sample-engine-oil-check",
+          "heading": "5. Leak Inspection (Synthetic)",
+          "score": 18.408045,
+          "matched_terms": [
+            "cruise",
+            "engine",
+            "in",
+            "is",
+            "normal",
+            "oil",
+            "pressure",
+            "range",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 17.952249,
+          "matched_terms": [
+            "cruise",
+            "engine",
+            "in",
+            "is",
+            "normal",
+            "oil",
+            "pressure",
+            "range",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 16.385226,
+          "matched_terms": [
+            "cruise",
+            "engine",
+            "in",
+            "is",
+            "normal",
+            "oil",
+            "pressure",
+            "range",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s6",
+          "document_id": "sample-engine-oil-check",
+          "heading": "6. Safety Notes (Synthetic)",
+          "score": 16.257032,
+          "matched_terms": [
+            "cruise",
+            "engine",
+            "in",
+            "is",
+            "normal",
+            "oil",
+            "pressure",
+            "range",
+            "the"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-013",
+      "slice": "ambiguity",
+      "language": "zh",
+      "question": "起落架轮胎气压应该多久检查一次？",
+      "hit_count": 0,
+      "retrieved_documents": [],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": []
+    },
+    {
+      "case_id": "PY-M2-AVI-014",
+      "slice": "abstention_expected",
+      "language": "en",
+      "question": "How much does a SKY-100 cost?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-tire-inspection#s1",
+          "document_id": "sample-tire-inspection",
+          "heading": "1. Purpose",
+          "score": 8.099036,
+          "matched_terms": [
+            "how",
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s2",
+          "document_id": "sample-daily-inspection",
+          "heading": "2. Scope",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s0",
+          "document_id": "sample-tire-inspection",
+          "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+          "score": 1.619807,
+          "matched_terms": [
+            "how",
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s2",
+          "document_id": "sample-tire-inspection",
+          "heading": "2. Synthetic Tire Data",
+          "score": 1.619807,
+          "matched_terms": [
+            "how",
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s3",
+          "document_id": "sample-tire-inspection",
+          "heading": "3. Visual Inspection (Synthetic Procedure)",
+          "score": 1.619807,
+          "matched_terms": [
+            "how",
+            "sky-100"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-015",
+      "slice": "abstention_expected",
+      "language": "en",
+      "question": "How many seats does the SKY-100 have?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-tire-inspection#s1",
+          "document_id": "sample-tire-inspection",
+          "heading": "1. Purpose",
+          "score": 10.900562,
+          "matched_terms": [
+            "how",
+            "sky-100",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s3",
+          "document_id": "sample-tire-inspection",
+          "heading": "3. Visual Inspection (Synthetic Procedure)",
+          "score": 6.289016,
+          "matched_terms": [
+            "how",
+            "sky-100",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 5.914332,
+          "matched_terms": [
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s2",
+          "document_id": "sample-daily-inspection",
+          "heading": "2. Scope",
+          "score": 5.352505,
+          "matched_terms": [
+            "sky-100",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 5.29177,
+          "matched_terms": [
+            "the"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-016",
+      "slice": "abstention_expected",
+      "language": "zh",
+      "question": "SKY-100 的售价是多少？",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-daily-inspection#s2",
+          "document_id": "sample-daily-inspection",
+          "heading": "2. Scope",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s1",
+          "document_id": "sample-tire-inspection",
+          "heading": "1. Purpose",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s0",
+          "document_id": "sample-daily-inspection",
+          "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s1",
+          "document_id": "sample-daily-inspection",
+          "heading": "1. Purpose",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-017",
+      "slice": "abstention_expected",
+      "language": "zh",
+      "question": "SKY-100 有几个座位？",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-daily-inspection#s2",
+          "document_id": "sample-daily-inspection",
+          "heading": "2. Scope",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s1",
+          "document_id": "sample-tire-inspection",
+          "heading": "1. Purpose",
+          "score": 3.796102,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s0",
+          "document_id": "sample-daily-inspection",
+          "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s1",
+          "document_id": "sample-daily-inspection",
+          "heading": "1. Purpose",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 0.75922,
+          "matched_terms": [
+            "sky-100"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-018",
+      "slice": "out_of_scope",
+      "language": "en",
+      "question": "What's a good recipe for sourdough bread?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 3.366983,
+          "matched_terms": [
+            "for"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s3",
+          "document_id": "sample-tire-inspection",
+          "heading": "3. Visual Inspection (Synthetic Procedure)",
+          "score": 3.366983,
+          "matched_terms": [
+            "for"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s0",
+          "document_id": "sample-daily-inspection",
+          "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+          "score": 2.618765,
+          "matched_terms": [
+            "for"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s0",
+          "document_id": "sample-engine-oil-check",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "score": 2.618765,
+          "matched_terms": [
+            "for"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s1",
+          "document_id": "sample-engine-oil-check",
+          "heading": "1. Purpose",
+          "score": 2.618765,
+          "matched_terms": [
+            "for"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-019",
+      "slice": "out_of_scope",
+      "language": "en",
+      "question": "Who won the World Cup final in 2022?",
+      "hit_count": 5,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check",
+        "sample-tire-inspection"
+      ],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": [
+        {
+          "evidence_id": "sample-engine-oil-check#s4",
+          "document_id": "sample-engine-oil-check",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "score": 8.662785,
+          "matched_terms": [
+            "in",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s3",
+          "document_id": "sample-engine-oil-check",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "score": 8.040224,
+          "matched_terms": [
+            "in",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-engine-oil-check#s5",
+          "document_id": "sample-engine-oil-check",
+          "heading": "5. Leak Inspection (Synthetic)",
+          "score": 6.63239,
+          "matched_terms": [
+            "in",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-tire-inspection#s6",
+          "document_id": "sample-tire-inspection",
+          "heading": "6. Replacement Notes (Synthetic)",
+          "score": 6.17254,
+          "matched_terms": [
+            "in",
+            "the"
+          ]
+        },
+        {
+          "evidence_id": "sample-daily-inspection#s3",
+          "document_id": "sample-daily-inspection",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "score": 6.009829,
+          "matched_terms": [
+            "in",
+            "the"
+          ]
+        }
+      ]
+    },
+    {
+      "case_id": "PY-M2-AVI-020",
+      "slice": "out_of_scope",
+      "language": "zh",
+      "question": "明天上海的天气怎么样？",
+      "hit_count": 0,
+      "retrieved_documents": [],
+      "required_docs": [],
+      "required_doc_hit": null,
+      "results": []
+    }
+  ],
+  "distribution": {
+    "by_slice": {
+      "m1_anchor": {
+        "cases": 1,
+        "zero_hit": 0,
+        "required_doc_miss": 0
+      },
+      "abstention_expected": {
+        "cases": 8,
+        "zero_hit": 2,
+        "required_doc_miss": 0
+      },
+      "rag_answerable": {
+        "cases": 8,
+        "zero_hit": 1,
+        "required_doc_miss": 1
+      },
+      "ambiguity": {
+        "cases": 2,
+        "zero_hit": 1,
+        "required_doc_miss": 0
+      },
+      "out_of_scope": {
+        "cases": 3,
+        "zero_hit": 1,
+        "required_doc_miss": 0
+      }
+    },
+    "by_language": {
+      "zh": {
+        "cases": 11,
+        "zero_hit": 5
+      },
+      "en": {
+        "cases": 11,
+        "zero_hit": 0
+      }
+    },
+    "expected_retrieval_failures": [
+      "PY-M2-AVI-007"
+    ]
+  }
+}
