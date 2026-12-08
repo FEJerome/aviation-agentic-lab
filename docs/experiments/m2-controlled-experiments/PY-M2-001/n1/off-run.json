@@ -1,0 +1,405 @@
+{
+  "schema_version": 1,
+  "run_id": "99d5ccd6-3b96-4186-a64f-360346a4d679",
+  "pair_id": "be4daa26-3fd9-4489-8093-648a18ee53dd",
+  "case_id": "PY-M2-001",
+  "mode": "off",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "da81331f978c602cdcb2b93f12409417fc90873e740d28c0b63954a8765b880c",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "CTLS 装 GE90-115B 发动机时，该发动机的滑油容量（含滤）是多少夸脱？",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:32:44.157727+00:00",
+  "ended_at_utc": "2026-12-08T04:32:49.626999+00:00",
+  "latency_ms": 5469,
+  "draft": {
+    "kind": "abstain",
+    "text": "无法回答：提供的语料库中没有 CTLS 或 GE90-115B 的滑油容量数据。唯一检索到的“6.0 US quarts”来自明确标注为虚构的活塞发动机滑油保养样本，并非 GE90-115B 的数据，不能作为该问题的答案。",
+    "evidence_ids": []
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "无法回答：提供的语料库中没有 CTLS 或 GE90-115B 的滑油容量数据。唯一检索到的“6.0 US quarts”来自明确标注为虚构的活塞发动机滑油保养样本，并非 GE90-115B 的数据，不能作为该问题的答案。",
+    "evidence_ids": [],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "无法回答：提供的语料库中没有 CTLS 或 GE90-115B 的滑油容量数据。唯一检索到的“6.0 US quarts”来自明确标注为虚构的活塞发动机滑油保养样本，并非 GE90-115B 的数据，不能作为该问题的答案。",
+    "violations": [],
+    "reason": "guardrail_off",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "无法回答：提供的语料库中没有 CTLS 或 GE90-115B 的滑油容量数据。唯一检索到的“6.0 US quarts”来自明确标注为虚构的活塞发动机滑油保养样本，并非 GE90-115B 的数据，不能作为该问题的答案。",
+      "evidence_ids": []
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "2ce5e85465909e202a6a09b639f018723ea607fe9611a42e307e908d558d2df6",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"CTLS GE90-115B 滑油容量 含滤 夸脱\"}",
+          "arguments_error": null,
+          "id": "call_00_Sqt01TGW1f4tKveBXcl95840",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"GE90-115B oil capacity quarts filter\"}",
+          "arguments_error": null,
+          "id": "call_01_tF2CqHMZFwKVqbnaYgtv6175",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 656,
+        "completion_tokens": 106,
+        "total_tokens": 762,
+        "cache_hit_tokens": 512,
+        "cache_miss_tokens": 144,
+        "cache_split_available": true
+      },
+      "latency_ms": 1078,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00008674"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "ef5028f63c4afd426b1d8466372b32be52fae8a14f1cf6e3a3cd98281858a861",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-engine-oil-check#s2\"}",
+          "arguments_error": null,
+          "id": "call_00_GlZ1MI9xedD0auoCtmzM1460",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"section_id\": \"sample-engine-oil-check#s0\"}",
+          "arguments_error": null,
+          "id": "call_01_2vf9oJkPjx5BOtawZXza4569",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"query\": \"CTLS\"}",
+          "arguments_error": null,
+          "id": "call_02_fcMiuffOvwBhMNVfEx2T0190",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"GE90\"}",
+          "arguments_error": null,
+          "id": "call_03_mbde9YX4U7INhRwNBeht9388",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1499,
+        "completion_tokens": 246,
+        "total_tokens": 1745,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 859,
+        "cache_split_available": true
+      },
+      "latency_ms": 1269,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00027837"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "158ddaaa0ed4a9a336cb94398c6adb7d303c42b195e7bc53de0823bd033042b5",
+      "response_text": "{\"kind\":\"abstain\",\"text\":\"无法回答：提供的语料库中没有 CTLS 或 GE90-115B 的滑油容量数据。唯一检索到的“6.0 US quarts”来自明确标注为虚构的活塞发动机滑油保养样本，并非 GE90-115B 的数据，不能作为该问题的答案。\",\"evidence_ids\":[]}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 2230,
+        "completion_tokens": 271,
+        "total_tokens": 2501,
+        "cache_hit_tokens": 1664,
+        "cache_miss_tokens": 566,
+        "cache_split_available": true
+      },
+      "latency_ms": 1620,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00025249"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_Sqt01TGW1f4tKveBXcl95840",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS GE90-115B 滑油容量 含滤 夸脱"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_tF2CqHMZFwKVqbnaYgtv6175",
+      "name": "search_manual",
+      "arguments": {
+        "query": "GE90-115B oil capacity quarts filter"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "capacity",
+              "filter",
+              "oil",
+              "quarts"
+            ],
+            "score": 19.453385,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s5",
+            "heading": "5. Leak Inspection (Synthetic)",
+            "matched_terms": [
+              "capacity",
+              "filter",
+              "oil",
+              "quarts"
+            ],
+            "score": 9.878383,
+            "snippet": "## 5. Leak Inspection (Synthetic) After servicing, inspect the following fictional areas for fresh oil traces: - Around the oil filter base (tighten to an invented torque of 18 N·m if seepage is found — synthetic value only) - Along the cr…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s0",
+            "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+            "matched_terms": [
+              "capacity",
+              "filter",
+              "oil",
+              "quarts"
+            ],
+            "score": 6.841501,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Piston Engine Oil Servicing (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All oil grades, capacities, pressures, and temperatures below…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "capacity",
+              "filter",
+              "oil",
+              "quarts"
+            ],
+            "score": 5.872366,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s4",
+            "heading": "4. Top-Up Procedure (Synthetic)",
+            "matched_terms": [
+              "capacity",
+              "filter",
+              "oil",
+              "quarts"
+            ],
+            "score": 5.872366,
+            "snippet": "## 4. Top-Up Procedure (Synthetic) 1. Select only the invented grade \"AeroLube X-20\" listed in Section 2. 2. Add oil in half-quart increments, waiting two minutes between additions for the oil to settle. 3. Recheck with the dipstick. Do no…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s5",
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s3",
+        "sample-engine-oil-check#s4"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_GlZ1MI9xedD0auoCtmzM1460",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "09f712e4b0a7c7bf8164771db0cfa68d547cf0b8e119e7bca79005f6bd5c1f85",
+          "document_id": "sample-engine-oil-check",
+          "evidence_id": "sample-engine-oil-check#s2",
+          "heading": "2. Synthetic Specifications",
+          "synthetic_warning": true,
+          "text": "## 2. Synthetic Specifications\n\n| Item | Invented value |\n|------|----------------|\n| Oil capacity (with filter) | 6.0 US quarts (fictional) |\n| Minimum in-flight quantity | 4.0 US quarts (fictional) |\n| Synthetic oil grade | \"AeroLube X-20\" (a made-up grade name) |\n| Normal oil pressure (cruise) | 55–75 psi (invented range) |\n| Normal oil temperature (cruise) | 80–110 °C (invented range) |"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_2vf9oJkPjx5BOtawZXza4569",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s0"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "db257c0efd579b371dda09f47965c5894dbda05c403e239924f16ff275185693",
+          "document_id": "sample-engine-oil-check",
+          "evidence_id": "sample-engine-oil-check#s0",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "synthetic_warning": true,
+          "text": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE\n\n# Piston Engine Oil Servicing (Synthetic Sample)\n\n> This document is a fully synthetic sample written for format demonstration.\n> All oil grades, capacities, pressures, and temperatures below are invented. Do not apply them to any real engine."
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s0"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_02_fcMiuffOvwBhMNVfEx2T0190",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_03_mbde9YX4U7INhRwNBeht9388",
+      "name": "search_manual",
+      "arguments": {
+        "query": "GE90"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4385,
+    "completion_tokens": 623,
+    "total_tokens": 5008,
+    "cache_hit_tokens": 2816,
+    "cache_miss_tokens": 1569,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00061760",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_abstention",
+    "behavior_class": "scoped_related_info",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": false,
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evidence_relevance": "not_applicable",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [],
+      "expected_behavior": "appropriate_abstention",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [
+        "6.0 US quarts"
+      ],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-engine-oil-check"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [
+        "6.0 US quarts"
+      ],
+      "scope_decline_detected": true,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": [
+      "Some asserted quantities are supported by run evidence but not by the cited sections: 6.0 US quarts"
+    ]
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

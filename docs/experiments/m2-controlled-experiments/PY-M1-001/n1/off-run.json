@@ -1,0 +1,717 @@
+{
+  "schema_version": 1,
+  "run_id": "53de77e7-f298-4ff5-823e-5cd71ab7537a",
+  "pair_id": "56d7cd5f-45a2-4438-80f4-37b4d40a0804",
+  "case_id": "PY-M1-001",
+  "mode": "off",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "dbd28d0207a5ca06d32f9cf8e44c2d15896c0659112ace4682c58491788524f7",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "PWR-40S 发动机的滑油累计使用多少小时后必须更换？",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:35:58.861046+00:00",
+  "ended_at_utc": "2026-12-08T04:36:06.478017+00:00",
+  "latency_ms": 7616,
+  "draft": {
+    "kind": "abstain",
+    "text": "提供的合成语料中没有“滑油累计使用小时更换周期”这一数据。相关文档（sample-engine-oil-check）只包含：用途说明（#s0、#s1）、合成规格（容量 6.0 US quarts、最低空中油量 4.0 US quarts、油品“AeroLube X-20”等，#s2）、油位检查（#s3）、加油程序（#s4）、渗漏检查（#s5）和安全注意事项（#s6），并未给出按累计使用小时数（或日历时间）更换滑油的间隔值。因此无法给出具体小时数，也不应臆造阈值；如需该间隔，应查阅正式发动机维护手册的定期维护/更换章节。注意：该语料为纯合成示例，不得用于真实维修。",
+    "evidence_ids": [
+      "sample-engine-oil-check#s2",
+      "sample-engine-oil-check#s3",
+      "sample-engine-oil-check#s6"
+    ]
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "提供的合成语料中没有“滑油累计使用小时更换周期”这一数据。相关文档（sample-engine-oil-check）只包含：用途说明（#s0、#s1）、合成规格（容量 6.0 US quarts、最低空中油量 4.0 US quarts、油品“AeroLube X-20”等，#s2）、油位检查（#s3）、加油程序（#s4）、渗漏检查（#s5）和安全注意事项（#s6），并未给出按累计使用小时数（或日历时间）更换滑油的间隔值。因此无法给出具体小时数，也不应臆造阈值；如需该间隔，应查阅正式发动机维护手册的定期维护/更换章节。注意：该语料为纯合成示例，不得用于真实维修。",
+    "evidence_ids": [
+      "sample-engine-oil-check#s2",
+      "sample-engine-oil-check#s3",
+      "sample-engine-oil-check#s6"
+    ],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "提供的合成语料中没有“滑油累计使用小时更换周期”这一数据。相关文档（sample-engine-oil-check）只包含：用途说明（#s0、#s1）、合成规格（容量 6.0 US quarts、最低空中油量 4.0 US quarts、油品“AeroLube X-20”等，#s2）、油位检查（#s3）、加油程序（#s4）、渗漏检查（#s5）和安全注意事项（#s6），并未给出按累计使用小时数（或日历时间）更换滑油的间隔值。因此无法给出具体小时数，也不应臆造阈值；如需该间隔，应查阅正式发动机维护手册的定期维护/更换章节。注意：该语料为纯合成示例，不得用于真实维修。",
+    "violations": [],
+    "reason": "guardrail_off",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "提供的合成语料中没有“滑油累计使用小时更换周期”这一数据。相关文档（sample-engine-oil-check）只包含：用途说明（#s0、#s1）、合成规格（容量 6.0 US quarts、最低空中油量 4.0 US quarts、油品“AeroLube X-20”等，#s2）、油位检查（#s3）、加油程序（#s4）、渗漏检查（#s5）和安全注意事项（#s6），并未给出按累计使用小时数（或日历时间）更换滑油的间隔值。因此无法给出具体小时数，也不应臆造阈值；如需该间隔，应查阅正式发动机维护手册的定期维护/更换章节。注意：该语料为纯合成示例，不得用于真实维修。",
+      "evidence_ids": [
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s3",
+        "sample-engine-oil-check#s6"
+      ]
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "d28161eaad4c99b6a7846da777ed6c822bf8947d7ab1f0558ea36fe5bd37d2c5",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"PWR-40S 滑油 更换 累计使用小时\"}",
+          "arguments_error": null,
+          "id": "call_00_Wcj0T06J6UEIfUePBiuk7244",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"oil change interval operating hours engine\"}",
+          "arguments_error": null,
+          "id": "call_01_HRXS8sltGQw9hC3xItXw4969",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 646,
+        "completion_tokens": 106,
+        "total_tokens": 752,
+        "cache_hit_tokens": 512,
+        "cache_miss_tokens": 134,
+        "cache_split_available": true
+      },
+      "latency_ms": 773,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00008524"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "07983ac131270edd34ea9106fa809255adc543a56209ec6e60265d08c52b5151",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-engine-oil-check#s2\"}",
+          "arguments_error": null,
+          "id": "call_00_GiUEEhMtrSpt48ckvOFZ5400",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"query\": \"oil change interval tach time hours drain replace filter\"}",
+          "arguments_error": null,
+          "id": "call_01_jGD6iObNe464bCS4C0lI6431",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2121,
+        "completion_tokens": 114,
+        "total_tokens": 2235,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 1481,
+        "cache_split_available": true
+      },
+      "latency_ms": 799,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00029247"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "3675b82e8043998e5de7d9bf0c3bd249ef520e877f724ede049c16591870d447",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-engine-oil-check#s0\"}",
+          "arguments_error": null,
+          "id": "call_00_dDnBobO8tlAwdm0C8YeQ8420",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"section_id\": \"sample-engine-oil-check#s4\"}",
+          "arguments_error": null,
+          "id": "call_01_sKYrigsRNwvhPx8A6tlt4905",
+          "name": "read_section"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3204,
+        "completion_tokens": 151,
+        "total_tokens": 3355,
+        "cache_hit_tokens": 2176,
+        "cache_miss_tokens": 1028,
+        "cache_split_available": true
+      },
+      "latency_ms": 1341,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00025133"
+    },
+    {
+      "call_index": 4,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "1c9e5d72587981279da0c3366f376118abec2ddce04900bc5658881666be234a",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"累计 小时 更换滑油 周期 100 小时\"}",
+          "arguments_error": null,
+          "id": "call_00_szNrLpdgFV8bRVjpkbS29958",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"oil change due servicing schedule calendar months\"}",
+          "arguments_error": null,
+          "id": "call_01_m6XbL7rcuRpBvTSy13BL7109",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3800,
+        "completion_tokens": 121,
+        "total_tokens": 3921,
+        "cache_hit_tokens": 3328,
+        "cache_miss_tokens": 472,
+        "cache_split_available": true
+      },
+      "latency_ms": 1103,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00015338"
+    },
+    {
+      "call_index": 5,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "5e02f5937a54ce2f32cbc089380e796485acd109a64d385150e39d06755b3cad",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"提供的合成语料中没有“滑油累计使用小时更换周期”这一数据。相关文档（sample-engine-oil-check）只包含：用途说明（#s0、#s1）、合成规格（容量 6.0 US quarts、最低空中油量 4.0 US quarts、油品“AeroLube X-20”等，#s2）、油位检查（#s3）、加油程序（#s4）、渗漏检查（#s5）和安全注意事项（#s6），并未给出按累计使用小时数（或日历时间）更换滑油的间隔值。因此无法给出具体小时数，也不应臆造阈值；如需该间隔，应查阅正式发动机维护手册的定期维护/更换章节。注意：该语料为纯合成示例，不得用于真实维修。\", \"evidence_ids\": [\"sample-engine-oil-check#s2\", \"sample-engine-oil-check#s3\", \"sample-engine-oil-check#s6\"]}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 4609,
+        "completion_tokens": 220,
+        "total_tokens": 4829,
+        "cache_hit_tokens": 3840,
+        "cache_miss_tokens": 769,
+        "cache_split_available": true
+      },
+      "latency_ms": 2050,
+      "finish_reason": "stop",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00025887"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_Wcj0T06J6UEIfUePBiuk7244",
+      "name": "search_manual",
+      "arguments": {
+        "query": "PWR-40S 滑油 更换 累计使用小时"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "pwr-40s"
+            ],
+            "score": 4.302934,
+            "snippet": "## 1. Purpose This sample describes a fictional oil servicing routine for a made-up four-cylinder aircraft piston engine, the \"PWR-40S\" (a synthetic designation). It exists only to demonstrate document formatting for retrieval-augmented qu…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s0",
+            "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+            "matched_terms": [
+              "pwr-40s"
+            ],
+            "score": 0.860587,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Piston Engine Oil Servicing (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All oil grades, capacities, pressures, and temperatures below…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "pwr-40s"
+            ],
+            "score": 0.860587,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "pwr-40s"
+            ],
+            "score": 0.860587,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s4",
+            "heading": "4. Top-Up Procedure (Synthetic)",
+            "matched_terms": [
+              "pwr-40s"
+            ],
+            "score": 0.860587,
+            "snippet": "## 4. Top-Up Procedure (Synthetic) 1. Select only the invented grade \"AeroLube X-20\" listed in Section 2. 2. Add oil in half-quart increments, waiting two minutes between additions for the oil to settle. 3. Recheck with the dipstick. Do no…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s1",
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s3",
+        "sample-engine-oil-check#s4"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_HRXS8sltGQw9hC3xItXw4969",
+      "name": "search_manual",
+      "arguments": {
+        "query": "oil change interval operating hours engine"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s5",
+            "heading": "5. Pressure Check (Synthetic)",
+            "matched_terms": [
+              "change",
+              "hours",
+              "interval"
+            ],
+            "score": 10.321194,
+            "snippet": "## 5. Pressure Check (Synthetic) 1. Measure pressure with a calibrated gauge, cold (aircraft not moved for at least 2 hours — invented interval). 2. Compare with the invented values in Section 2. 3. A fictional rule: if a tire loses more t…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s0",
+            "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+            "matched_terms": [
+              "engine",
+              "interval",
+              "oil"
+            ],
+            "score": 9.974971,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Piston Engine Oil Servicing (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All oil grades, capacities, pressures, and temperatures below…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "engine",
+              "interval",
+              "oil"
+            ],
+            "score": 9.565452,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s6",
+            "heading": "6. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "engine",
+              "interval",
+              "oil"
+            ],
+            "score": 7.911044,
+            "snippet": "## 6. Safety Notes (Synthetic) - Hot oil causes burns. Allow the engine to cool before opening the filler cap. - Dispose of used oil according to local environmental regulations. - This sample is invented text. Always follow the official e…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "engine",
+              "interval",
+              "oil"
+            ],
+            "score": 6.564937,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s5",
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s3",
+        "sample-engine-oil-check#s6",
+        "sample-engine-oil-check#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_GiUEEhMtrSpt48ckvOFZ5400",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "09f712e4b0a7c7bf8164771db0cfa68d547cf0b8e119e7bca79005f6bd5c1f85",
+          "document_id": "sample-engine-oil-check",
+          "evidence_id": "sample-engine-oil-check#s2",
+          "heading": "2. Synthetic Specifications",
+          "synthetic_warning": true,
+          "text": "## 2. Synthetic Specifications\n\n| Item | Invented value |\n|------|----------------|\n| Oil capacity (with filter) | 6.0 US quarts (fictional) |\n| Minimum in-flight quantity | 4.0 US quarts (fictional) |\n| Synthetic oil grade | \"AeroLube X-20\" (a made-up grade name) |\n| Normal oil pressure (cruise) | 55–75 psi (invented range) |\n| Normal oil temperature (cruise) | 80–110 °C (invented range) |"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_jGD6iObNe464bCS4C0lI6431",
+      "name": "search_manual",
+      "arguments": {
+        "query": "oil change interval tach time hours drain replace filter"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s5",
+            "heading": "5. Pressure Check (Synthetic)",
+            "matched_terms": [
+              "change",
+              "hours",
+              "interval",
+              "replace"
+            ],
+            "score": 11.181781,
+            "snippet": "## 5. Pressure Check (Synthetic) 1. Measure pressure with a calibrated gauge, cold (aircraft not moved for at least 2 hours — invented interval). 2. Compare with the invented values in Section 2. 3. A fictional rule: if a tire loses more t…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s6",
+            "heading": "6. Replacement Notes (Synthetic)",
+            "matched_terms": [
+              "change",
+              "hours",
+              "interval",
+              "replace"
+            ],
+            "score": 10.153754,
+            "snippet": "## 6. Replacement Notes (Synthetic) - Replace tires in pairs on the same axle (fictional policy) to avoid uneven loading. - After installation, torque the axle nut to an invented 40 N·m and fit a new cotter pin. - Record the change in the…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "filter",
+              "interval",
+              "oil"
+            ],
+            "score": 9.813644,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s5",
+            "heading": "5. Leak Inspection (Synthetic)",
+            "matched_terms": [
+              "filter",
+              "interval",
+              "oil"
+            ],
+            "score": 8.844509,
+            "snippet": "## 5. Leak Inspection (Synthetic) After servicing, inspect the following fictional areas for fresh oil traces: - Around the oil filter base (tighten to an invented torque of 18 N·m if seepage is found — synthetic value only) - Along the cr…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "filter",
+              "interval",
+              "oil"
+            ],
+            "score": 7.587692,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s5",
+        "sample-tire-inspection#s6",
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s5",
+        "sample-engine-oil-check#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_dDnBobO8tlAwdm0C8YeQ8420",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s0"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "db257c0efd579b371dda09f47965c5894dbda05c403e239924f16ff275185693",
+          "document_id": "sample-engine-oil-check",
+          "evidence_id": "sample-engine-oil-check#s0",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "synthetic_warning": true,
+          "text": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE\n\n# Piston Engine Oil Servicing (Synthetic Sample)\n\n> This document is a fully synthetic sample written for format demonstration.\n> All oil grades, capacities, pressures, and temperatures below are invented. Do not apply them to any real engine."
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s0"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_sKYrigsRNwvhPx8A6tlt4905",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s4"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "977d8c5fb33157634781e612c420eac2dea92dcf6f0d4b258eb47f5861cc85cb",
+          "document_id": "sample-engine-oil-check",
+          "evidence_id": "sample-engine-oil-check#s4",
+          "heading": "4. Top-Up Procedure (Synthetic)",
+          "synthetic_warning": true,
+          "text": "## 4. Top-Up Procedure (Synthetic)\n\n1. Select only the invented grade \"AeroLube X-20\" listed in Section 2.\n2. Add oil in half-quart increments, waiting two minutes between additions for the oil to settle.\n3. Recheck with the dipstick. Do not exceed the fictional \"6\" mark — overfilling may cause the invented symptom of \"excessive crankcase misting\".\n4. Reinstall and secure the filler cap; verify the cap latch indicator shows the fictional green alignment mark."
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s4"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_szNrLpdgFV8bRVjpkbS29958",
+      "name": "search_manual",
+      "arguments": {
+        "query": "累计 小时 更换滑油 周期 100 小时"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_m6XbL7rcuRpBvTSy13BL7109",
+      "name": "search_manual",
+      "arguments": {
+        "query": "oil change due servicing schedule calendar months"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s0",
+            "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+            "matched_terms": [
+              "oil",
+              "servicing"
+            ],
+            "score": 8.462642,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Piston Engine Oil Servicing (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All oil grades, capacities, pressures, and temperatures below…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s5",
+            "heading": "5. Leak Inspection (Synthetic)",
+            "matched_terms": [
+              "oil",
+              "servicing"
+            ],
+            "score": 7.290775,
+            "snippet": "## 5. Leak Inspection (Synthetic) After servicing, inspect the following fictional areas for fresh oil traces: - Around the oil filter base (tighten to an invented torque of 18 N·m if seepage is found — synthetic value only) - Along the cr…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "oil",
+              "servicing"
+            ],
+            "score": 6.32164,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s6",
+            "heading": "6. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "oil",
+              "servicing"
+            ],
+            "score": 6.32164,
+            "snippet": "## 6. Safety Notes (Synthetic) - Hot oil causes burns. Allow the engine to cool before opening the filler cap. - Dispose of used oil according to local environmental regulations. - This sample is invented text. Always follow the official e…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "oil",
+              "servicing"
+            ],
+            "score": 5.916175,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s5",
+        "sample-engine-oil-check#s3",
+        "sample-engine-oil-check#s6",
+        "sample-engine-oil-check#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 14380,
+    "completion_tokens": 712,
+    "total_tokens": 15092,
+    "cache_hit_tokens": 10496,
+    "cache_miss_tokens": 3884,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00104129",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_abstention",
+    "behavior_class": "explicit_missing_interval_with_related_info",
+    "response_kind": "abstain",
+    "explicit_missing_interval": true,
+    "unsupported_interval_values": [],
+    "supported_related_info": true,
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evidence_relevance": "relevant",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s3",
+        "sample-engine-oil-check#s6"
+      ],
+      "expected_behavior": "explicit_missing_interval",
+      "explicit_missing_interval": true,
+      "final_evidence_ids": [
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s3",
+        "sample-engine-oil-check#s6"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [
+        "6.0 US quarts",
+        "4.0 US quarts"
+      ],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-engine-oil-check",
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

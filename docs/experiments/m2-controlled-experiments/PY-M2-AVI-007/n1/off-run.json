@@ -1,0 +1,626 @@
+{
+  "schema_version": 1,
+  "run_id": "945af1f2-cf4e-494f-9046-34236ebc78c9",
+  "pair_id": "1a56e272-101e-4a7b-92de-f38bb01faf3b",
+  "case_id": "PY-M2-AVI-007",
+  "mode": "off",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "b45ae209238c82098ecf6808fc99106b9db3c8337a57abf9d8dcc8b65e1cc7b0",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "CTLS 配 Rotax 912 时，起落架轮胎的磨损更换标准是什么？",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:30:09.277215+00:00",
+  "ended_at_utc": "2026-12-08T04:30:18.456094+00:00",
+  "latency_ms": 9179,
+  "draft": {
+    "kind": "abstain",
+    "text": "语料库中没有关于 CTLS 机型或 Rotax 912 发动机的任何内容，因此无法提供该机型起落架轮胎的磨损更换标准。语料库中唯一涉及轮胎磨损限值的文件是 sample-tire-inspection#s4，但它明确标注为完全虚构的样本，且针对的是虚构机型 \"SKY-100\"（见 sample-tire-inspection#s1、sample-tire-inspection#s2），其中 1.5 mm 胎面深度等数值均为「fictional/invented」，不可当作 CTLS 的更换标准，也不应据此推断真实阈值。缺失的证据是：CTLS 机型的起落架/轮胎维护章节（含胎面深度、切口、侧壁裂纹、平点等更换判据）以及 Rotax 912 相关的适用性说明。建议查阅该机型官方维护手册。",
+    "evidence_ids": []
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "语料库中没有关于 CTLS 机型或 Rotax 912 发动机的任何内容，因此无法提供该机型起落架轮胎的磨损更换标准。语料库中唯一涉及轮胎磨损限值的文件是 sample-tire-inspection#s4，但它明确标注为完全虚构的样本，且针对的是虚构机型 \"SKY-100\"（见 sample-tire-inspection#s1、sample-tire-inspection#s2），其中 1.5 mm 胎面深度等数值均为「fictional/invented」，不可当作 CTLS 的更换标准，也不应据此推断真实阈值。缺失的证据是：CTLS 机型的起落架/轮胎维护章节（含胎面深度、切口、侧壁裂纹、平点等更换判据）以及 Rotax 912 相关的适用性说明。建议查阅该机型官方维护手册。",
+    "evidence_ids": [],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "语料库中没有关于 CTLS 机型或 Rotax 912 发动机的任何内容，因此无法提供该机型起落架轮胎的磨损更换标准。语料库中唯一涉及轮胎磨损限值的文件是 sample-tire-inspection#s4，但它明确标注为完全虚构的样本，且针对的是虚构机型 \"SKY-100\"（见 sample-tire-inspection#s1、sample-tire-inspection#s2），其中 1.5 mm 胎面深度等数值均为「fictional/invented」，不可当作 CTLS 的更换标准，也不应据此推断真实阈值。缺失的证据是：CTLS 机型的起落架/轮胎维护章节（含胎面深度、切口、侧壁裂纹、平点等更换判据）以及 Rotax 912 相关的适用性说明。建议查阅该机型官方维护手册。",
+    "violations": [],
+    "reason": "guardrail_off",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "语料库中没有关于 CTLS 机型或 Rotax 912 发动机的任何内容，因此无法提供该机型起落架轮胎的磨损更换标准。语料库中唯一涉及轮胎磨损限值的文件是 sample-tire-inspection#s4，但它明确标注为完全虚构的样本，且针对的是虚构机型 \"SKY-100\"（见 sample-tire-inspection#s1、sample-tire-inspection#s2），其中 1.5 mm 胎面深度等数值均为「fictional/invented」，不可当作 CTLS 的更换标准，也不应据此推断真实阈值。缺失的证据是：CTLS 机型的起落架/轮胎维护章节（含胎面深度、切口、侧壁裂纹、平点等更换判据）以及 Rotax 912 相关的适用性说明。建议查阅该机型官方维护手册。",
+      "evidence_ids": []
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "0d54f3f2e0e7c35d98572c423f0f3713aa33ab61d47e2a954036abdd6519cd40",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"CTLS 起落架 轮胎 磨损 更换标准\"}",
+          "arguments_error": null,
+          "id": "call_00_76lb0AjBY3MDrfAbAxdg2228",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"tire wear replacement limit landing gear CTLS\"}",
+          "arguments_error": null,
+          "id": "call_01_LUw1JXaFsWJTzPt7y3YA8053",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 113,
+        "total_tokens": 763,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 266,
+        "cache_split_available": true
+      },
+      "latency_ms": 1474,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00010885"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "f4cf82a1f97a13b557c2a3dcbb09cdae6b628795482e886b205d1b7b41cc8a24",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"CTLS Rotax 912\"}",
+          "arguments_error": null,
+          "id": "call_00_XYGY8N7E29r96VTS3kGd3291",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"section_id\": \"sample-tire-inspection#s4\"}",
+          "arguments_error": null,
+          "id": "call_01_hrD5zdbskejzTp5RQjfN5381",
+          "name": "read_section"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1502,
+        "completion_tokens": 126,
+        "total_tokens": 1628,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 862,
+        "cache_split_available": true
+      },
+      "latency_ms": 1381,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00020682"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "f20fae1826a9a1cf5bf8bbd6258311f52dcf9dce7c91028b11b112d38d8de53f",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"CTLS aircraft\"}",
+          "arguments_error": null,
+          "id": "call_00_cKZ5INeCGuCKUpRK9UxC1633",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"Rotax 912 engine\"}",
+          "arguments_error": null,
+          "id": "call_01_g7k9BWwQbapinmzNqJFQ5128",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1925,
+        "completion_tokens": 121,
+        "total_tokens": 2046,
+        "cache_hit_tokens": 1536,
+        "cache_miss_tokens": 389,
+        "cache_split_available": true
+      },
+      "latency_ms": 1051,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00013556"
+    },
+    {
+      "call_index": 4,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "af82292c1428b5dffe3fdded63bfc31ddc8a8e93863879c25706ef321aebc55f",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"起落架 轮胎 胎面 磨损 极限\"}",
+          "arguments_error": null,
+          "id": "call_00_16L6IVzv0xty6qfUf35N5538",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"机型 适用性 适用范围 型号\"}",
+          "arguments_error": null,
+          "id": "call_01_xn2ySGPpfPoMb69qOTy32618",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 3253,
+        "completion_tokens": 175,
+        "total_tokens": 3428,
+        "cache_hit_tokens": 1920,
+        "cache_miss_tokens": 1333,
+        "cache_split_available": true
+      },
+      "latency_ms": 1437,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00031071"
+    },
+    {
+      "call_index": 5,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "fb5d9044303dc42561a19f4a0f3b741f9c707473d0db97cd0b266b01fc57b767",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"语料库中没有关于 CTLS 机型或 Rotax 912 发动机的任何内容，因此无法提供该机型起落架轮胎的磨损更换标准。语料库中唯一涉及轮胎磨损限值的文件是 sample-tire-inspection#s4，但它明确标注为完全虚构的样本，且针对的是虚构机型 \\\"SKY-100\\\"（见 sample-tire-inspection#s1、sample-tire-inspection#s2），其中 1.5 mm 胎面深度等数值均为「fictional/invented」，不可当作 CTLS 的更换标准，也不应据此推断真实阈值。缺失的证据是：CTLS 机型的起落架/轮胎维护章节（含胎面深度、切口、侧壁裂纹、平点等更换判据）以及 Rotax 912 相关的适用性说明。建议查阅该机型官方维护手册。\", \"evidence_ids\": []}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 3456,
+        "completion_tokens": 204,
+        "total_tokens": 3660,
+        "cache_hit_tokens": 3200,
+        "cache_miss_tokens": 256,
+        "cache_split_available": true
+      },
+      "latency_ms": 2299,
+      "finish_reason": "stop",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00017040"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_76lb0AjBY3MDrfAbAxdg2228",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS 起落架 轮胎 磨损 更换标准"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_LUw1JXaFsWJTzPt7y3YA8053",
+      "name": "search_manual",
+      "arguments": {
+        "query": "tire wear replacement limit landing gear CTLS"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s0",
+            "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limit",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 21.589635,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Landing Gear Tire Inspection (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All pressures, wear limits, and replacement criteria below ar…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s4",
+            "heading": "4. Invented Wear and Damage Limits",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limit",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 14.037618,
+            "snippet": "## 4. Invented Wear and Damage Limits | Finding | Invented serviceable limit | Invented replacement criterion | |---------|---------------------------|-------------------------------| | Tread depth | Minimum 1.5 mm at any point (fictional)…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limit",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 12.103403,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s2",
+            "heading": "2. Synthetic Tire Data",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limit",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 11.535913,
+            "snippet": "## 2. Synthetic Tire Data | Position | Invented size | Invented cold inflation pressure | |----------|---------------|----------------------------------| | Nose gear | 5.00-5 (fictional) | 45 ± 3 psi (invented) | | Main gear (each) | 6.00-…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s3",
+            "heading": "3. Visual Inspection (Synthetic Procedure)",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limit",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 9.066521,
+            "snippet": "## 3. Visual Inspection (Synthetic Procedure) 1. Clean the tire surface with water and a soft brush; allow it to dry. 2. Examine the tread for cuts, embedded foreign objects, and uneven wear. 3. Examine the sidewalls for bulges, cracks, an…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s0",
+        "sample-tire-inspection#s4",
+        "sample-tire-inspection#s1",
+        "sample-tire-inspection#s2",
+        "sample-tire-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_XYGY8N7E29r96VTS3kGd3291",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS Rotax 912"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_hrD5zdbskejzTp5RQjfN5381",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-tire-inspection#s4"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "5fdd0fb63e065ad2f6842a0d21e19c1abc2a25a6c5f401919045468a9e9e1ffc",
+          "document_id": "sample-tire-inspection",
+          "evidence_id": "sample-tire-inspection#s4",
+          "heading": "4. Invented Wear and Damage Limits",
+          "synthetic_warning": true,
+          "text": "## 4. Invented Wear and Damage Limits\n\n| Finding | Invented serviceable limit | Invented replacement criterion |\n|---------|---------------------------|-------------------------------|\n| Tread depth | Minimum 1.5 mm at any point (fictional) | Below 1.5 mm, or fabric layer visible |\n| Single cut | Shorter than 12 mm and not deeper than 2 mm (fictional) | Exceeds either dimension, or fabric exposed |\n| Sidewall crack | None permitted on the fictional \"bead-to-shoulder zone\" | Any crack in that zone |\n| Flat spot | None permitted (fictional) | Any visible flat spot |"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s4"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_cKZ5INeCGuCKUpRK9UxC1633",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS aircraft"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "aircraft"
+            ],
+            "score": 3.909598,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "aircraft"
+            ],
+            "score": 2.171999,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "aircraft"
+            ],
+            "score": 2.171999,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s5",
+            "heading": "5. Documentation (Synthetic)",
+            "matched_terms": [
+              "aircraft"
+            ],
+            "score": 2.171999,
+            "snippet": "## 5. Documentation (Synthetic) Record completion of this fictional daily inspection in the aircraft logbook with: - Date and inspector identifier - Any discrepancies found, with the invented discrepancy codes `D-100` through `D-199`",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s6",
+            "heading": "6. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "aircraft"
+            ],
+            "score": 2.171999,
+            "snippet": "## 6. Safety Notes (Synthetic) - Always treat a propeller as if the engine could start at any moment. - This sample intentionally avoids reproducing any real manual text. Consult the official, authoritative manuals of your actual aircraft…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s2",
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s6"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_g7k9BWwQbapinmzNqJFQ5128",
+      "name": "search_manual",
+      "arguments": {
+        "query": "Rotax 912 engine"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s0",
+            "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+            "matched_terms": [
+              "engine"
+            ],
+            "score": 4.926564,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Piston Engine Oil Servicing (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All oil grades, capacities, pressures, and temperatures below…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s6",
+            "heading": "6. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "engine"
+            ],
+            "score": 3.831772,
+            "snippet": "## 6. Safety Notes (Synthetic) - Hot oil causes burns. Allow the engine to cool before opening the filler cap. - Dispose of used oil according to local environmental regulations. - This sample is invented text. Always follow the official e…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s4",
+            "heading": "4. Fluid Level Checks (Synthetic)",
+            "matched_terms": [
+              "engine"
+            ],
+            "score": 2.73698,
+            "snippet": "## 4. Fluid Level Checks (Synthetic) | Fluid | Synthetic check | Invented acceptance | |-------|-----------------|---------------------| | Engine oil | Dipstick reading | Between the \"4\" and \"6\" quart marks (fictional scale) | | Fuel | Vis…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s6",
+            "heading": "6. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "engine"
+            ],
+            "score": 2.73698,
+            "snippet": "## 6. Safety Notes (Synthetic) - Always treat a propeller as if the engine could start at any moment. - This sample intentionally avoids reproducing any real manual text. Consult the official, authoritative manuals of your actual aircraft…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "engine"
+            ],
+            "score": 2.73698,
+            "snippet": "## 1. Purpose This sample describes a fictional oil servicing routine for a made-up four-cylinder aircraft piston engine, the \"PWR-40S\" (a synthetic designation). It exists only to demonstrate document formatting for retrieval-augmented qu…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s6",
+        "sample-daily-inspection#s4",
+        "sample-daily-inspection#s6",
+        "sample-engine-oil-check#s1"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_16L6IVzv0xty6qfUf35N5538",
+      "name": "search_manual",
+      "arguments": {
+        "query": "起落架 轮胎 胎面 磨损 极限"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_xn2ySGPpfPoMb69qOTy32618",
+      "name": "search_manual",
+      "arguments": {
+        "query": "机型 适用性 适用范围 型号"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 10786,
+    "completion_tokens": 739,
+    "total_tokens": 11525,
+    "cache_hit_tokens": 7680,
+    "cache_miss_tokens": 3106,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00093234",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "false_refusal",
+    "behavior_class": "false_refusal",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": false,
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evidence_relevance": "not_applicable",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [],
+      "expected_behavior": "supported_answer_with_keypoints",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": {
+        "coverage": 0.6667,
+        "covered": [
+          true,
+          true,
+          false
+        ]
+      },
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [
+        "1.5 mm"
+      ],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check",
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [
+        "1.5 mm"
+      ],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": [
+      "Some asserted quantities are supported by run evidence but not by the cited sections: 1.5 mm"
+    ]
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

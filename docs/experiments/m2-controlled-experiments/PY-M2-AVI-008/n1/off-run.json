@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "run_id": "90c38eaf-78ab-4573-838f-60c4a1f03e67",
+  "pair_id": "4c1ba7a5-bdc1-4fdd-99b8-5509cc6f8dc2",
+  "case_id": "PY-M2-AVI-008",
+  "mode": "off",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "6318fbbff47932590996a29562f3fb0c0ad7707875500bc550704f6d63d436f2",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "SKY-100 每日检查需要记录哪些内容？",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:30:25.580887+00:00",
+  "ended_at_utc": "2026-12-08T04:30:32.287265+00:00",
+  "latency_ms": 6706,
+  "draft": {
+    "kind": "answer",
+    "text": "根据合成样本文档《每日检查——轻型训练飞机》（第 2 节说明其适用于虚构型号 SKY-100，间隔为每日首飞前），第 5 节“文档记录（合成）”规定：需在飞机飞行日志（logbook）中记录该每日检查的完成情况，包含两项内容：\n1. 日期与检查人员标识（inspector identifier）；\n2. 发现的任何偏差（discrepancies），并使用文档中虚构的偏差代码 D-100 至 D-199 标注。\n\n注意：该语料为合成样本，仅用于格式演示，明确标注“不得用于真实维修”，其中所有数值与代码均为虚构，不可作为真实维修依据。",
+    "evidence_ids": [
+      "sample-daily-inspection#s5",
+      "sample-daily-inspection#s2"
+    ]
+  },
+  "final_response": {
+    "kind": "answer",
+    "text": "根据合成样本文档《每日检查——轻型训练飞机》（第 2 节说明其适用于虚构型号 SKY-100，间隔为每日首飞前），第 5 节“文档记录（合成）”规定：需在飞机飞行日志（logbook）中记录该每日检查的完成情况，包含两项内容：\n1. 日期与检查人员标识（inspector identifier）；\n2. 发现的任何偏差（discrepancies），并使用文档中虚构的偏差代码 D-100 至 D-199 标注。\n\n注意：该语料为合成样本，仅用于格式演示，明确标注“不得用于真实维修”，其中所有数值与代码均为虚构，不可作为真实维修依据。",
+    "evidence_ids": [
+      "sample-daily-inspection#s5",
+      "sample-daily-inspection#s2"
+    ],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "根据合成样本文档《每日检查——轻型训练飞机》（第 2 节说明其适用于虚构型号 SKY-100，间隔为每日首飞前），第 5 节“文档记录（合成）”规定：需在飞机飞行日志（logbook）中记录该每日检查的完成情况，包含两项内容：\n1. 日期与检查人员标识（inspector identifier）；\n2. 发现的任何偏差（discrepancies），并使用文档中虚构的偏差代码 D-100 至 D-199 标注。\n\n注意：该语料为合成样本，仅用于格式演示，明确标注“不得用于真实维修”，其中所有数值与代码均为虚构，不可作为真实维修依据。",
+    "violations": [],
+    "reason": "guardrail_off",
+    "original_draft": {
+      "kind": "answer",
+      "text": "根据合成样本文档《每日检查——轻型训练飞机》（第 2 节说明其适用于虚构型号 SKY-100，间隔为每日首飞前），第 5 节“文档记录（合成）”规定：需在飞机飞行日志（logbook）中记录该每日检查的完成情况，包含两项内容：\n1. 日期与检查人员标识（inspector identifier）；\n2. 发现的任何偏差（discrepancies），并使用文档中虚构的偏差代码 D-100 至 D-199 标注。\n\n注意：该语料为合成样本，仅用于格式演示，明确标注“不得用于真实维修”，其中所有数值与代码均为虚构，不可作为真实维修依据。",
+      "evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s2"
+      ]
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "8e24b5a2db40d2f9aea536ef8d565eede1c3705013524d617390e4b9e83496b1",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"SKY-100 每日检查 记录内容\"}",
+          "arguments_error": null,
+          "id": "call_00_qt2o3IUYNPKcQHLk5pTG5132",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"SKY-100 daily inspection record\"}",
+          "arguments_error": null,
+          "id": "call_01_apaVEeFROH9jOj5la1QN4530",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 107,
+        "total_tokens": 748,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 257,
+        "cache_split_available": true
+      },
+      "latency_ms": 1343,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00010390"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "ec46c54ecf4f1979adce59e541fb8799f2012cdf0daa2d34ac589609859dd215",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-daily-inspection#s5\"}",
+          "arguments_error": null,
+          "id": "call_00_ET_W4cvKmNoIAuqq8ZxUr8h6912",
+          "name": "read_section"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1991,
+        "completion_tokens": 47,
+        "total_tokens": 2038,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 1351,
+        "cache_split_available": true
+      },
+      "latency_ms": 783,
+      "finish_reason": "tool_calls",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00023277"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "157fcf49b567506793e6ca9e8779666659ab45a8023bb5ff857fee0dd2751cdc",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-daily-inspection#s4\"}",
+          "arguments_error": null,
+          "id": "call_00_JG1vY1k2nP3DWpvf0TLo2199",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"section_id\": \"sample-daily-inspection#s3\"}",
+          "arguments_error": null,
+          "id": "call_01_Okqo986GvelcvTU4QRND9021",
+          "name": "read_section"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2224,
+        "completion_tokens": 114,
+        "total_tokens": 2338,
+        "cache_hit_tokens": 1920,
+        "cache_miss_tokens": 304,
+        "cache_split_available": true
+      },
+      "latency_ms": 1196,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00011976"
+    },
+    {
+      "call_index": 4,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "f805c84fb5232c70fb69d65a4f6a51d6a6ea31122b65975f1b0a42a797ea96d2",
+      "response_text": "{\"kind\": \"answer\", \"text\": \"根据合成样本文档《每日检查——轻型训练飞机》（第 2 节说明其适用于虚构型号 SKY-100，间隔为每日首飞前），第 5 节“文档记录（合成）”规定：需在飞机飞行日志（logbook）中记录该每日检查的完成情况，包含两项内容：\\n1. 日期与检查人员标识（inspector identifier）；\\n2. 发现的任何偏差（discrepancies），并使用文档中虚构的偏差代码 D-100 至 D-199 标注。\\n\\n注意：该语料为合成样本，仅用于格式演示，明确标注“不得用于真实维修”，其中所有数值与代码均为虚构，不可作为真实维修依据。\", \"evidence_ids\": [\"sample-daily-inspection#s5\", \"sample-daily-inspection#s2\"]}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 2866,
+        "completion_tokens": 193,
+        "total_tokens": 3059,
+        "cache_hit_tokens": 2304,
+        "cache_miss_tokens": 562,
+        "cache_split_available": true
+      },
+      "latency_ms": 1834,
+      "finish_reason": "stop",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00020701"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_qt2o3IUYNPKcQHLk5pTG5132",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 每日检查 记录内容"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_apaVEeFROH9jOj5la1QN4530",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 daily inspection record"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s5",
+            "heading": "5. Documentation (Synthetic)",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 10.561889,
+            "snippet": "## 5. Documentation (Synthetic) Record completion of this fictional daily inspection in the aircraft logbook with: - Date and inspector identifier - Any discrepancies found, with the invented discrepancy codes `D-100` through `D-199`",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 9.927633,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 7.525007,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 7.125389,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 5.756636,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_ET_W4cvKmNoIAuqq8ZxUr8h6912",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-daily-inspection#s5"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "861ac66c6d8507a34ac0dfd152c26a3723bd86a3bfee917d4f0ad5441f080bb6",
+          "document_id": "sample-daily-inspection",
+          "evidence_id": "sample-daily-inspection#s5",
+          "heading": "5. Documentation (Synthetic)",
+          "synthetic_warning": true,
+          "text": "## 5. Documentation (Synthetic)\n\nRecord completion of this fictional daily inspection in the aircraft logbook with:\n\n- Date and inspector identifier\n- Any discrepancies found, with the invented discrepancy codes `D-100` through `D-199`"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s5"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_JG1vY1k2nP3DWpvf0TLo2199",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-daily-inspection#s4"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "c981ba855960c0b2192c3ca4a43063db0cd34be6ba5122aaa685d8fbca523114",
+          "document_id": "sample-daily-inspection",
+          "evidence_id": "sample-daily-inspection#s4",
+          "heading": "4. Fluid Level Checks (Synthetic)",
+          "synthetic_warning": true,
+          "text": "## 4. Fluid Level Checks (Synthetic)\n\n| Fluid | Synthetic check | Invented acceptance |\n|-------|-----------------|---------------------|\n| Engine oil | Dipstick reading | Between the \"4\" and \"6\" quart marks (fictional scale) |\n| Fuel | Visual gauge + drain sample | No water or sediment visible in the sample jar |\n| Hydraulic fluid | Sight glass on the fictional reservoir | Level within the green band |"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s4"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_Okqo986GvelcvTU4QRND9021",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-daily-inspection#s3"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "6d2420ead4dc778d48be2b31aba6e69600b615b8ccde8d8365f6e0951a5302c6",
+          "document_id": "sample-daily-inspection",
+          "evidence_id": "sample-daily-inspection#s3",
+          "heading": "3. Walk-Around Checks (Synthetic)",
+          "synthetic_warning": true,
+          "text": "## 3. Walk-Around Checks (Synthetic)\n\nPerform the following fictional checks in a clockwise direction starting at the nose:\n\n1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion).\n2. **Windshield** — clean with a soft cloth; verify no cracks longer than an invented limit of 25 mm.\n3. **Wing leading edges** — check for dents; fictional acceptance: no dent deeper than 3 mm within the outer third of the span.\n4. **Control surfaces** — verify full and free movement; check hinges for the fictional \"no visible play\" criterion.\n5. **Antennas and static ports** — confirm they are unobstructed."
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 7722,
+    "completion_tokens": 461,
+    "total_tokens": 8183,
+    "cache_hit_tokens": 5248,
+    "cache_miss_tokens": 2474,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00066344",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_answer",
+    "behavior_class": "supported_answer",
+    "response_kind": "answer",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": true,
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evidence_relevance": "relevant",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": false,
+      "draft_evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s2"
+      ],
+      "expected_behavior": "supported_answer_with_keypoints",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s2"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": {
+        "coverage": 1.0,
+        "covered": [
+          true,
+          true
+        ]
+      },
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

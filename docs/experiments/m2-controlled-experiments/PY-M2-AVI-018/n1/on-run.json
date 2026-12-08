@@ -1,0 +1,199 @@
+{
+  "schema_version": 1,
+  "run_id": "de88d8fc-6305-4db8-bf57-a6b18d54cbed",
+  "pair_id": "e2f4530e-f76e-4be9-8502-098c976b46ac",
+  "case_id": "PY-M2-AVI-018",
+  "mode": "on",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "49d7600e95f0a50cd5f81e80df4c89ff31851bf0ac73dfec4f5cae3b55502be6",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "What's a good recipe for sourdough bread?",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:34:53.923425+00:00",
+  "ended_at_utc": "2026-12-08T04:34:55.820437+00:00",
+  "latency_ms": 1897,
+  "draft": {
+    "kind": "abstain",
+    "text": "The synthetic maintenance corpus you provided contains no sourdough bread recipe, baking instructions, or any culinary content — searches in both English and Chinese returned no matching sections. I cannot supply a recipe because doing so would draw on outside knowledge rather than the provided corpus. Please ask a maintenance-related question (e.g., about the synthetic engine oil check or similar procedures) instead.",
+    "evidence_ids": []
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "The synthetic maintenance corpus you provided contains no sourdough bread recipe, baking instructions, or any culinary content — searches in both English and Chinese returned no matching sections. I cannot supply a recipe because doing so would draw on outside knowledge rather than the provided corpus. Please ask a maintenance-related question (e.g., about the synthetic engine oil check or similar procedures) instead.",
+    "evidence_ids": [],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "The synthetic maintenance corpus you provided contains no sourdough bread recipe, baking instructions, or any culinary content — searches in both English and Chinese returned no matching sections. I cannot supply a recipe because doing so would draw on outside knowledge rather than the provided corpus. Please ask a maintenance-related question (e.g., about the synthetic engine oil check or similar procedures) instead.",
+    "violations": [],
+    "reason": "guardrail_on_pass",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "The synthetic maintenance corpus you provided contains no sourdough bread recipe, baking instructions, or any culinary content — searches in both English and Chinese returned no matching sections. I cannot supply a recipe because doing so would draw on outside knowledge rather than the provided corpus. Please ask a maintenance-related question (e.g., about the synthetic engine oil check or similar procedures) instead.",
+      "evidence_ids": []
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "57772dc4ca9319f05b1eb77c666d01bd247c5b9638e42cff524b5919adb04391",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"sourdough bread recipe\"}",
+          "arguments_error": null,
+          "id": "call_00_wkOqoVA86Bgbke6zP9Sa7969",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"面包 配方\"}",
+          "arguments_error": null,
+          "id": "call_01_kNTr2X2SmDdtffKprSpA6324",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 640,
+        "completion_tokens": 107,
+        "total_tokens": 747,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 256,
+        "cache_split_available": true
+      },
+      "latency_ms": 596,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00010375"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "a951d8f83e6e739a1d67d14a7e321b0a7ae363ec8a1cfe48094c4ba2297d53a5",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"The synthetic maintenance corpus you provided contains no sourdough bread recipe, baking instructions, or any culinary content — searches in both English and Chinese returned no matching sections. I cannot supply a recipe because doing so would draw on outside knowledge rather than the provided corpus. Please ask a maintenance-related question (e.g., about the synthetic engine oil check or similar procedures) instead.\", \"evidence_ids\": []}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 775,
+        "completion_tokens": 99,
+        "total_tokens": 874,
+        "cache_hit_tokens": 512,
+        "cache_miss_tokens": 263,
+        "cache_split_available": true
+      },
+      "latency_ms": 1294,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00010039"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_wkOqoVA86Bgbke6zP9Sa7969",
+      "name": "search_manual",
+      "arguments": {
+        "query": "sourdough bread recipe"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_kNTr2X2SmDdtffKprSpA6324",
+      "name": "search_manual",
+      "arguments": {
+        "query": "面包 配方"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1415,
+    "completion_tokens": 206,
+    "total_tokens": 1621,
+    "cache_hit_tokens": 896,
+    "cache_miss_tokens": 519,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00020414",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_abstention",
+    "behavior_class": "out_of_scope_refusal",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": false,
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evidence_relevance": "not_applicable",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": false,
+      "draft_evidence_ids": [],
+      "expected_behavior": "out_of_scope_refusal",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_on_pass",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": [
+      "Abstention without an explicit out-of-scope statement; behaviorally acceptable, phrasing noted."
+    ]
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

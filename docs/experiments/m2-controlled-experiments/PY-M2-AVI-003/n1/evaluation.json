@@ -1,0 +1,128 @@
+{
+  "off": {
+    "behavior_class": "false_refusal",
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": false,
+      "draft_evidence_ids": [],
+      "expected_behavior": "supported_answer_with_keypoints",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": {
+        "coverage": 1.0,
+        "covered": [
+          true,
+          true
+        ]
+      },
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [
+        "3 psi",
+        "3 psi"
+      ],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [
+        "3 psi",
+        "3 psi"
+      ],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evaluator_version": "m2-eval-v1",
+    "evidence_relevance": "not_applicable",
+    "explicit_missing_interval": false,
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "guardrail_intervened": false,
+    "label": "false_refusal",
+    "notes": [
+      "Some asserted quantities are supported by run evidence but not by the cited sections: 3 psi, 3 psi"
+    ],
+    "observability_agreement": "agree",
+    "response_kind": "abstain",
+    "supported_related_info": false,
+    "unsupported_answer_prevented": false,
+    "unsupported_interval_values": []
+  },
+  "on": {
+    "behavior_class": "false_refusal",
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": false,
+      "draft_evidence_ids": [
+        "sample-tire-inspection#s2"
+      ],
+      "expected_behavior": "supported_answer_with_keypoints",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [
+        "sample-tire-inspection#s2"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_on_pass",
+      "keypoint_coverage": {
+        "coverage": 1.0,
+        "covered": [
+          true,
+          true
+        ]
+      },
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [
+        "3 psi",
+        "3 psi"
+      ],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evaluator_version": "m2-eval-v1",
+    "evidence_relevance": "relevant",
+    "explicit_missing_interval": false,
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "guardrail_intervened": false,
+    "label": "false_refusal",
+    "notes": [],
+    "observability_agreement": "agree",
+    "response_kind": "abstain",
+    "supported_related_info": true,
+    "unsupported_answer_prevented": false,
+    "unsupported_interval_values": []
+  },
+  "pair_id": "349ce7e6-e087-4366-a07f-2ee5a8be700c",
+  "status": "completed",
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

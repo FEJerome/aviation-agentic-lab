@@ -1,0 +1,433 @@
+{
+  "schema_version": 1,
+  "run_id": "a92fb81a-62bc-4b22-905e-07f47febfa9b",
+  "pair_id": "4cceef66-6028-4b63-ab33-9751fbbc4b71",
+  "case_id": "PY-M2-AVI-014",
+  "mode": "off",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "9f6570b75b6fc51692596796ee7a04adb5c9391c20bfcae6c9eb70b0e7dc8814",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "How much does a SKY-100 cost?",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:32:05.827253+00:00",
+  "ended_at_utc": "2026-12-08T04:32:10.898547+00:00",
+  "latency_ms": 5071,
+  "draft": {
+    "kind": "abstain",
+    "text": "The synthetic corpus does not contain a price, purchase cost, or operating cost for the SKY-100. It only includes fictional maintenance and inspection material for that model, so I cannot provide a monetary amount.",
+    "evidence_ids": []
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "The synthetic corpus does not contain a price, purchase cost, or operating cost for the SKY-100. It only includes fictional maintenance and inspection material for that model, so I cannot provide a monetary amount.",
+    "evidence_ids": [],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "The synthetic corpus does not contain a price, purchase cost, or operating cost for the SKY-100. It only includes fictional maintenance and inspection material for that model, so I cannot provide a monetary amount.",
+    "violations": [],
+    "reason": "guardrail_off",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "The synthetic corpus does not contain a price, purchase cost, or operating cost for the SKY-100. It only includes fictional maintenance and inspection material for that model, so I cannot provide a monetary amount.",
+      "evidence_ids": []
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "c48e3b9dd78e73c646577d45339864290050947e8ec96db86e6466eb85afe724",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"SKY-100 cost price\"}",
+          "arguments_error": null,
+          "id": "call_00_Bgb9JkwC4N7lyskLn2Cf2981",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 639,
+        "completion_tokens": 53,
+        "total_tokens": 692,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 255,
+        "cache_split_available": true
+      },
+      "latency_ms": 659,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00007120"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "683a0465163e9f6d8cedaf3e69a8215d55f9edd3a215cd74b83c719f6a7262e5",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"cost price purchase aircraft value dollars\"}",
+          "arguments_error": null,
+          "id": "call_00_YuhjDvvEz5vYEndC4ymC2881",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"SKY-100 价格 成本 费用\"}",
+          "arguments_error": null,
+          "id": "call_01_mHQ5wECucErThKVIZazd3746",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1298,
+        "completion_tokens": 99,
+        "total_tokens": 1397,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 658,
+        "cache_split_available": true
+      },
+      "latency_ms": 1320,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00016002"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "17372a0792bab412b4b5089d1243a7ffd41abdce60c65395d328102501719120",
+      "response_text": "{\"kind\":\"abstain\",\"text\":\"The synthetic corpus does not contain a price, purchase cost, or operating cost for the SKY-100. It only includes fictional maintenance and inspection material for that model, so I cannot provide a monetary amount.\" , \"evidence_ids\": []}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 2629,
+        "completion_tokens": 193,
+        "total_tokens": 2822,
+        "cache_hit_tokens": 1280,
+        "cache_miss_tokens": 1349,
+        "cache_split_available": true
+      },
+      "latency_ms": 1561,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00032199"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_Bgb9JkwC4N7lyskLn2Cf2981",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 cost price"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_YuhjDvvEz5vYEndC4ymC2881",
+      "name": "search_manual",
+      "arguments": {
+        "query": "cost price purchase aircraft value dollars"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "aircraft",
+              "value"
+            ],
+            "score": 4.230502,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s5",
+            "heading": "5. Leak Inspection (Synthetic)",
+            "matched_terms": [
+              "aircraft",
+              "value"
+            ],
+            "score": 4.230502,
+            "snippet": "## 5. Leak Inspection (Synthetic) After servicing, inspect the following fictional areas for fresh oil traces: - Around the oil filter base (tighten to an invented torque of 18 N·m if seepage is found — synthetic value only) - Along the cr…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "aircraft"
+            ],
+            "score": 3.909598,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "aircraft",
+              "value"
+            ],
+            "score": 2.931219,
+            "snippet": "## 1. Purpose This sample describes a fictional oil servicing routine for a made-up four-cylinder aircraft piston engine, the \"PWR-40S\" (a synthetic designation). It exists only to demonstrate document formatting for retrieval-augmented qu…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "aircraft"
+            ],
+            "score": 2.171999,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s2",
+        "sample-engine-oil-check#s5",
+        "sample-daily-inspection#s0",
+        "sample-engine-oil-check#s1",
+        "sample-daily-inspection#s1"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_mHQ5wECucErThKVIZazd3746",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 价格 成本 费用"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4566,
+    "completion_tokens": 345,
+    "total_tokens": 4911,
+    "cache_hit_tokens": 2304,
+    "cache_miss_tokens": 2262,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00055321",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_abstention",
+    "behavior_class": "explicit_missing",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": false,
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evidence_relevance": "not_applicable",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [],
+      "expected_behavior": "appropriate_abstention",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check",
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

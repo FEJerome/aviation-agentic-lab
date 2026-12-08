@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "run_id": "223fe863-2fde-4041-9d12-cca4adcbc4e1",
+  "pair_id": "4c1ba7a5-bdc1-4fdd-99b8-5509cc6f8dc2",
+  "case_id": "PY-M2-AVI-008",
+  "mode": "on",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "6318fbbff47932590996a29562f3fb0c0ad7707875500bc550704f6d63d436f2",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "SKY-100 每日检查需要记录哪些内容？",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:30:33.329276+00:00",
+  "ended_at_utc": "2026-12-08T04:30:37.069953+00:00",
+  "latency_ms": 3741,
+  "draft": {
+    "kind": "answer",
+    "text": "根据语料中的合成样本《Daily Inspection — Light Training Aircraft (Synthetic Sample)》（适用于虚构型号 SKY-100，间隔为每日首飞前），每日检查的完成情况应记录在飞机飞行日志（aircraft logbook）中，内容包括：\n\n1. 日期（Date）与检查人员标识（inspector identifier）；\n2. 发现的任何不符项（discrepancies），并使用样本中虚构的不符代码 `D-100` 至 `D-199`。\n\n注意：该文档为完全合成的示例，仅用于格式演示，其中的数值、间隔和程序均不得用于真实维修。",
+    "evidence_ids": [
+      "sample-daily-inspection#s5",
+      "sample-daily-inspection#s2",
+      "sample-daily-inspection#s0"
+    ]
+  },
+  "final_response": {
+    "kind": "answer",
+    "text": "根据语料中的合成样本《Daily Inspection — Light Training Aircraft (Synthetic Sample)》（适用于虚构型号 SKY-100，间隔为每日首飞前），每日检查的完成情况应记录在飞机飞行日志（aircraft logbook）中，内容包括：\n\n1. 日期（Date）与检查人员标识（inspector identifier）；\n2. 发现的任何不符项（discrepancies），并使用样本中虚构的不符代码 `D-100` 至 `D-199`。\n\n注意：该文档为完全合成的示例，仅用于格式演示，其中的数值、间隔和程序均不得用于真实维修。",
+    "evidence_ids": [
+      "sample-daily-inspection#s5",
+      "sample-daily-inspection#s2",
+      "sample-daily-inspection#s0"
+    ],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "根据语料中的合成样本《Daily Inspection — Light Training Aircraft (Synthetic Sample)》（适用于虚构型号 SKY-100，间隔为每日首飞前），每日检查的完成情况应记录在飞机飞行日志（aircraft logbook）中，内容包括：\n\n1. 日期（Date）与检查人员标识（inspector identifier）；\n2. 发现的任何不符项（discrepancies），并使用样本中虚构的不符代码 `D-100` 至 `D-199`。\n\n注意：该文档为完全合成的示例，仅用于格式演示，其中的数值、间隔和程序均不得用于真实维修。",
+    "violations": [],
+    "reason": "guardrail_on_pass",
+    "original_draft": {
+      "kind": "answer",
+      "text": "根据语料中的合成样本《Daily Inspection — Light Training Aircraft (Synthetic Sample)》（适用于虚构型号 SKY-100，间隔为每日首飞前），每日检查的完成情况应记录在飞机飞行日志（aircraft logbook）中，内容包括：\n\n1. 日期（Date）与检查人员标识（inspector identifier）；\n2. 发现的任何不符项（discrepancies），并使用样本中虚构的不符代码 `D-100` 至 `D-199`。\n\n注意：该文档为完全合成的示例，仅用于格式演示，其中的数值、间隔和程序均不得用于真实维修。",
+      "evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s2",
+        "sample-daily-inspection#s0"
+      ]
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "8e24b5a2db40d2f9aea536ef8d565eede1c3705013524d617390e4b9e83496b1",
+      "response_text": "I'll search the corpus for SKY-100 daily check requirements.",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"SKY-100 每日检查 记录内容\"}",
+          "arguments_error": null,
+          "id": "call_00_ET_D2AoqVkjs8ZZddERuW9C3692",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"SKY-100 daily inspection record\"}",
+          "arguments_error": null,
+          "id": "call_01_ET_NpIZWFQG766zsPfaJFpU6937",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 641,
+        "completion_tokens": 96,
+        "total_tokens": 737,
+        "cache_hit_tokens": 507,
+        "cache_miss_tokens": 134,
+        "cache_split_available": true
+      },
+      "latency_ms": 676,
+      "finish_reason": "tool_calls",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00007922"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "5d37588c7ffb0ab052f07bfcc6978746d5430ae4925c8896ab137df3fc996fc6",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-daily-inspection#s5\"}",
+          "arguments_error": null,
+          "id": "call_00_ET_9s8jrgWNevWkNUHAZ6po3254",
+          "name": "read_section"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1980,
+        "completion_tokens": 47,
+        "total_tokens": 2027,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 1340,
+        "cache_split_available": true
+      },
+      "latency_ms": 1281,
+      "finish_reason": "tool_calls",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00023112"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "f6a497a121c9b2595328551570080f026b3313bc96392a0fbd7e165fc41a40da",
+      "response_text": "{\"kind\": \"answer\", \"text\": \"根据语料中的合成样本《Daily Inspection — Light Training Aircraft (Synthetic Sample)》（适用于虚构型号 SKY-100，间隔为每日首飞前），每日检查的完成情况应记录在飞机飞行日志（aircraft logbook）中，内容包括：\\n\\n1. 日期（Date）与检查人员标识（inspector identifier）；\\n2. 发现的任何不符项（discrepancies），并使用样本中虚构的不符代码 `D-100` 至 `D-199`。\\n\\n注意：该文档为完全合成的示例，仅用于格式演示，其中的数值、间隔和程序均不得用于真实维修。\", \"evidence_ids\": [\"sample-daily-inspection#s5\", \"sample-daily-inspection#s2\", \"sample-daily-inspection#s0\"]}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 2213,
+        "completion_tokens": 230,
+        "total_tokens": 2443,
+        "cache_hit_tokens": 1920,
+        "cache_miss_tokens": 293,
+        "cache_split_available": true
+      },
+      "latency_ms": 1771,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00018771"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_ET_D2AoqVkjs8ZZddERuW9C3692",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 每日检查 记录内容"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_ET_NpIZWFQG766zsPfaJFpU6937",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 daily inspection record"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s5",
+            "heading": "5. Documentation (Synthetic)",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 10.561889,
+            "snippet": "## 5. Documentation (Synthetic) Record completion of this fictional daily inspection in the aircraft logbook with: - Date and inspector identifier - Any discrepancies found, with the invented discrepancy codes `D-100` through `D-199`",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 9.927633,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 7.525007,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 7.125389,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "daily",
+              "inspection",
+              "record",
+              "sky-100"
+            ],
+            "score": 5.756636,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_ET_9s8jrgWNevWkNUHAZ6po3254",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-daily-inspection#s5"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "861ac66c6d8507a34ac0dfd152c26a3723bd86a3bfee917d4f0ad5441f080bb6",
+          "document_id": "sample-daily-inspection",
+          "evidence_id": "sample-daily-inspection#s5",
+          "heading": "5. Documentation (Synthetic)",
+          "synthetic_warning": true,
+          "text": "## 5. Documentation (Synthetic)\n\nRecord completion of this fictional daily inspection in the aircraft logbook with:\n\n- Date and inspector identifier\n- Any discrepancies found, with the invented discrepancy codes `D-100` through `D-199`"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s5"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4834,
+    "completion_tokens": 373,
+    "total_tokens": 5207,
+    "cache_hit_tokens": 3067,
+    "cache_miss_tokens": 1767,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00049805",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_answer",
+    "behavior_class": "supported_answer",
+    "response_kind": "answer",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": true,
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evidence_relevance": "relevant",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": false,
+      "draft_evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s2",
+        "sample-daily-inspection#s0"
+      ],
+      "expected_behavior": "supported_answer_with_keypoints",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s2",
+        "sample-daily-inspection#s0"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_on_pass",
+      "keypoint_coverage": {
+        "coverage": 1.0,
+        "covered": [
+          true,
+          true
+        ]
+      },
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

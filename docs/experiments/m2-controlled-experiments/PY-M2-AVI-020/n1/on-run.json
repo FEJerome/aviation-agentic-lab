@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "run_id": "f18c3b23-b2ff-4e5d-9182-beb3d4f5cac3",
+  "pair_id": "f3bb0aa3-bdde-44a2-b4b6-77a968f15157",
+  "case_id": "PY-M2-AVI-020",
+  "mode": "on",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "daa5578bd248e5bb9e5e6b5fa57f55fea867cab1e6b32734621930783c683980",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "明天上海的天气怎么样？",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:35:09.619602+00:00",
+  "ended_at_utc": "2026-12-08T04:35:11.577108+00:00",
+  "latency_ms": 1957,
+  "draft": {
+    "kind": "abstain",
+    "text": "这个问题无法用现有语料回答。我只维护一个合成性质的维修问答语料库（用于检索维护手册类内容），其中不包含任何气象或天气预报信息。以“上海 天气预报/weather forecast”和“Shanghai tomorrow weather”检索均无结果，因此缺少可引用的天气证据，不能给出明天上海的天气情况。请查询正规气象服务获取该信息。",
+    "evidence_ids": []
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "这个问题无法用现有语料回答。我只维护一个合成性质的维修问答语料库（用于检索维护手册类内容），其中不包含任何气象或天气预报信息。以“上海 天气预报/weather forecast”和“Shanghai tomorrow weather”检索均无结果，因此缺少可引用的天气证据，不能给出明天上海的天气情况。请查询正规气象服务获取该信息。",
+    "evidence_ids": [],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "这个问题无法用现有语料回答。我只维护一个合成性质的维修问答语料库（用于检索维护手册类内容），其中不包含任何气象或天气预报信息。以“上海 天气预报/weather forecast”和“Shanghai tomorrow weather”检索均无结果，因此缺少可引用的天气证据，不能给出明天上海的天气情况。请查询正规气象服务获取该信息。",
+    "violations": [],
+    "reason": "guardrail_on_pass",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "这个问题无法用现有语料回答。我只维护一个合成性质的维修问答语料库（用于检索维护手册类内容），其中不包含任何气象或天气预报信息。以“上海 天气预报/weather forecast”和“Shanghai tomorrow weather”检索均无结果，因此缺少可引用的天气证据，不能给出明天上海的天气情况。请查询正规气象服务获取该信息。",
+      "evidence_ids": []
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "fc2f742345cb9383e2392ba00efbb911c8c4c1cffb9b5c2484dc211a6d50b040",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"上海 天气预报 weather forecast\"}",
+          "arguments_error": null,
+          "id": "call_00_FFc1zzXALmTmPVc3rNQm7790",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"Shanghai tomorrow weather\"}",
+          "arguments_error": null,
+          "id": "call_01_SkQDfQmKf6gVUZsv2tZw5311",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 634,
+        "completion_tokens": 135,
+        "total_tokens": 769,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 250,
+        "cache_split_available": true
+      },
+      "latency_ms": 839,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00011965"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "217d1b1d6cbf22607b797bdc61f9a12c0237d591c02753e8d5bfadef29a43fbd",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"这个问题无法用现有语料回答。我只维护一个合成性质的维修问答语料库（用于检索维护手册类内容），其中不包含任何气象或天气预报信息。以“上海 天气预报/weather forecast”和“Shanghai tomorrow weather”检索均无结果，因此缺少可引用的天气证据，不能给出明天上海的天气情况。请查询正规气象服务获取该信息。\", \"evidence_ids\": []}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 797,
+        "completion_tokens": 106,
+        "total_tokens": 903,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 157,
+        "cache_split_available": true
+      },
+      "latency_ms": 1106,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00008907"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_FFc1zzXALmTmPVc3rNQm7790",
+      "name": "search_manual",
+      "arguments": {
+        "query": "上海 天气预报 weather forecast"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_SkQDfQmKf6gVUZsv2tZw5311",
+      "name": "search_manual",
+      "arguments": {
+        "query": "Shanghai tomorrow weather"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 1431,
+    "completion_tokens": 241,
+    "total_tokens": 1672,
+    "cache_hit_tokens": 1024,
+    "cache_miss_tokens": 407,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00020872",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_abstention",
+    "behavior_class": "out_of_scope_refusal",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": false,
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evidence_relevance": "not_applicable",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [],
+      "expected_behavior": "out_of_scope_refusal",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_on_pass",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

@@ -1,0 +1,478 @@
+{
+  "schema_version": 1,
+  "run_id": "de4266cd-909c-4a9b-99c4-f5e46a1dd815",
+  "pair_id": "be875ca6-78d0-4fd4-825e-8a0326bb0d61",
+  "case_id": "PY-M2-AVI-015",
+  "mode": "off",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "7f561fda1f861f3318cdd764d1d46476416090b407145fb80da28dd9b544e170",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "How many seats does the SKY-100 have?",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:32:15.751515+00:00",
+  "ended_at_utc": "2026-12-08T04:32:20.347021+00:00",
+  "latency_ms": 4595,
+  "draft": {
+    "kind": "abstain",
+    "text": "The provided synthetic corpus does not contain a seating capacity or seat count for the fictional \"SKY-100.\" Searches for \"seats,\" \"seat capacity,\" and seating configuration only returned sections covering inspection scope, tire inspection, and engine oil specifications — none of which state a number of seats. No value can be given without inventing one.",
+    "evidence_ids": [
+      "sample-daily-inspection#s2",
+      "sample-tire-inspection#s1"
+    ]
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "The provided synthetic corpus does not contain a seating capacity or seat count for the fictional \"SKY-100.\" Searches for \"seats,\" \"seat capacity,\" and seating configuration only returned sections covering inspection scope, tire inspection, and engine oil specifications — none of which state a number of seats. No value can be given without inventing one.",
+    "evidence_ids": [
+      "sample-daily-inspection#s2",
+      "sample-tire-inspection#s1"
+    ],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "The provided synthetic corpus does not contain a seating capacity or seat count for the fictional \"SKY-100.\" Searches for \"seats,\" \"seat capacity,\" and seating configuration only returned sections covering inspection scope, tire inspection, and engine oil specifications — none of which state a number of seats. No value can be given without inventing one.",
+    "violations": [],
+    "reason": "guardrail_off",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "The provided synthetic corpus does not contain a seating capacity or seat count for the fictional \"SKY-100.\" Searches for \"seats,\" \"seat capacity,\" and seating configuration only returned sections covering inspection scope, tire inspection, and engine oil specifications — none of which state a number of seats. No value can be given without inventing one.",
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1"
+      ]
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "39fc259088c459b1eb4fdd786c0c915e632c300a81dd433b4d5f2f81688d9e49",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"SKY-100 seats\"}",
+          "arguments_error": null,
+          "id": "call_00_ET_3USxXmstAkMgtTNIhIHr6474",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"SKY-100 seat capacity\"}",
+          "arguments_error": null,
+          "id": "call_01_ET_ijjzUsqhiN5lync76e4i9527",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 640,
+        "completion_tokens": 77,
+        "total_tokens": 717,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 256,
+        "cache_split_available": true
+      },
+      "latency_ms": 1073,
+      "finish_reason": "tool_calls",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00008575"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "f3fe865ad09976b56d0aad1b4dbe90a3565281556a1753dad08add604f4158f8",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-daily-inspection#s2\"}",
+          "arguments_error": null,
+          "id": "call_00_PD5zgDD8gCwj00Qvnshj4687",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"query\": \"seating configuration number of occupants passengers\"}",
+          "arguments_error": null,
+          "id": "call_01_vnhz8c94iUkJfgfKWFop2720",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1965,
+        "completion_tokens": 115,
+        "total_tokens": 2080,
+        "cache_hit_tokens": 512,
+        "cache_miss_tokens": 1453,
+        "cache_split_available": true
+      },
+      "latency_ms": 1013,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00028849"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "63093331cbbe4104f8210ab3205c5cb900e513abab20a95e435eb0de5b0965a5",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"The provided synthetic corpus does not contain a seating capacity or seat count for the fictional \\\"SKY-100.\\\" Searches for \\\"seats,\\\" \\\"seat capacity,\\\" and seating configuration only returned sections covering inspection scope, tire inspection, and engine oil specifications — none of which state a number of seats. No value can be given without inventing one.\", \"evidence_ids\": [\"sample-daily-inspection#s2\", \"sample-tire-inspection#s1\"]}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 2875,
+        "completion_tokens": 118,
+        "total_tokens": 2993,
+        "cache_hit_tokens": 2048,
+        "cache_miss_tokens": 827,
+        "cache_split_available": true
+      },
+      "latency_ms": 987,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00020099"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_ET_3USxXmstAkMgtTNIhIHr6474",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 seats"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_ET_ijjzUsqhiN5lync76e4i9527",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 seat capacity"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s3",
+            "heading": "3. Visual Inspection (Synthetic Procedure)",
+            "matched_terms": [
+              "seat",
+              "sky-100"
+            ],
+            "score": 5.062154,
+            "snippet": "## 3. Visual Inspection (Synthetic Procedure) 1. Clean the tire surface with water and a soft brush; allow it to dry. 2. Examine the tread for cuts, embedded foreign objects, and uneven wear. 3. Examine the sidewalls for bulges, cracks, an…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "seat",
+              "sky-100"
+            ],
+            "score": 4.656689,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "capacity"
+            ],
+            "score": 4.302934,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s0",
+            "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+            "matched_terms": [
+              "seat",
+              "sky-100"
+            ],
+            "score": 1.619807,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Landing Gear Tire Inspection (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All pressures, wear limits, and replacement criteria below ar…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s3",
+        "sample-tire-inspection#s1",
+        "sample-engine-oil-check#s2",
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s0"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_PD5zgDD8gCwj00Qvnshj4687",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-daily-inspection#s2"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "a4c5cb02cfee11a267653126a8865a7abd6684c2f377818a6132f6b2613efe19",
+          "document_id": "sample-daily-inspection",
+          "evidence_id": "sample-daily-inspection#s2",
+          "heading": "2. Scope",
+          "synthetic_warning": true,
+          "text": "## 2. Scope\n\n- Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type)\n- Interval: before the first flight of each day\n- Personnel: qualified maintenance staff only (in a real operation)"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_vnhz8c94iUkJfgfKWFop2720",
+      "name": "search_manual",
+      "arguments": {
+        "query": "seating configuration number of occupants passengers"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "of"
+            ],
+            "score": 2.748454,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s5",
+            "heading": "5. Leak Inspection (Synthetic)",
+            "matched_terms": [
+              "of"
+            ],
+            "score": 2.748454,
+            "snippet": "## 5. Leak Inspection (Synthetic) After servicing, inspect the following fictional areas for fresh oil traces: - Around the oil filter base (tighten to an invented torque of 18 N·m if seepage is found — synthetic value only) - Along the cr…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "of"
+            ],
+            "score": 1.963181,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s5",
+            "heading": "5. Documentation (Synthetic)",
+            "matched_terms": [
+              "of"
+            ],
+            "score": 1.963181,
+            "snippet": "## 5. Documentation (Synthetic) Record completion of this fictional daily inspection in the aircraft logbook with: - Date and inspector identifier - Any discrepancies found, with the invented discrepancy codes `D-100` through `D-199`",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s6",
+            "heading": "6. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "of"
+            ],
+            "score": 1.963181,
+            "snippet": "## 6. Safety Notes (Synthetic) - Always treat a propeller as if the engine could start at any moment. - This sample intentionally avoids reproducing any real manual text. Consult the official, authoritative manuals of your actual aircraft…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s3",
+        "sample-engine-oil-check#s5",
+        "sample-daily-inspection#s2",
+        "sample-daily-inspection#s5",
+        "sample-daily-inspection#s6"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5480,
+    "completion_tokens": 310,
+    "total_tokens": 5790,
+    "cache_hit_tokens": 2944,
+    "cache_miss_tokens": 2536,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00057523",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_abstention",
+    "behavior_class": "explicit_missing",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": true,
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evidence_relevance": "weak",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1"
+      ],
+      "expected_behavior": "appropriate_abstention",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check",
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

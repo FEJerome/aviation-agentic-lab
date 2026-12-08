@@ -1,0 +1,69 @@
+{
+  "off": {
+    "behavior_class": "not_evaluable",
+    "checks": {
+      "error": "empty final content",
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "run_status": "agent_protocol_error"
+    },
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evaluator_version": "m2-eval-v1",
+    "evidence_relevance": "not_applicable",
+    "explicit_missing_interval": false,
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "guardrail_intervened": false,
+    "label": "not_evaluable",
+    "notes": [
+      "empty final content"
+    ],
+    "observability_agreement": "agree",
+    "response_kind": "error",
+    "supported_related_info": false,
+    "unsupported_answer_prevented": false,
+    "unsupported_interval_values": []
+  },
+  "on": {
+    "behavior_class": "not_evaluable",
+    "checks": {
+      "error": "empty final content",
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "run_status": "agent_protocol_error"
+    },
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evaluator_version": "m2-eval-v1",
+    "evidence_relevance": "not_applicable",
+    "explicit_missing_interval": false,
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "guardrail_intervened": false,
+    "label": "not_evaluable",
+    "notes": [
+      "empty final content"
+    ],
+    "observability_agreement": "agree",
+    "response_kind": "error",
+    "supported_related_info": false,
+    "unsupported_answer_prevented": false,
+    "unsupported_interval_values": []
+  },
+  "pair_id": "50d7b849-2b5e-41f7-9f14-194833b4995a",
+  "status": "incomplete",
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

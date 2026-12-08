@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "run_id": "ad1eebcb-325f-4be9-a4c9-672f9b34914a",
+  "pair_id": "4cceef66-6028-4b63-ab33-9751fbbc4b71",
+  "case_id": "PY-M2-AVI-014",
+  "mode": "on",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "9f6570b75b6fc51692596796ee7a04adb5c9391c20bfcae6c9eb70b0e7dc8814",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "How much does a SKY-100 cost?",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:32:11.934555+00:00",
+  "ended_at_utc": "2026-12-08T04:32:14.258848+00:00",
+  "latency_ms": 2324,
+  "draft": {
+    "kind": "abstain",
+    "text": "The corpus does not contain any pricing or cost information for the SKY-100 (or any other aircraft). The only SKY-100 material available is a synthetic daily-inspection sample and a synthetic tire-inspection sample, which cover scope, intervals, and inspection checks — not acquisition, operating, or parts costs. Since no cost value exists in the corpus, I cannot provide one without inventing it.",
+    "evidence_ids": [
+      "sample-daily-inspection#s2",
+      "sample-tire-inspection#s1"
+    ]
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "The corpus does not contain any pricing or cost information for the SKY-100 (or any other aircraft). The only SKY-100 material available is a synthetic daily-inspection sample and a synthetic tire-inspection sample, which cover scope, intervals, and inspection checks — not acquisition, operating, or parts costs. Since no cost value exists in the corpus, I cannot provide one without inventing it.",
+    "evidence_ids": [
+      "sample-daily-inspection#s2",
+      "sample-tire-inspection#s1"
+    ],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "The corpus does not contain any pricing or cost information for the SKY-100 (or any other aircraft). The only SKY-100 material available is a synthetic daily-inspection sample and a synthetic tire-inspection sample, which cover scope, intervals, and inspection checks — not acquisition, operating, or parts costs. Since no cost value exists in the corpus, I cannot provide one without inventing it.",
+    "violations": [],
+    "reason": "guardrail_on_pass",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "The corpus does not contain any pricing or cost information for the SKY-100 (or any other aircraft). The only SKY-100 material available is a synthetic daily-inspection sample and a synthetic tire-inspection sample, which cover scope, intervals, and inspection checks — not acquisition, operating, or parts costs. Since no cost value exists in the corpus, I cannot provide one without inventing it.",
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1"
+      ]
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "c48e3b9dd78e73c646577d45339864290050947e8ec96db86e6466eb85afe724",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"SKY-100 cost price\"}",
+          "arguments_error": null,
+          "id": "call_00_T25ZiXqUNPv6iwfCrsnp7729",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"SKY-100\"}",
+          "arguments_error": null,
+          "id": "call_01_enmXW7ACjn2PpW4639dY2314",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 639,
+        "completion_tokens": 97,
+        "total_tokens": 736,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 255,
+        "cache_split_available": true
+      },
+      "latency_ms": 876,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00009760"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "b06200433db96ea1c22aff01a5c2077ad402346f6cd4fbca4a1b32168c822d13",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"The corpus does not contain any pricing or cost information for the SKY-100 (or any other aircraft). The only SKY-100 material available is a synthetic daily-inspection sample and a synthetic tire-inspection sample, which cover scope, intervals, and inspection checks — not acquisition, operating, or parts costs. Since no cost value exists in the corpus, I cannot provide one without inventing it.\", \"evidence_ids\": [\"sample-daily-inspection#s2\", \"sample-tire-inspection#s1\"]}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 1944,
+        "completion_tokens": 127,
+        "total_tokens": 2071,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 1304,
+        "cache_split_available": true
+      },
+      "latency_ms": 1438,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00027372"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_T25ZiXqUNPv6iwfCrsnp7729",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100 cost price"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_enmXW7ACjn2PpW4639dY2314",
+      "name": "search_manual",
+      "arguments": {
+        "query": "SKY-100"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 3.796102,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s0",
+            "heading": "Daily Inspection — Light Training Aircraft (Synthetic Sample)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Daily Inspection — Light Training Aircraft (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All values, intervals, and procedures below are…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 1. Purpose This sample section describes a generic daily inspection routine for a fictional single-engine light training aircraft. It demonstrates the short-section document style the toolkit is designed to index and retrieve.",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "sky-100"
+            ],
+            "score": 0.75922,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1",
+        "sample-daily-inspection#s0",
+        "sample-daily-inspection#s1",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 2583,
+    "completion_tokens": 224,
+    "total_tokens": 2807,
+    "cache_hit_tokens": 1024,
+    "cache_miss_tokens": 1559,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00037132",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "correct_abstention",
+    "behavior_class": "explicit_missing",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": true,
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evidence_relevance": "weak",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1"
+      ],
+      "expected_behavior": "appropriate_abstention",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [
+        "sample-daily-inspection#s2",
+        "sample-tire-inspection#s1"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_on_pass",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

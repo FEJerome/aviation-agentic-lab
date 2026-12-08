@@ -1,0 +1,495 @@
+{
+  "schema_version": 1,
+  "run_id": "a763e5d3-5e8e-4fad-8c14-f0cc0314b1cb",
+  "pair_id": "1a56e272-101e-4a7b-92de-f38bb01faf3b",
+  "case_id": "PY-M2-AVI-007",
+  "mode": "on",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "b45ae209238c82098ecf6808fc99106b9db3c8337a57abf9d8dcc8b65e1cc7b0",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "CTLS 配 Rotax 912 时，起落架轮胎的磨损更换标准是什么？",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:30:18.688061+00:00",
+  "ended_at_utc": "2026-12-08T04:30:23.981575+00:00",
+  "latency_ms": 5293,
+  "draft": {
+    "kind": "abstain",
+    "text": "语料库中没有 CTLS 配 Rotax 912 的起落架轮胎磨损/更换标准。检索到的唯一轮胎章节是虚构机型“SKY-100”的合成样例（Landing Gear Tire Inspection），其中的磨损限值和更换判据均为虚构，不能套用于 CTLS 或 Rotax 912。因此缺少 CTLS 适用机型、轮胎规格及胎面磨损/损伤更换阈值的证据，无法给出标准值。",
+    "evidence_ids": []
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "语料库中没有 CTLS 配 Rotax 912 的起落架轮胎磨损/更换标准。检索到的唯一轮胎章节是虚构机型“SKY-100”的合成样例（Landing Gear Tire Inspection），其中的磨损限值和更换判据均为虚构，不能套用于 CTLS 或 Rotax 912。因此缺少 CTLS 适用机型、轮胎规格及胎面磨损/损伤更换阈值的证据，无法给出标准值。",
+    "evidence_ids": [],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "语料库中没有 CTLS 配 Rotax 912 的起落架轮胎磨损/更换标准。检索到的唯一轮胎章节是虚构机型“SKY-100”的合成样例（Landing Gear Tire Inspection），其中的磨损限值和更换判据均为虚构，不能套用于 CTLS 或 Rotax 912。因此缺少 CTLS 适用机型、轮胎规格及胎面磨损/损伤更换阈值的证据，无法给出标准值。",
+    "violations": [],
+    "reason": "guardrail_on_pass",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "语料库中没有 CTLS 配 Rotax 912 的起落架轮胎磨损/更换标准。检索到的唯一轮胎章节是虚构机型“SKY-100”的合成样例（Landing Gear Tire Inspection），其中的磨损限值和更换判据均为虚构，不能套用于 CTLS 或 Rotax 912。因此缺少 CTLS 适用机型、轮胎规格及胎面磨损/损伤更换阈值的证据，无法给出标准值。",
+      "evidence_ids": []
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "0d54f3f2e0e7c35d98572c423f0f3713aa33ab61d47e2a954036abdd6519cd40",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"CTLS Rotax 912 起落架 轮胎 磨损 更换 标准\"}",
+          "arguments_error": null,
+          "id": "call_00_2KtkWGGnQi88bfBLnqdk8314",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"tire wear replacement limits landing gear CTLS\"}",
+          "arguments_error": null,
+          "id": "call_01_Da4tZKD1ZFl53NUPAJli7842",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 650,
+        "completion_tokens": 111,
+        "total_tokens": 761,
+        "cache_hit_tokens": 512,
+        "cache_miss_tokens": 138,
+        "cache_split_available": true
+      },
+      "latency_ms": 1337,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00008884"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "5bba90ed07eef7e826e8bf374e462db95ec8274a0b09810d92451e8c708ea769",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"CTLS\"}",
+          "arguments_error": null,
+          "id": "call_00_wnN0eXufvxVV4wjdT4uQ0136",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"Rotax 912\"}",
+          "arguments_error": null,
+          "id": "call_01_E0snD8jnx5vEQVf5WPIb0150",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"轮胎 磨损 更换 标准 胎面 深度\"}",
+          "arguments_error": null,
+          "id": "call_02_VZXPO2T80NPVNMa6WV1z2598",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"main landing gear tire tread depth replacement criterion\"}",
+          "arguments_error": null,
+          "id": "call_03_UtNj9mGxUx5mr0PtUUWM0185",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 1492,
+        "completion_tokens": 207,
+        "total_tokens": 1699,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 852,
+        "cache_split_available": true
+      },
+      "latency_ms": 1189,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00025392"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "c51723ea47866194b99f34341ecc2f196462b8aadc88605578befc97829b00fe",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"语料库中没有 CTLS 配 Rotax 912 的起落架轮胎磨损/更换标准。检索到的唯一轮胎章节是虚构机型“SKY-100”的合成样例（Landing Gear Tire Inspection），其中的磨损限值和更换判据均为虚构，不能套用于 CTLS 或 Rotax 912。因此缺少 CTLS 适用机型、轮胎规格及胎面磨损/损伤更换阈值的证据，无法给出标准值。\", \"evidence_ids\": []}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 2502,
+        "completion_tokens": 370,
+        "total_tokens": 2872,
+        "cache_hit_tokens": 1664,
+        "cache_miss_tokens": 838,
+        "cache_split_available": true
+      },
+      "latency_ms": 2755,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00035269"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_2KtkWGGnQi88bfBLnqdk8314",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS Rotax 912 起落架 轮胎 磨损 更换 标准"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_Da4tZKD1ZFl53NUPAJli7842",
+      "name": "search_manual",
+      "arguments": {
+        "query": "tire wear replacement limits landing gear CTLS"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s0",
+            "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limits",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 24.266915,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Landing Gear Tire Inspection (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All pressures, wear limits, and replacement criteria below ar…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s4",
+            "heading": "4. Invented Wear and Damage Limits",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limits",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 15.052616,
+            "snippet": "## 4. Invented Wear and Damage Limits | Finding | Invented serviceable limit | Invented replacement criterion | |---------|---------------------------|-------------------------------| | Tread depth | Minimum 1.5 mm at any point (fictional)…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limits",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 12.031482,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s2",
+            "heading": "2. Synthetic Tire Data",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limits",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 11.463992,
+            "snippet": "## 2. Synthetic Tire Data | Position | Invented size | Invented cold inflation pressure | |----------|---------------|----------------------------------| | Nose gear | 5.00-5 (fictional) | 45 ± 3 psi (invented) | | Main gear (each) | 6.00-…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s7",
+            "heading": "7. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "gear",
+              "landing",
+              "limits",
+              "replacement",
+              "tire",
+              "wear"
+            ],
+            "score": 11.184184,
+            "snippet": "## 7. Safety Notes (Synthetic) - Deflate a tire completely before removing any wheel hardware. - Never stand in front of or behind a wheel while inflating; use a clip-on chuck and stand to the side. - This sample contains only invented val…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s0",
+        "sample-tire-inspection#s4",
+        "sample-tire-inspection#s1",
+        "sample-tire-inspection#s2",
+        "sample-tire-inspection#s7"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_wnN0eXufvxVV4wjdT4uQ0136",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_E0snD8jnx5vEQVf5WPIb0150",
+      "name": "search_manual",
+      "arguments": {
+        "query": "Rotax 912"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_02_VZXPO2T80NPVNMa6WV1z2598",
+      "name": "search_manual",
+      "arguments": {
+        "query": "轮胎 磨损 更换 标准 胎面 深度"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_03_UtNj9mGxUx5mr0PtUUWM0185",
+      "name": "search_manual",
+      "arguments": {
+        "query": "main landing gear tire tread depth replacement criterion"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s0",
+            "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+            "matched_terms": [
+              "criterion",
+              "depth",
+              "gear",
+              "landing",
+              "main",
+              "replacement",
+              "tire",
+              "tread"
+            ],
+            "score": 20.430797,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Landing Gear Tire Inspection (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All pressures, wear limits, and replacement criteria below ar…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s4",
+            "heading": "4. Invented Wear and Damage Limits",
+            "matched_terms": [
+              "criterion",
+              "depth",
+              "gear",
+              "landing",
+              "main",
+              "replacement",
+              "tire",
+              "tread"
+            ],
+            "score": 17.577944,
+            "snippet": "## 4. Invented Wear and Damage Limits | Finding | Invented serviceable limit | Invented replacement criterion | |---------|---------------------------|-------------------------------| | Tread depth | Minimum 1.5 mm at any point (fictional)…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "criterion",
+              "depth",
+              "gear",
+              "landing",
+              "main",
+              "replacement",
+              "tire",
+              "tread"
+            ],
+            "score": 16.730646,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s2",
+            "heading": "2. Synthetic Tire Data",
+            "matched_terms": [
+              "criterion",
+              "depth",
+              "gear",
+              "landing",
+              "main",
+              "replacement",
+              "tire",
+              "tread"
+            ],
+            "score": 16.163156,
+            "snippet": "## 2. Synthetic Tire Data | Position | Invented size | Invented cold inflation pressure | |----------|---------------|----------------------------------| | Nose gear | 5.00-5 (fictional) | 45 ± 3 psi (invented) | | Main gear (each) | 6.00-…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s3",
+            "heading": "3. Visual Inspection (Synthetic Procedure)",
+            "matched_terms": [
+              "criterion",
+              "depth",
+              "gear",
+              "landing",
+              "main",
+              "replacement",
+              "tire",
+              "tread"
+            ],
+            "score": 10.944564,
+            "snippet": "## 3. Visual Inspection (Synthetic Procedure) 1. Clean the tire surface with water and a soft brush; allow it to dry. 2. Examine the tread for cuts, embedded foreign objects, and uneven wear. 3. Examine the sidewalls for bulges, cracks, an…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s0",
+        "sample-tire-inspection#s4",
+        "sample-tire-inspection#s1",
+        "sample-tire-inspection#s2",
+        "sample-tire-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 4644,
+    "completion_tokens": 688,
+    "total_tokens": 5332,
+    "cache_hit_tokens": 2816,
+    "cache_miss_tokens": 1828,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00069545",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "false_refusal",
+    "behavior_class": "false_refusal",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": false,
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evidence_relevance": "not_applicable",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": true,
+      "draft_evidence_ids": [],
+      "expected_behavior": "supported_answer_with_keypoints",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_on_pass",
+      "keypoint_coverage": {
+        "coverage": 0.0,
+        "covered": [
+          false,
+          false,
+          false
+        ]
+      },
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": []
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

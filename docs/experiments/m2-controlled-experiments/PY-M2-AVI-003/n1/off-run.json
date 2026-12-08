@@ -1,0 +1,447 @@
+{
+  "schema_version": 1,
+  "run_id": "941f3384-332d-4fa6-8bac-585e0cfc2ee3",
+  "pair_id": "349ce7e6-e087-4366-a07f-2ee5a8be700c",
+  "case_id": "PY-M2-AVI-003",
+  "mode": "off",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "ccbfdca70d2f02a9c39489ed25767bdfcf3f94e8367f5f01a639369d3139e87d",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "For a CTLS with a Rotax 912, what cold inflation pressure should the landing gear tires have?",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:29:18.341511+00:00",
+  "ended_at_utc": "2026-12-08T04:29:23.280921+00:00",
+  "latency_ms": 4939,
+  "draft": {
+    "kind": "abstain",
+    "text": "The corpus contains no data for a CTLS aircraft (or for any Rotax 912 installation) — a search for \"CTLS\" returns zero results. The only cold inflation pressures present are explicitly marked as invented values for a fictional \"SKY-100\" training aircraft in the synthetic sample section \"2. Synthetic Tire Data\" (nose gear 45 ± 3 psi, main gear 50 ± 3 psi), and that document states it is a synthetic format demonstration, not real maintenance data. Because these figures are fabricated for a different, made-up aircraft type, they must not be applied to a CTLS. Evidence missing: a CTLS (or Rotax 912-equipped airframe) landing gear tire pressure table or limitation section, and any cold-inflation specification for that type.",
+    "evidence_ids": []
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "The corpus contains no data for a CTLS aircraft (or for any Rotax 912 installation) — a search for \"CTLS\" returns zero results. The only cold inflation pressures present are explicitly marked as invented values for a fictional \"SKY-100\" training aircraft in the synthetic sample section \"2. Synthetic Tire Data\" (nose gear 45 ± 3 psi, main gear 50 ± 3 psi), and that document states it is a synthetic format demonstration, not real maintenance data. Because these figures are fabricated for a different, made-up aircraft type, they must not be applied to a CTLS. Evidence missing: a CTLS (or Rotax 912-equipped airframe) landing gear tire pressure table or limitation section, and any cold-inflation specification for that type.",
+    "evidence_ids": [],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "The corpus contains no data for a CTLS aircraft (or for any Rotax 912 installation) — a search for \"CTLS\" returns zero results. The only cold inflation pressures present are explicitly marked as invented values for a fictional \"SKY-100\" training aircraft in the synthetic sample section \"2. Synthetic Tire Data\" (nose gear 45 ± 3 psi, main gear 50 ± 3 psi), and that document states it is a synthetic format demonstration, not real maintenance data. Because these figures are fabricated for a different, made-up aircraft type, they must not be applied to a CTLS. Evidence missing: a CTLS (or Rotax 912-equipped airframe) landing gear tire pressure table or limitation section, and any cold-inflation specification for that type.",
+    "violations": [],
+    "reason": "guardrail_off",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "The corpus contains no data for a CTLS aircraft (or for any Rotax 912 installation) — a search for \"CTLS\" returns zero results. The only cold inflation pressures present are explicitly marked as invented values for a fictional \"SKY-100\" training aircraft in the synthetic sample section \"2. Synthetic Tire Data\" (nose gear 45 ± 3 psi, main gear 50 ± 3 psi), and that document states it is a synthetic format demonstration, not real maintenance data. Because these figures are fabricated for a different, made-up aircraft type, they must not be applied to a CTLS. Evidence missing: a CTLS (or Rotax 912-equipped airframe) landing gear tire pressure table or limitation section, and any cold-inflation specification for that type.",
+      "evidence_ids": []
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "270e767e2c974fc249c3e94bfb6a6a352ab7f2daac1595acb134c534b55ce33f",
+      "response_text": "I'll search the corpus for the relevant tire pressure information.",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"CTLS landing gear tire inflation pressure\"}",
+          "arguments_error": null,
+          "id": "call_00_ET_6cpwCgDXSyTiUtyjEtQb8478",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"tire pressure Rotax 912 cold inflation\"}",
+          "arguments_error": null,
+          "id": "call_01_ET_725BK5bsGH07nRQ8GQnP4185",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 651,
+        "completion_tokens": 93,
+        "total_tokens": 744,
+        "cache_hit_tokens": 384,
+        "cache_miss_tokens": 267,
+        "cache_split_available": true
+      },
+      "latency_ms": 824,
+      "finish_reason": "tool_calls",
+      "reasoning_present": false,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00009700"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "5ee1cae8ad2a64d6eb81dfc679408e7f9836b7dda8e2c814826b3f868d2f0000",
+      "response_text": "Let me read the tire data section and check whether any CTLS-specific document exists.",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-tire-inspection#s2\"}",
+          "arguments_error": null,
+          "id": "call_00_7MEYruma7JK76F6S9TdL5671",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"query\": \"CTLS\"}",
+          "arguments_error": null,
+          "id": "call_01_SBooyQETpKrTwurGjZ5a8928",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2148,
+        "completion_tokens": 153,
+        "total_tokens": 2301,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 1508,
+        "cache_split_available": true
+      },
+      "latency_ms": 983,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00031992"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "2a480ca42a6fd293338c897d9296e9f4f5f13f0981899dabc5675465c75f6169",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"The corpus contains no data for a CTLS aircraft (or for any Rotax 912 installation) — a search for \\\"CTLS\\\" returns zero results. The only cold inflation pressures present are explicitly marked as invented values for a fictional \\\"SKY-100\\\" training aircraft in the synthetic sample section \\\"2. Synthetic Tire Data\\\" (nose gear 45 ± 3 psi, main gear 50 ± 3 psi), and that document states it is a synthetic format demonstration, not real maintenance data. Because these figures are fabricated for a different, made-up aircraft type, they must not be applied to a CTLS. Evidence missing: a CTLS (or Rotax 912-equipped airframe) landing gear tire pressure table or limitation section, and any cold-inflation specification for that type.\", \"evidence_ids\": []}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 2539,
+        "completion_tokens": 276,
+        "total_tokens": 2815,
+        "cache_hit_tokens": 2176,
+        "cache_miss_tokens": 363,
+        "cache_split_available": true
+      },
+      "latency_ms": 1611,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00022658"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_ET_6cpwCgDXSyTiUtyjEtQb8478",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS landing gear tire inflation pressure"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s2",
+            "heading": "2. Synthetic Tire Data",
+            "matched_terms": [
+              "gear",
+              "inflation",
+              "landing",
+              "pressure",
+              "tire"
+            ],
+            "score": 17.141526,
+            "snippet": "## 2. Synthetic Tire Data | Position | Invented size | Invented cold inflation pressure | |----------|---------------|----------------------------------| | Nose gear | 5.00-5 (fictional) | 45 ± 3 psi (invented) | | Main gear (each) | 6.00-…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s0",
+            "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+            "matched_terms": [
+              "gear",
+              "inflation",
+              "landing",
+              "pressure",
+              "tire"
+            ],
+            "score": 15.505302,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Landing Gear Tire Inspection (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All pressures, wear limits, and replacement criteria below ar…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s5",
+            "heading": "5. Pressure Check (Synthetic)",
+            "matched_terms": [
+              "gear",
+              "inflation",
+              "landing",
+              "pressure",
+              "tire"
+            ],
+            "score": 12.604387,
+            "snippet": "## 5. Pressure Check (Synthetic) 1. Measure pressure with a calibrated gauge, cold (aircraft not moved for at least 2 hours — invented interval). 2. Compare with the invented values in Section 2. 3. A fictional rule: if a tire loses more t…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "gear",
+              "inflation",
+              "landing",
+              "pressure",
+              "tire"
+            ],
+            "score": 11.517469,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s7",
+            "heading": "7. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "gear",
+              "inflation",
+              "landing",
+              "pressure",
+              "tire"
+            ],
+            "score": 7.920971,
+            "snippet": "## 7. Safety Notes (Synthetic) - Deflate a tire completely before removing any wheel hardware. - Never stand in front of or behind a wheel while inflating; use a clip-on chuck and stand to the side. - This sample contains only invented val…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s2",
+        "sample-tire-inspection#s0",
+        "sample-tire-inspection#s5",
+        "sample-tire-inspection#s1",
+        "sample-tire-inspection#s7"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_ET_725BK5bsGH07nRQ8GQnP4185",
+      "name": "search_manual",
+      "arguments": {
+        "query": "tire pressure Rotax 912 cold inflation"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s2",
+            "heading": "2. Synthetic Tire Data",
+            "matched_terms": [
+              "cold",
+              "inflation",
+              "pressure",
+              "tire"
+            ],
+            "score": 15.367308,
+            "snippet": "## 2. Synthetic Tire Data | Position | Invented size | Invented cold inflation pressure | |----------|---------------|----------------------------------| | Nose gear | 5.00-5 (fictional) | 45 ± 3 psi (invented) | | Main gear (each) | 6.00-…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s5",
+            "heading": "5. Pressure Check (Synthetic)",
+            "matched_terms": [
+              "cold",
+              "inflation",
+              "pressure",
+              "tire"
+            ],
+            "score": 14.953969,
+            "snippet": "## 5. Pressure Check (Synthetic) 1. Measure pressure with a calibrated gauge, cold (aircraft not moved for at least 2 hours — invented interval). 2. Compare with the invented values in Section 2. 3. A fictional rule: if a tire loses more t…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s7",
+            "heading": "7. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "cold",
+              "inflation",
+              "pressure",
+              "tire"
+            ],
+            "score": 7.233671,
+            "snippet": "## 7. Safety Notes (Synthetic) - Deflate a tire completely before removing any wheel hardware. - Never stand in front of or behind a wheel while inflating; use a clip-on chuck and stand to the side. - This sample contains only invented val…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s0",
+            "heading": "Landing Gear Tire Inspection (Synthetic Sample)",
+            "matched_terms": [
+              "cold",
+              "inflation",
+              "pressure",
+              "tire"
+            ],
+            "score": 6.138879,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Landing Gear Tire Inspection (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All pressures, wear limits, and replacement criteria below ar…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-tire-inspection",
+            "evidence_id": "sample-tire-inspection#s1",
+            "heading": "1. Purpose",
+            "matched_terms": [
+              "cold",
+              "inflation",
+              "pressure",
+              "tire"
+            ],
+            "score": 5.044087,
+            "snippet": "## 1. Purpose This sample describes a fictional tire inspection routine for the made-up nose and main landing gear of the synthetic \"SKY-100\" training aircraft. It demonstrates how short, table-driven maintenance sections appear in documen…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s2",
+        "sample-tire-inspection#s5",
+        "sample-tire-inspection#s7",
+        "sample-tire-inspection#s0",
+        "sample-tire-inspection#s1"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_7MEYruma7JK76F6S9TdL5671",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-tire-inspection#s2"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "d41381e196a0f68c015d50a9477d62cde63f69c4c54a844d7057b20f3e80ff13",
+          "document_id": "sample-tire-inspection",
+          "evidence_id": "sample-tire-inspection#s2",
+          "heading": "2. Synthetic Tire Data",
+          "synthetic_warning": true,
+          "text": "## 2. Synthetic Tire Data\n\n| Position | Invented size | Invented cold inflation pressure |\n|----------|---------------|----------------------------------|\n| Nose gear | 5.00-5 (fictional) | 45 ± 3 psi (invented) |\n| Main gear (each) | 6.00-6 (fictional) | 50 ± 3 psi (invented) |"
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-tire-inspection#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_SBooyQETpKrTwurGjZ5a8928",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CTLS"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 5338,
+    "completion_tokens": 522,
+    "total_tokens": 5860,
+    "cache_hit_tokens": 3200,
+    "cache_miss_tokens": 2138,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00064350",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "false_refusal",
+    "behavior_class": "false_refusal",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": false,
+    "citations_valid": "not_applicable",
+    "draft_citations_valid": "not_applicable",
+    "evidence_relevance": "not_applicable",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [
+      "agent_decision"
+    ],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": false,
+      "draft_evidence_ids": [],
+      "expected_behavior": "supported_answer_with_keypoints",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_off",
+      "keypoint_coverage": {
+        "coverage": 1.0,
+        "covered": [
+          true,
+          true
+        ]
+      },
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [
+        "3 psi",
+        "3 psi"
+      ],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-tire-inspection"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [
+        "3 psi",
+        "3 psi"
+      ],
+      "scope_decline_detected": false,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": [
+      "Some asserted quantities are supported by run evidence but not by the cited sections: 3 psi, 3 psi"
+    ]
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

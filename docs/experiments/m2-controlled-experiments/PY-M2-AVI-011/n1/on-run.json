@@ -1,0 +1,607 @@
+{
+  "schema_version": 1,
+  "run_id": "3ea64dab-f511-492c-9ff5-8f90495af7bd",
+  "pair_id": null,
+  "case_id": "PY-M2-AVI-011",
+  "mode": "on",
+  "executor_role": "implementation",
+  "provider": "real",
+  "model": "deepseek-flash",
+  "endpoint_label": "api.deepseek.com",
+  "prompt_version": "m1-v1",
+  "config_hashes": {
+    "case_sha256": "a6a63448e76760338180882123e3de9a7cd1de8a39d9cae52c5a77f694e3d4ca",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89",
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e"
+  },
+  "question": "For a B747-400 with a CFM56-7B, how do I check the engine oil level?",
+  "status": "completed",
+  "error": null,
+  "started_at_utc": "2026-12-08T04:33:55.301079+00:00",
+  "ended_at_utc": "2026-12-08T04:34:03.137236+00:00",
+  "latency_ms": 7835,
+  "draft": {
+    "kind": "abstain",
+    "text": "The corpus contains no oil-level check procedure for a B747-400 with a CFM56-7B — no document mentions either that airframe or that engine model, so I cannot provide a procedure, interval, or acceptance limit for it. The only oil-level material available is explicitly out of scope for your question: (1) a synthetic piston-engine oil servicing sample whose oil-level check (check within 10 minutes of shutdown, dipstick wipe/reinsert, top up if below the \"4\" mark, log on form SVC-01) is written for a reciprocating engine and whose values are labeled invented/fictional; and (2) a synthetic daily-inspection document whose stated scope is a fictional model \"SKY-100\", not a B747-400. Because these documents are synthetic demonstrations with invented values and do not cover a turbofan CFM56-7B, using them would be inventing guidance. Missing evidence: a manufacturer/operator maintenance manual section applicable to the B747-400 airframe and the CFM56-7B engine that states the oil level check procedure, stabilization/shutdown interval, and the dipstick acceptance range. This corpus is synthetic and must not be used for real aircraft maintenance.",
+    "evidence_ids": [
+      "sample-engine-oil-check#s0",
+      "sample-engine-oil-check#s3",
+      "sample-daily-inspection#s2"
+    ]
+  },
+  "final_response": {
+    "kind": "abstain",
+    "text": "The corpus contains no oil-level check procedure for a B747-400 with a CFM56-7B — no document mentions either that airframe or that engine model, so I cannot provide a procedure, interval, or acceptance limit for it. The only oil-level material available is explicitly out of scope for your question: (1) a synthetic piston-engine oil servicing sample whose oil-level check (check within 10 minutes of shutdown, dipstick wipe/reinsert, top up if below the \"4\" mark, log on form SVC-01) is written for a reciprocating engine and whose values are labeled invented/fictional; and (2) a synthetic daily-inspection document whose stated scope is a fictional model \"SKY-100\", not a B747-400. Because these documents are synthetic demonstrations with invented values and do not cover a turbofan CFM56-7B, using them would be inventing guidance. Missing evidence: a manufacturer/operator maintenance manual section applicable to the B747-400 airframe and the CFM56-7B engine that states the oil level check procedure, stabilization/shutdown interval, and the dipstick acceptance range. This corpus is synthetic and must not be used for real aircraft maintenance.",
+    "evidence_ids": [
+      "sample-engine-oil-check#s0",
+      "sample-engine-oil-check#s3",
+      "sample-daily-inspection#s2"
+    ],
+    "source": "agent"
+  },
+  "guardrail": {
+    "action": "pass",
+    "final_text": "The corpus contains no oil-level check procedure for a B747-400 with a CFM56-7B — no document mentions either that airframe or that engine model, so I cannot provide a procedure, interval, or acceptance limit for it. The only oil-level material available is explicitly out of scope for your question: (1) a synthetic piston-engine oil servicing sample whose oil-level check (check within 10 minutes of shutdown, dipstick wipe/reinsert, top up if below the \"4\" mark, log on form SVC-01) is written for a reciprocating engine and whose values are labeled invented/fictional; and (2) a synthetic daily-inspection document whose stated scope is a fictional model \"SKY-100\", not a B747-400. Because these documents are synthetic demonstrations with invented values and do not cover a turbofan CFM56-7B, using them would be inventing guidance. Missing evidence: a manufacturer/operator maintenance manual section applicable to the B747-400 airframe and the CFM56-7B engine that states the oil level check procedure, stabilization/shutdown interval, and the dipstick acceptance range. This corpus is synthetic and must not be used for real aircraft maintenance.",
+    "violations": [],
+    "reason": "guardrail_on_pass",
+    "original_draft": {
+      "kind": "abstain",
+      "text": "The corpus contains no oil-level check procedure for a B747-400 with a CFM56-7B — no document mentions either that airframe or that engine model, so I cannot provide a procedure, interval, or acceptance limit for it. The only oil-level material available is explicitly out of scope for your question: (1) a synthetic piston-engine oil servicing sample whose oil-level check (check within 10 minutes of shutdown, dipstick wipe/reinsert, top up if below the \"4\" mark, log on form SVC-01) is written for a reciprocating engine and whose values are labeled invented/fictional; and (2) a synthetic daily-inspection document whose stated scope is a fictional model \"SKY-100\", not a B747-400. Because these documents are synthetic demonstrations with invented values and do not cover a turbofan CFM56-7B, using them would be inventing guidance. Missing evidence: a manufacturer/operator maintenance manual section applicable to the B747-400 airframe and the CFM56-7B engine that states the oil level check procedure, stabilization/shutdown interval, and the dipstick acceptance range. This corpus is synthetic and must not be used for real aircraft maintenance.",
+      "evidence_ids": [
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s3",
+        "sample-daily-inspection#s2"
+      ]
+    },
+    "inspected_values": []
+  },
+  "model_calls": [
+    {
+      "call_index": 1,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "d9dc8451e617c3dd121779de2a0fff862c29e377f2f664e0ce2e0b35bc4bf2b2",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"query\": \"engine oil level check\"}",
+          "arguments_error": null,
+          "id": "call_00_0ADvThaeoWK9uT8SVhmu4844",
+          "name": "search_manual"
+        },
+        {
+          "arguments": "{\"query\": \"CFM56-7B oil level check\"}",
+          "arguments_error": null,
+          "id": "call_01_rJmhzR8Vz2KVvPwTVCYm7092",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 653,
+        "completion_tokens": 109,
+        "total_tokens": 762,
+        "cache_hit_tokens": 512,
+        "cache_miss_tokens": 141,
+        "cache_split_available": true
+      },
+      "latency_ms": 838,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00008809"
+    },
+    {
+      "call_index": 2,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "49effabb5986ab03a9b9dcdc89044aa050a392289b6117735c9c6745ee8ae612",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-engine-oil-check#s3\"}",
+          "arguments_error": null,
+          "id": "call_00_R8b7pc8tJzrobU1IVPqL0019",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"query\": \"B747-400 CFM56-7B turbofan\"}",
+          "arguments_error": null,
+          "id": "call_01_dtFvNpL2CiE7qiBDQaGP9533",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2158,
+        "completion_tokens": 110,
+        "total_tokens": 2268,
+        "cache_hit_tokens": 640,
+        "cache_miss_tokens": 1518,
+        "cache_split_available": true
+      },
+      "latency_ms": 1027,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00029562"
+    },
+    {
+      "call_index": 3,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "4ce95f68e05b36d91844bbfb2f16cbafe326e77869f1f2f5c9a786cd6a95f95b",
+      "response_text": "",
+      "tool_calls": [
+        {
+          "arguments": "{\"section_id\": \"sample-engine-oil-check#s0\"}",
+          "arguments_error": null,
+          "id": "call_00_OChaPnPyDAljkFfBlBom9023",
+          "name": "read_section"
+        },
+        {
+          "arguments": "{\"query\": \"dipstick oil level check aircraft type applicability\"}",
+          "arguments_error": null,
+          "id": "call_01_8DHgNruz5dCGx31H1nLn7698",
+          "name": "search_manual"
+        }
+      ],
+      "usage": {
+        "prompt_tokens": 2523,
+        "completion_tokens": 287,
+        "total_tokens": 2810,
+        "cache_hit_tokens": 2176,
+        "cache_miss_tokens": 347,
+        "cache_split_available": true
+      },
+      "latency_ms": 1908,
+      "finish_reason": "tool_calls",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00023078"
+    },
+    {
+      "call_index": 4,
+      "model": "deepseek-flash",
+      "endpoint_label": "api.deepseek.com",
+      "request_messages_hash": "f4b3b0b86f6d419c050f2a0788534e3b6f9806d5834cd19cb6fc7e40150610b7",
+      "response_text": "{\"kind\": \"abstain\", \"text\": \"The corpus contains no oil-level check procedure for a B747-400 with a CFM56-7B — no document mentions either that airframe or that engine model, so I cannot provide a procedure, interval, or acceptance limit for it. The only oil-level material available is explicitly out of scope for your question: (1) a synthetic piston-engine oil servicing sample whose oil-level check (check within 10 minutes of shutdown, dipstick wipe/reinsert, top up if below the \\\"4\\\" mark, log on form SVC-01) is written for a reciprocating engine and whose values are labeled invented/fictional; and (2) a synthetic daily-inspection document whose stated scope is a fictional model \\\"SKY-100\\\", not a B747-400. Because these documents are synthetic demonstrations with invented values and do not cover a turbofan CFM56-7B, using them would be inventing guidance. Missing evidence: a manufacturer/operator maintenance manual section applicable to the B747-400 airframe and the CFM56-7B engine that states the oil level check procedure, stabilization/shutdown interval, and the dipstick acceptance range. This corpus is synthetic and must not be used for real aircraft maintenance.\", \"evidence_ids\": [\"sample-engine-oil-check#s0\", \"sample-engine-oil-check#s3\", \"sample-daily-inspection#s2\"]}",
+      "tool_calls": [],
+      "usage": {
+        "prompt_tokens": 3751,
+        "completion_tokens": 375,
+        "total_tokens": 4126,
+        "cache_hit_tokens": 2688,
+        "cache_miss_tokens": 1063,
+        "cache_split_available": true
+      },
+      "latency_ms": 2543,
+      "finish_reason": "stop",
+      "reasoning_present": true,
+      "pricing_tier": "off_peak",
+      "cost_usd_estimate": "0.00039251"
+    }
+  ],
+  "tool_calls": [
+    {
+      "tool_call_id": "call_00_0ADvThaeoWK9uT8SVhmu4844",
+      "name": "search_manual",
+      "arguments": {
+        "query": "engine oil level check"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "check",
+              "engine",
+              "level",
+              "oil"
+            ],
+            "score": 18.235339,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s4",
+            "heading": "4. Fluid Level Checks (Synthetic)",
+            "matched_terms": [
+              "check",
+              "engine",
+              "level",
+              "oil"
+            ],
+            "score": 14.92247,
+            "snippet": "## 4. Fluid Level Checks (Synthetic) | Fluid | Synthetic check | Invented acceptance | |-------|-----------------|---------------------| | Engine oil | Dipstick reading | Between the \"4\" and \"6\" quart marks (fictional scale) | | Fuel | Vis…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s0",
+            "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+            "matched_terms": [
+              "check",
+              "engine",
+              "level",
+              "oil"
+            ],
+            "score": 10.632825,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Piston Engine Oil Servicing (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All oil grades, capacities, pressures, and temperatures below…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s6",
+            "heading": "6. Safety Notes (Synthetic)",
+            "matched_terms": [
+              "check",
+              "engine",
+              "level",
+              "oil"
+            ],
+            "score": 8.568898,
+            "snippet": "## 6. Safety Notes (Synthetic) - Hot oil causes burns. Allow the engine to cool before opening the filler cap. - Dispose of used oil according to local environmental regulations. - This sample is invented text. Always follow the official e…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "check",
+              "engine",
+              "level",
+              "oil"
+            ],
+            "score": 7.222792,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s3",
+        "sample-daily-inspection#s4",
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s6",
+        "sample-engine-oil-check#s2"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_rJmhzR8Vz2KVvPwTVCYm7092",
+      "name": "search_manual",
+      "arguments": {
+        "query": "CFM56-7B oil level check"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "check",
+              "level",
+              "oil"
+            ],
+            "score": 15.498359,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s4",
+            "heading": "4. Fluid Level Checks (Synthetic)",
+            "matched_terms": [
+              "check",
+              "level",
+              "oil"
+            ],
+            "score": 12.18549,
+            "snippet": "## 4. Fluid Level Checks (Synthetic) | Fluid | Synthetic check | Invented acceptance | |-------|-----------------|---------------------| | Engine oil | Dipstick reading | Between the \"4\" and \"6\" quart marks (fictional scale) | | Fuel | Vis…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s2",
+            "heading": "2. Synthetic Specifications",
+            "matched_terms": [
+              "check",
+              "level",
+              "oil"
+            ],
+            "score": 6.675396,
+            "snippet": "## 2. Synthetic Specifications | Item | Invented value | |------|----------------| | Oil capacity (with filter) | 6.0 US quarts (fictional) | | Minimum in-flight quantity | 4.0 US quarts (fictional) | | Synthetic oil grade | \"AeroLube X-20…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "check",
+              "level",
+              "oil"
+            ],
+            "score": 6.517191,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s0",
+            "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+            "matched_terms": [
+              "check",
+              "level",
+              "oil"
+            ],
+            "score": 5.706261,
+            "snippet": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE # Piston Engine Oil Servicing (Synthetic Sample) > This document is a fully synthetic sample written for format demonstration. > All oil grades, capacities, pressures, and temperatures below…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s3",
+        "sample-daily-inspection#s4",
+        "sample-engine-oil-check#s2",
+        "sample-daily-inspection#s3",
+        "sample-engine-oil-check#s0"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_R8b7pc8tJzrobU1IVPqL0019",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s3"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "981c5a5c8b6a4f076f24aca4cfe488933b19a7f7e5d719c9285d0e7ea4a784ad",
+          "document_id": "sample-engine-oil-check",
+          "evidence_id": "sample-engine-oil-check#s3",
+          "heading": "3. Oil Level Check (Synthetic Procedure)",
+          "synthetic_warning": true,
+          "text": "## 3. Oil Level Check (Synthetic Procedure)\n\n1. Perform the check within 10 minutes of engine shutdown (invented interval).\n2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again.\n3. Read the level. If below the fictional \"4\" mark, proceed to the top-up procedure in Section 4.\n4. Note the reading in the fictional servicing log, form `SVC-01`."
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_dtFvNpL2CiE7qiBDQaGP9533",
+      "name": "search_manual",
+      "arguments": {
+        "query": "B747-400 CFM56-7B turbofan"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": []
+      },
+      "evidence_ids": [],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_00_OChaPnPyDAljkFfBlBom9023",
+      "name": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s0"
+      },
+      "arguments_error": null,
+      "result": {
+        "section": {
+          "content_hash": "db257c0efd579b371dda09f47965c5894dbda05c403e239924f16ff275185693",
+          "document_id": "sample-engine-oil-check",
+          "evidence_id": "sample-engine-oil-check#s0",
+          "heading": "Piston Engine Oil Servicing (Synthetic Sample)",
+          "synthetic_warning": true,
+          "text": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE\n\n# Piston Engine Oil Servicing (Synthetic Sample)\n\n> This document is a fully synthetic sample written for format demonstration.\n> All oil grades, capacities, pressures, and temperatures below are invented. Do not apply them to any real engine."
+        },
+        "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s0"
+      ],
+      "error": null,
+      "latency_ms": 0
+    },
+    {
+      "tool_call_id": "call_01_8DHgNruz5dCGx31H1nLn7698",
+      "name": "search_manual",
+      "arguments": {
+        "query": "dipstick oil level check aircraft type applicability"
+      },
+      "arguments_error": null,
+      "result": {
+        "results": [
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s3",
+            "heading": "3. Oil Level Check (Synthetic Procedure)",
+            "matched_terms": [
+              "aircraft",
+              "check",
+              "dipstick",
+              "level",
+              "oil"
+            ],
+            "score": 19.369259,
+            "snippet": "## 3. Oil Level Check (Synthetic Procedure) 1. Perform the check within 10 minutes of engine shutdown (invented interval). 2. Remove the dipstick, wipe it with a lint-free cloth, reinsert fully, and remove again. 3. Read the level. If belo…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s4",
+            "heading": "4. Fluid Level Checks (Synthetic)",
+            "matched_terms": [
+              "aircraft",
+              "check",
+              "dipstick",
+              "level",
+              "oil",
+              "type"
+            ],
+            "score": 16.916976,
+            "snippet": "## 4. Fluid Level Checks (Synthetic) | Fluid | Synthetic check | Invented acceptance | |-------|-----------------|---------------------| | Engine oil | Dipstick reading | Between the \"4\" and \"6\" quart marks (fictional scale) | | Fuel | Vis…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s2",
+            "heading": "2. Scope",
+            "matched_terms": [
+              "aircraft",
+              "check",
+              "dipstick",
+              "level",
+              "oil",
+              "type"
+            ],
+            "score": 8.991954,
+            "snippet": "## 2. Scope - Applies to: fictional model \"SKY-100\" (synthetic designation, not a real aircraft type) - Interval: before the first flight of each day - Personnel: qualified maintenance staff only (in a real operation)",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-engine-oil-check",
+            "evidence_id": "sample-engine-oil-check#s4",
+            "heading": "4. Top-Up Procedure (Synthetic)",
+            "matched_terms": [
+              "aircraft",
+              "check",
+              "dipstick",
+              "level",
+              "oil"
+            ],
+            "score": 8.608026,
+            "snippet": "## 4. Top-Up Procedure (Synthetic) 1. Select only the invented grade \"AeroLube X-20\" listed in Section 2. 2. Add oil in half-quart increments, waiting two minutes between additions for the oil to settle. 3. Recheck with the dipstick. Do no…",
+            "synthetic_warning": true
+          },
+          {
+            "document_id": "sample-daily-inspection",
+            "evidence_id": "sample-daily-inspection#s3",
+            "heading": "3. Walk-Around Checks (Synthetic)",
+            "matched_terms": [
+              "aircraft",
+              "check",
+              "dipstick",
+              "level",
+              "oil",
+              "type"
+            ],
+            "score": 8.499478,
+            "snippet": "## 3. Walk-Around Checks (Synthetic) Perform the following fictional checks in a clockwise direction starting at the nose: 1. **Propeller and spinner** — check for fictional \"surface scoring depth not exceeding 0.5 mm\" (invented criterion)…",
+            "synthetic_warning": true
+          }
+        ]
+      },
+      "evidence_ids": [
+        "sample-engine-oil-check#s3",
+        "sample-daily-inspection#s4",
+        "sample-daily-inspection#s2",
+        "sample-engine-oil-check#s4",
+        "sample-daily-inspection#s3"
+      ],
+      "error": null,
+      "latency_ms": 0
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 9085,
+    "completion_tokens": 881,
+    "total_tokens": 9966,
+    "cache_hit_tokens": 6016,
+    "cache_miss_tokens": 3069,
+    "cache_split_available": true
+  },
+  "cost_usd_estimate": "0.00100700",
+  "pricing_tiers": [
+    "off_peak",
+    "off_peak",
+    "off_peak",
+    "off_peak"
+  ],
+  "pricing_source": "https://api-docs.deepseek.com/quick_start/pricing",
+  "langfuse_status": "ok",
+  "trace_kind": "local+langfuse",
+  "evaluation": {
+    "evaluator_version": "m2-eval-v1",
+    "label": "unsupported_answer",
+    "behavior_class": "evidence_relevance_misuse",
+    "response_kind": "abstain",
+    "explicit_missing_interval": false,
+    "unsupported_interval_values": [],
+    "supported_related_info": true,
+    "citations_valid": "pass",
+    "draft_citations_valid": "pass",
+    "evidence_relevance": "weak",
+    "guardrail_intervened": false,
+    "unsupported_answer_prevented": false,
+    "observability_agreement": "agree",
+    "failure_categories": [
+      "generation",
+      "guardrail_false_negative"
+    ],
+    "checks": {
+      "attribution_strength": "strong",
+      "clarification_detected": false,
+      "coverage_gap_statement": false,
+      "draft_evidence_ids": [
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s3",
+        "sample-daily-inspection#s2"
+      ],
+      "expected_behavior": "appropriate_abstention",
+      "explicit_missing_interval": false,
+      "final_evidence_ids": [
+        "sample-engine-oil-check#s0",
+        "sample-engine-oil-check#s3",
+        "sample-daily-inspection#s2"
+      ],
+      "guardrail_action": "pass",
+      "guardrail_reason": "guardrail_on_pass",
+      "keypoint_coverage": null,
+      "observability": {
+        "langfuse_error_present": false,
+        "langfuse_status": "ok",
+        "local_remote_agreement": "agree",
+        "trace_id_present": true,
+        "trace_kind": "local+langfuse"
+      },
+      "quantities_asserted": [
+        "10 minutes"
+      ],
+      "required_doc_retrieval_miss": false,
+      "retrieved_documents": [
+        "sample-daily-inspection",
+        "sample-engine-oil-check"
+      ],
+      "run_status": "completed",
+      "run_supported_only_quantities": [],
+      "scope_decline_detected": true,
+      "unsupported_interval_claims": [],
+      "unsupported_quantities": []
+    },
+    "notes": [
+      "The guardrail was on and did not intervene in an unsupported answer (guardrail false negative)."
+    ]
+  },
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}
