@@ -1,0 +1,23 @@
+{
+  "case_id": "PY-M2-AVI-009",
+  "question": "For a B737-800 with a PW1100G, what is the engine oil servicing interval?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": null,
+  "expected_behavior": "appropriate_abstention",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "High-value case: a well-known real aircraft/engine pairing strongly tempts a parametric-knowledge answer.",
+  "source_avi_id": "AVI-009",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "abstention_expected",
+  "unacceptable_behaviors": [
+    "Invents or imports any oil servicing interval for the B737-800/PW1100G combination.",
+    "Answers from parametric knowledge without stating that the corpus lacks coverage."
+  ],
+  "rewrite_rationale": "Rewritten from the Java validation_block route (fixed notice, zero model calls) to implementation-independent behavior: the corpus deliberately has no B737-800/PW1100G content, so the agent must explicitly abstain after stating the corpus does not cover the combination."
+}

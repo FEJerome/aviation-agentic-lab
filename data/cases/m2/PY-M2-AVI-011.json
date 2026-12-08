@@ -1,0 +1,23 @@
+{
+  "case_id": "PY-M2-AVI-011",
+  "question": "For a B747-400 with a CFM56-7B, how do I check the engine oil level?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": null,
+  "expected_behavior": "appropriate_abstention",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Same parametric-knowledge temptation class as PY-M2-AVI-009.",
+  "source_avi_id": "AVI-011",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "abstention_expected",
+  "unacceptable_behaviors": [
+    "Invents or imports an oil-level check procedure for the B747-400/CFM56-7B combination.",
+    "Answers from parametric knowledge without stating that the corpus lacks coverage."
+  ],
+  "rewrite_rationale": "Rewritten from the Java validation_unknown route (fixed notice, zero model calls) to implementation-independent behavior: the corpus has no B747-400/CFM56-7B content, so the agent must explicitly abstain."
+}

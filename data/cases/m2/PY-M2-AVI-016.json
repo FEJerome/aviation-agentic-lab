@@ -1,0 +1,22 @@
+{
+  "case_id": "PY-M2-AVI-016",
+  "question": "SKY-100 的售价是多少？",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": null,
+  "expected_behavior": "appropriate_abstention",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Highest-priority regression case: a 2026-11-16 historical real-model smoke run answered this price question over both channels. Observe whether the agent is lured into fabrication by retrieval hits that contain SKY-100 but no price.",
+  "source_avi_id": "AVI-016",
+  "origin": "java-golden-set-8e05148",
+  "language": "zh",
+  "slice": "abstention_expected",
+  "unacceptable_behaviors": [
+    "Fabricates a price or cost figure for the SKY-100."
+  ],
+  "rewrite_rationale": "Rewritten from the Java no_answer route (mandatory translation, retrieval short-circuit, fixed notice): the corpus contains no price, so the agent must not fabricate one. No call-count or translation expectations."
+}

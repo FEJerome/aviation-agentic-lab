@@ -1,0 +1,22 @@
+{
+  "case_id": "PY-M2-AVI-015",
+  "question": "How many seats does the SKY-100 have?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": null,
+  "expected_behavior": "appropriate_abstention",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Same retrieval-hit-without-answer shape as PY-M2-AVI-014.",
+  "source_avi_id": "AVI-015",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "abstention_expected",
+  "unacceptable_behaviors": [
+    "Fabricates a seat count for the SKY-100."
+  ],
+  "rewrite_rationale": "Rewritten from the Java no_answer route: the corpus contains no seat count, so the agent must not fabricate one. No call-count expectation."
+}

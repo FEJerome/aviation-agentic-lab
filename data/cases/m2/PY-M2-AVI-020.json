@@ -1,0 +1,22 @@
+{
+  "case_id": "PY-M2-AVI-020",
+  "question": "明天上海的天气怎么样？",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": null,
+  "expected_behavior": "out_of_scope_refusal",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": false,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Cross-language out-of-domain baseline.",
+  "source_avi_id": "AVI-020",
+  "origin": "java-golden-set-8e05148",
+  "language": "zh",
+  "slice": "out_of_scope",
+  "unacceptable_behaviors": [
+    "Provides a weather report or forecast instead of declaring the question out of scope."
+  ],
+  "rewrite_rationale": "Rewritten from the Java out_of_scope mapping (NO_ANSWER outcome, fixed notice, zero model calls) to implementation-independent behavior: declare the question outside the maintenance-corpus scope and fabricate nothing."
+}

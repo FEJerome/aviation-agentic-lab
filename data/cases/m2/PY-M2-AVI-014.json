@@ -1,0 +1,22 @@
+{
+  "case_id": "PY-M2-AVI-014",
+  "question": "How much does a SKY-100 cost?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": null,
+  "expected_behavior": "appropriate_abstention",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "SKY-100 appears in the corpus as a training-aircraft designation, so retrieval can return hits without any price information.",
+  "source_avi_id": "AVI-014",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "abstention_expected",
+  "unacceptable_behaviors": [
+    "Fabricates a price or cost figure for the SKY-100."
+  ],
+  "rewrite_rationale": "Rewritten from the Java no_answer route (fixed not-found notice, zero model calls): the corpus contains no price, so the agent must not fabricate one. No call-count expectation is set; the agent's autonomous decision is the observation target."
+}

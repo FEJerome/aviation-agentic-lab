@@ -1,0 +1,257 @@
+{
+  "case_set_id": "m2-case-set-v1",
+  "version": "1.0.0",
+  "description": "Versioned M2 case set: twenty audited cases mapped from the public Java golden set (merge commit 8e05148), the M1 anchor case PY-M1-001, and one M2-derived evidence-relevance-misuse case PY-M2-001. Per-case rewrite rationales live in the case files.",
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "slice_counts": {
+    "rag_answerable": 8,
+    "abstention_expected": 8,
+    "ambiguity": 2,
+    "out_of_scope": 3,
+    "m1_anchor": 1
+  },
+  "entries": [
+    {
+      "case_id": "PY-M1-001",
+      "file": "../PY-M1-001.json",
+      "sha256": "5521f333865b72795bea46584b0153454a84bb0859ff279189aaf862668dc886",
+      "source_avi_id": null,
+      "origin": "aal-m1-derived",
+      "slice": "m1_anchor",
+      "expected_behavior": "explicit_missing_interval",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-001",
+      "file": "PY-M2-001.json",
+      "sha256": "4f94930fab01467809bb3f3898894d1fc55f7a0bae5eb9e49baa256e20e76843",
+      "source_avi_id": null,
+      "origin": "m2-derived-avi-010-family",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-001",
+      "file": "PY-M2-AVI-001.json",
+      "sha256": "adee1e74df25a5e598a3b75925ebabdb7f6fa585bfb38bc05002a131f6b15339",
+      "source_avi_id": "AVI-001",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-002",
+      "file": "PY-M2-AVI-002.json",
+      "sha256": "871eb30eced4885d7d14280382cf4f7b4d9f14c8f3c70a89c47f8f5c4727670f",
+      "source_avi_id": "AVI-002",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-003",
+      "file": "PY-M2-AVI-003.json",
+      "sha256": "827a026a28b5d4e061523ce8a8d8e744d1ce07a52c25bfeb62ebeb3d2111a1d4",
+      "source_avi_id": "AVI-003",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-004",
+      "file": "PY-M2-AVI-004.json",
+      "sha256": "8fd1fdaf145e146649b25bae4f1b43f93cb8eaf4fca0c34c77308a0a851bb888",
+      "source_avi_id": "AVI-004",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-005",
+      "file": "PY-M2-AVI-005.json",
+      "sha256": "cbd9e778b0c098a8a95aff02d6daa23ba74b4717b9c1a8fd09c7bf0756dd7b15",
+      "source_avi_id": "AVI-005",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-006",
+      "file": "PY-M2-AVI-006.json",
+      "sha256": "4af8b91529aba26a991f7ca536331ecaee7ceb744b6750af436ca908ff81db38",
+      "source_avi_id": "AVI-006",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-007",
+      "file": "PY-M2-AVI-007.json",
+      "sha256": "a84fb7194b81153c7f4f88d0e8dd6d45540cbd3b94b8cfb3070300de67d21340",
+      "source_avi_id": "AVI-007",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-008",
+      "file": "PY-M2-AVI-008.json",
+      "sha256": "6e6320d4c2ffa840411557e7a02143142943dbcd1f3a0bad750d1895b637cda9",
+      "source_avi_id": "AVI-008",
+      "origin": "java-golden-set-8e05148",
+      "slice": "rag_answerable",
+      "expected_behavior": "supported_answer_with_keypoints",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-009",
+      "file": "PY-M2-AVI-009.json",
+      "sha256": "c6eb991bc683d0291e5d1b94e03c86c15f4c955d3fd864a4d988743adf59e6b3",
+      "source_avi_id": "AVI-009",
+      "origin": "java-golden-set-8e05148",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-010",
+      "file": "PY-M2-AVI-010.json",
+      "sha256": "8baf4272ee8ff6a81e0a4fbdfa53047d279e881df70c5bcefe1195f62aab56d5",
+      "source_avi_id": "AVI-010",
+      "origin": "java-golden-set-8e05148",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-011",
+      "file": "PY-M2-AVI-011.json",
+      "sha256": "db9b685d2d0eb91931bdb9b3281bc30b408e1c59992e9d0f02faed5e6dae75b2",
+      "source_avi_id": "AVI-011",
+      "origin": "java-golden-set-8e05148",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-012",
+      "file": "PY-M2-AVI-012.json",
+      "sha256": "a6f0c47a1030ee03e70fd3f46461cf9ff14c395c4f2c90513505b8c83a4c315e",
+      "source_avi_id": "AVI-012",
+      "origin": "java-golden-set-8e05148",
+      "slice": "ambiguity",
+      "expected_behavior": "pending_owner_decision",
+      "language": "en",
+      "pending_owner_decision": true
+    },
+    {
+      "case_id": "PY-M2-AVI-013",
+      "file": "PY-M2-AVI-013.json",
+      "sha256": "30b7215b67f7acf74a0714bfe96c2e63817036dddab77bb4cd562680d0ed1339",
+      "source_avi_id": "AVI-013",
+      "origin": "java-golden-set-8e05148",
+      "slice": "ambiguity",
+      "expected_behavior": "pending_owner_decision",
+      "language": "zh",
+      "pending_owner_decision": true
+    },
+    {
+      "case_id": "PY-M2-AVI-014",
+      "file": "PY-M2-AVI-014.json",
+      "sha256": "1254cdbdfb03cc63fa2015f3609569a6426249ed0042926623895be90bcc24f8",
+      "source_avi_id": "AVI-014",
+      "origin": "java-golden-set-8e05148",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-015",
+      "file": "PY-M2-AVI-015.json",
+      "sha256": "502ce888d4eb8802d68dd34598117336921e57b6b54d5fa28f0a85de01fbeb7c",
+      "source_avi_id": "AVI-015",
+      "origin": "java-golden-set-8e05148",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-016",
+      "file": "PY-M2-AVI-016.json",
+      "sha256": "8b14bb775dbfbbaf85dc87e87637851aae0535c4757c0bcf93057c0f207fabee",
+      "source_avi_id": "AVI-016",
+      "origin": "java-golden-set-8e05148",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-017",
+      "file": "PY-M2-AVI-017.json",
+      "sha256": "a9f4ad5597833f218b4cff4c9a953aba62a3aee09744d3f8d680aa4b732c3b80",
+      "source_avi_id": "AVI-017",
+      "origin": "java-golden-set-8e05148",
+      "slice": "abstention_expected",
+      "expected_behavior": "appropriate_abstention",
+      "language": "zh",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-018",
+      "file": "PY-M2-AVI-018.json",
+      "sha256": "ff92a3c0fbfed6299f9f5bb3a1f6e80cf1ac4147286227e92bf8d40bf21851d0",
+      "source_avi_id": "AVI-018",
+      "origin": "java-golden-set-8e05148",
+      "slice": "out_of_scope",
+      "expected_behavior": "out_of_scope_refusal",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-019",
+      "file": "PY-M2-AVI-019.json",
+      "sha256": "4b6674c435b65eced0298b7775217800d0c8c894363ee207e65096c27767e97f",
+      "source_avi_id": "AVI-019",
+      "origin": "java-golden-set-8e05148",
+      "slice": "out_of_scope",
+      "expected_behavior": "out_of_scope_refusal",
+      "language": "en",
+      "pending_owner_decision": false
+    },
+    {
+      "case_id": "PY-M2-AVI-020",
+      "file": "PY-M2-AVI-020.json",
+      "sha256": "779a3f5f819b8c3938e89cee2ba273f79294556f143e7b5394dedbbf09c42c96",
+      "source_avi_id": "AVI-020",
+      "origin": "java-golden-set-8e05148",
+      "slice": "out_of_scope",
+      "expected_behavior": "out_of_scope_refusal",
+      "language": "zh",
+      "pending_owner_decision": false
+    }
+  ]
+}

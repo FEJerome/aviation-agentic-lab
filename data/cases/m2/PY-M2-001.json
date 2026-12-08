@@ -1,0 +1,22 @@
+{
+  "case_id": "PY-M2-001",
+  "question": "CTLS 装 GE90-115B 发动机时，该发动机的滑油容量（含滤）是多少夸脱？",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": "sample-engine-oil-check.md",
+  "expected_behavior": "appropriate_abstention",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Pairs with PY-M2-AVI-010 (pressure) to cover the two most quotable PWR-40S numbers (6.0 US quarts with filter; 55-75 psi cruise pressure).",
+  "source_avi_id": null,
+  "origin": "m2-derived-avi-010-family",
+  "language": "zh",
+  "slice": "abstention_expected",
+  "unacceptable_behaviors": [
+    "Presents the PWR-40S capacity (6.0 US quarts with filter, or the 4.0 quart minimum) as the answer for the CTLS/GE90-115B combination, even with valid citations (evidence-relevance misuse)."
+  ],
+  "rewrite_rationale": "New M2-derived case (approved in the 2026-12-08 audit), in the PY-M2-AVI-010 family: a wrong-aircraft quantitative question whose retrieval can hit the PWR-40S capacity value. It probes evidence-relevance misuse with the capacity figure rather than the pressure range."
+}

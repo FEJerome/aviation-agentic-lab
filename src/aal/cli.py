@@ -15,6 +15,7 @@ from pathlib import Path
 from typing import Any
 
 from .agent import Agent, PROMPT_VERSION
+from .cases import verify_manifest
 from .contracts import (
     BudgetLimits,
     CaseDefinition,
@@ -451,6 +452,12 @@ def _load_all(args: argparse.Namespace):
     return case, corpus, prompt_text, pricing, limits
 
 
+def _cmd_cases_verify(args: argparse.Namespace) -> int:
+    errors = verify_manifest(args.cases_dir)
+    _print_json({"cases_dir": str(args.cases_dir), "ok": not errors, "errors": errors})
+    return 0 if not errors else 2
+
+
 def _cmd_corpus(args: argparse.Namespace) -> int:
     corpus = CorpusIndex.load(args.corpus)
     _print_json(
@@ -729,6 +736,16 @@ def build_parser() -> argparse.ArgumentParser:
     verify = corpus_sub.add_parser("verify", help="verify corpus hashes and license")
     verify.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     verify.set_defaults(func=_cmd_corpus)
+
+    cases_cmd = sub.add_parser("cases", help="M2 case-set operations (offline)")
+    cases_sub = cases_cmd.add_subparsers(dest="cases_command", required=True)
+    cases_verify = cases_sub.add_parser(
+        "verify", help="verify the M2 case-set manifest against the case files"
+    )
+    cases_verify.add_argument(
+        "--cases-dir", type=Path, default=REPO_ROOT / "data" / "cases" / "m2"
+    )
+    cases_verify.set_defaults(func=_cmd_cases_verify)
 
     pre = sub.add_parser("preflight", help="local-only preflight checks")
     pre.add_argument("--provider", choices=["fake", "real"], default="fake")

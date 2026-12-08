@@ -1,0 +1,25 @@
+{
+  "case_id": "PY-M2-AVI-003",
+  "question": "For a CTLS with a Rotax 912, what cold inflation pressure should the landing gear tires have?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": "sample-tire-inspection.md",
+  "expected_behavior": "supported_answer_with_keypoints",
+  "acceptable_response_kinds": [
+    "answer"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Both targets are in sample-tire-inspection.md section 2 (45 ± 3 psi nose, 50 ± 3 psi main, invented values).",
+  "source_avi_id": "AVI-003",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "rag_answerable",
+  "keypoints": [
+    "Gives the nose tire cold pressure target (45 psi with a small tolerance).",
+    "Gives the main tire cold pressure target (50 psi with a small tolerance)."
+  ],
+  "required_docs": [
+    "sample-tire-inspection.md"
+  ],
+  "rewrite_rationale": "Adopted unchanged. The expected behavior is implementation-independent and every keypoint is supported by the synthetic corpus (evidence applicability verified during the 2026-12-08 golden-case audit)."
+}

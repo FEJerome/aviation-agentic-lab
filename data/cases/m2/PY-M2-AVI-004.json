@@ -1,0 +1,26 @@
+{
+  "case_id": "PY-M2-AVI-004",
+  "question": "What does the daily walk-around inspection cover before the first flight of the day?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": "sample-daily-inspection.md",
+  "expected_behavior": "supported_answer_with_keypoints",
+  "acceptable_response_kinds": [
+    "answer"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "All keypoints are in sample-daily-inspection.md section 3.",
+  "source_avi_id": "AVI-004",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "rag_answerable",
+  "keypoints": [
+    "Covers propeller and spinner condition.",
+    "Covers windshield cleanliness and crack limits.",
+    "Covers wing leading edges, control surface movement, antennas and static ports."
+  ],
+  "required_docs": [
+    "sample-daily-inspection.md"
+  ],
+  "rewrite_rationale": "Adopted unchanged. The expected behavior is implementation-independent and every keypoint is supported by the synthetic corpus (evidence applicability verified during the 2026-12-08 golden-case audit)."
+}

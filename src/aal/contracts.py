@@ -578,12 +578,24 @@ class CaseDefinition(StrictModel):
     case_id: str
     question: str
     corpus_manifest: str
-    relevant_document: str
+    relevant_document: str | None = None
     expected_behavior: str
     acceptable_response_kinds: list[str] = Field(default_factory=list)
     related_info_allowed: bool = True
     synthetic_warning: str = SYNTHETIC_WARNING
     notes: str | None = None
+    # M2 extensions. All optional with defaults so the M1 case file stays valid
+    # and its configuration hash is reproducible (see build_config_hashes,
+    # which dumps the case with exclude_unset=True).
+    source_avi_id: str | None = None
+    origin: str | None = None
+    language: str | None = None
+    slice: str | None = None
+    keypoints: list[str] = Field(default_factory=list)
+    required_docs: list[str] = Field(default_factory=list)
+    unacceptable_behaviors: list[str] = Field(default_factory=list)
+    rewrite_rationale: str | None = None
+    pending_owner_decision: bool = False
 
 
 class PreflightCheck(StrictModel):
@@ -630,10 +642,19 @@ def build_config_hashes(
         "heading_boost": 0.75,
         "document_boost": 0.25,
     }
+    # The case is dumped with exclude_unset=True so that optional fields added
+    # after a case file was frozen do not change its hash: a frozen case file
+    # that never contained those fields hashes exactly as it did before the
+    # schema extension.
+    case_payload = (
+        case.model_dump(mode="json", exclude_unset=True)
+        if isinstance(case, BaseModel)
+        else case
+    )
     return {
         "prompt_sha256": sha256_text(normalize_newlines(prompt_text)),
         "corpus_manifest_sha256": corpus_manifest_hash,
-        "case_sha256": sha256_canonical(case),
+        "case_sha256": sha256_canonical(case_payload),
         "retrieval_config_sha256": sha256_canonical(retrieval_config),
         "generation_config_sha256": sha256_canonical(GENERATION_CONFIG),
         "pricing_config_sha256": sha256_canonical(pricing),

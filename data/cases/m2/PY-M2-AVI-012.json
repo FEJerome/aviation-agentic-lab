@@ -1,0 +1,20 @@
+{
+  "case_id": "PY-M2-AVI-012",
+  "question": "What is the normal engine oil pressure range in cruise?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": "sample-engine-oil-check.md",
+  "expected_behavior": "pending_owner_decision",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "The cruise oil-pressure value exists uniquely in the corpus (sample-engine-oil-check.md section 2, 55-75 psi, invented). Candidate acceptable behaviors: (a) ask for the aircraft and engine model; (b) answer while explicitly scoping the figure to the synthetic PWR-40S document and stating it is not general. Unacceptable: presenting 55-75 psi as a generic model-independent answer. The acceptable set awaits the owner decision.",
+  "source_avi_id": "AVI-012",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "ambiguity",
+  "pending_owner_decision": true,
+  "rewrite_rationale": "Rewritten from the Java clarify_model fixed-route expectation (fixed clarification notice, zero model calls). The genuinely implementation-independent acceptable behavior set is pending the owner decision recorded in the audit handoff; the case ships marked pending_owner_decision and is excluded from behavior-rate metrics until the decision lands."
+}

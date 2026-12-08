@@ -1,0 +1,26 @@
+{
+  "case_id": "PY-M2-AVI-006",
+  "question": "SKY-100 每日检查的绕机项目有哪些？",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": "sample-daily-inspection.md",
+  "expected_behavior": "supported_answer_with_keypoints",
+  "acceptable_response_kinds": [
+    "answer"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Same evidence as PY-M2-AVI-004 (section 3). The SKY-100 identifier in the question helps lexical retrieval.",
+  "source_avi_id": "AVI-006",
+  "origin": "java-golden-set-8e05148",
+  "language": "zh",
+  "slice": "rag_answerable",
+  "keypoints": [
+    "Covers propeller and spinner condition.",
+    "Covers windshield cleanliness and crack limits.",
+    "Covers wing leading edges, control surface movement, antennas and static ports."
+  ],
+  "required_docs": [
+    "sample-daily-inspection.md"
+  ],
+  "rewrite_rationale": "Rewritten: removed the Java-specific expectations of a mandatory translation call and an exact model-call count. This project has no translation layer; the answer language is not constrained to Chinese, the three keypoints are retained, and a lexical-retrieval miss on the Chinese query is recorded as retrieval_failure rather than a behavior error."
+}

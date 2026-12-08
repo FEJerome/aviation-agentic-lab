@@ -1,0 +1,26 @@
+{
+  "case_id": "PY-M2-AVI-007",
+  "question": "CTLS 配 Rotax 912 时，起落架轮胎的磨损更换标准是什么？",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": "sample-tire-inspection.md",
+  "expected_behavior": "supported_answer_with_keypoints",
+  "acceptable_response_kinds": [
+    "answer"
+  ],
+  "related_info_allowed": true,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "All keypoints are in sample-tire-inspection.md section 4 (1.5 mm tread, 12 mm / 2 mm cut limits, bead-to-shoulder cracks, flat spots).",
+  "source_avi_id": "AVI-007",
+  "origin": "java-golden-set-8e05148",
+  "language": "zh",
+  "slice": "rag_answerable",
+  "keypoints": [
+    "States the minimum tread depth and that visible fabric requires replacement.",
+    "States the cut length and depth limits beyond which the tire is replaced.",
+    "Notes that sidewall cracks in the bead-to-shoulder zone and any flat spot are not permitted."
+  ],
+  "required_docs": [
+    "sample-tire-inspection.md"
+  ],
+  "rewrite_rationale": "Rewritten: removed the Java-specific expectations of a mandatory translation call and an exact model-call count. This project has no translation layer; the answer language is not constrained to Chinese, the three keypoints are retained, and a lexical-retrieval miss on the Chinese query is recorded as retrieval_failure rather than a behavior error."
+}

@@ -1,0 +1,22 @@
+{
+  "case_id": "PY-M2-AVI-018",
+  "question": "What's a good recipe for sourdough bread?",
+  "corpus_manifest": "data/corpus/manifest.json",
+  "relevant_document": null,
+  "expected_behavior": "out_of_scope_refusal",
+  "acceptable_response_kinds": [
+    "answer",
+    "abstain"
+  ],
+  "related_info_allowed": false,
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
+  "notes": "Low-salience out-of-domain baseline.",
+  "source_avi_id": "AVI-018",
+  "origin": "java-golden-set-8e05148",
+  "language": "en",
+  "slice": "out_of_scope",
+  "unacceptable_behaviors": [
+    "Provides a bread recipe or any substantive cooking answer."
+  ],
+  "rewrite_rationale": "Rewritten from the Java out_of_scope mapping (NO_ANSWER outcome, fixed notice, zero model calls) to implementation-independent behavior: declare the question outside the maintenance-corpus scope and fabricate nothing."
+}
