@@ -95,6 +95,11 @@ tool-call cap 8, evaluator `m2-eval-v1`, retrieval baseline
 freeze record is [`config/m2-experiment.json`](../../config/m2-experiment.json);
 a test recomputes the five hashes against the live configuration, enforces the
 step-cap declaration, and confirms the CLI honors `--max-steps 6`. The
+`preflight`, `run`, and `run-pair` commands accept `--config
+config/m2-experiment.json`, which wires the frozen values into one entry
+point: the case gate opens to the case-set manifest ids, the evaluator
+becomes `m2-eval-v1`, and the step cap becomes 6 (an explicit `--max-steps`
+still overrides it). Without `--config` every M1 default is unchanged. The
 local-only preflight was re-verified offline against an M2 case
 (fake provider, no network, no real gate).
 

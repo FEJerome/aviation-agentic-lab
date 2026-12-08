@@ -424,6 +424,16 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--prompt", type=Path, default=DEFAULT_PROMPT)
     parser.add_argument("--pricing", type=Path, default=DEFAULT_PRICING)
     parser.add_argument("--artifacts-root", type=Path, default=Path("artifacts/local"))
+    parser.add_argument(
+        "--config",
+        type=Path,
+        default=None,
+        help=(
+            "frozen experiment configuration (e.g. config/m2-experiment.json); "
+            "wires the declared case-set gate, evaluator, and step cap. "
+            "Omit to keep the M1 defaults"
+        ),
+    )
     parser.add_argument("--max-calls", type=int, default=None)
     parser.add_argument(
         "--max-steps",
@@ -516,6 +526,7 @@ def _cmd_corpus(args: argparse.Namespace) -> int:
 
 def _cmd_preflight(args: argparse.Namespace) -> int:
     case, corpus, prompt_text, pricing, limits = _load_all(args)
+    allowed_case_ids, _, _ = _freeze_wiring(args)
     report = preflight(
         provider=args.provider,
         corpus=corpus,
@@ -526,6 +537,7 @@ def _cmd_preflight(args: argparse.Namespace) -> int:
         artifacts_root=args.artifacts_root,
         run_order=getattr(args, "run_order", None),
         env=dict(os.environ),
+        allowed_case_ids=allowed_case_ids,
     )
     _print_json(report.model_dump(mode="json"))
     return 0 if report.ok else 2
@@ -533,6 +545,7 @@ def _cmd_preflight(args: argparse.Namespace) -> int:
 
 def _cmd_run(args: argparse.Namespace) -> int:
     case, corpus, prompt_text, pricing, limits = _load_all(args)
+    allowed_case_ids, evaluator, max_steps = _freeze_wiring(args)
     if args.provider == "real":
         if not args.allow_paid_calls:
             print("real mode requires --allow-paid-calls", file=sys.stderr)
@@ -550,6 +563,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         artifacts_root=args.artifacts_root,
         run_order=getattr(args, "run_order", None),
         env=dict(os.environ),
+        allowed_case_ids=allowed_case_ids,
     )
     if not report.ok:
         _print_json(report.model_dump(mode="json"))
@@ -574,7 +588,8 @@ def _cmd_run(args: argparse.Namespace) -> int:
         run_order=args.run_order,
         budget=budget,
         enable_langfuse=args.provider == "real",
-        max_model_calls=args.max_steps,
+        evaluator=evaluator,
+        max_model_calls=max_steps,
     )
     _print_json(
         {
@@ -593,6 +608,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
 
 def _cmd_run_pair(args: argparse.Namespace) -> int:
     case, corpus, prompt_text, pricing, limits = _load_all(args)
+    allowed_case_ids, evaluator, max_steps = _freeze_wiring(args)
     if args.provider == "real":
         if not args.allow_paid_calls:
             print("real mode requires --allow-paid-calls", file=sys.stderr)
@@ -610,6 +626,7 @@ def _cmd_run_pair(args: argparse.Namespace) -> int:
         artifacts_root=args.artifacts_root,
         run_order=getattr(args, "run_order", None),
         env=dict(os.environ),
+        allowed_case_ids=allowed_case_ids,
     )
     if not report.ok:
         _print_json(report.model_dump(mode="json"))
@@ -630,7 +647,8 @@ def _cmd_run_pair(args: argparse.Namespace) -> int:
             executor_role=args.executor_role,
             fixture_off=args.fixture_off,
             fixture_on=args.fixture_on,
-            max_model_calls=args.max_steps,
+            evaluator=evaluator,
+            max_model_calls=max_steps,
         )
     else:
         budget = BudgetTracker(pricing, limits)
@@ -646,7 +664,8 @@ def _cmd_run_pair(args: argparse.Namespace) -> int:
             run_order=args.run_order,
             enable_langfuse=True,
             budget=budget,
-            max_model_calls=args.max_steps,
+            evaluator=evaluator,
+            max_model_calls=max_steps,
         )
     _print_json(
         {
@@ -679,6 +698,40 @@ def _resolve_evaluator(name: str) -> Any:
 
         return evaluate_run_m2
     return evaluate_run
+
+
+def _freeze_wiring(
+    args: argparse.Namespace,
+) -> tuple[set[str] | None, Any, int | None]:
+    """Wire a frozen experiment configuration (--config) into the commands.
+
+    Returns (allowed_case_ids, evaluator, max_model_calls). Without --config
+    every element is None and the M1 defaults (case gate {PY-M1-001}, M1
+    evaluator, step cap 4) apply unchanged. An explicit --max-steps flag
+    still overrides the frozen value.
+    """
+
+    config_path = getattr(args, "config", None)
+    if config_path is None:
+        return None, None, None
+    config = load_json(config_path)
+    flags = config.get("cli_freeze_flags") or {}
+    evaluator = (
+        _resolve_evaluator(str(flags["evaluator"]))
+        if flags.get("evaluator")
+        else None
+    )
+    max_steps = getattr(args, "max_steps", None)
+    if max_steps is None and flags.get("max_steps") is not None:
+        max_steps = int(flags["max_steps"])
+    allowed_case_ids = None
+    manifest_rel = config.get("case_set_manifest")
+    if manifest_rel:
+        from .cases import load_case_set
+
+        manifest_path = REPO_ROOT / str(manifest_rel)
+        allowed_case_ids = set(load_case_set(manifest_path.parent))
+    return allowed_case_ids, evaluator, max_steps
 
 
 def _cmd_eval(args: argparse.Namespace) -> int:
