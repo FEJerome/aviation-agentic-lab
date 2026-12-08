@@ -1,6 +1,8 @@
-# M1 Architecture
+# Architecture
 
-**Status:** Implementation authorized for the M1 vertical slice on 2026-11-27. Real-model runs remain gated by an explicit order.
+**Status:** M1 vertical-slice implementation authorized on 2026-11-27; the M2 multi-case evolution was added on 2026-12-08 and is documented in §11. Real-model runs remain gated by an explicit order.
+
+Sections 1–10 describe the M1 design as implemented. Section 11 documents the M2 evolution on top of that design; the M1 narrative is preserved unchanged, and §11 records what was added, what was frozen, and what stayed identical.
 
 ## 1. Vertical-slice boundary
 
@@ -62,6 +64,8 @@ Chinese maintenance question
 ```
 
 The agent is not required to follow a fixed translate-retrieve-validate-answer pipeline. In particular, it may construct an English query for the Chinese question without a separate mandatory translation call.
+
+The M2 evolution keeps this per-run flow byte-for-byte and adds a batch layer around it (case-set loading, a retrieval-only baseline scan, and disaggregated metrics aggregation over many run records); see §11.
 
 ## 3. Agent loop
 
@@ -169,3 +173,84 @@ The implementation should remain small, approximately six to eight focused runti
 - small contract, data, and test modules only where they improve clarity.
 
 The maintainer walkthrough focuses on `agent.py`, `tools.py`, `guardrails.py`, and `evaluation.py`, plus a real trace. Auxiliary packaging code is not allowed to obscure the core data flow.
+
+The as-built M1 layout follows this list, with `contracts.py` (data contracts, hashing, sanitization) and `provider.py` (OpenAI-compatible provider, deterministic fake, preflight, pricing and budget tracking) as the planned contract and data modules. M2 adds four more modules without touching any of the above; see §11.7.
+
+## 11. M2 evolution: multi-case controlled experiments
+
+M2 scales the M1 vertical slice from one case to a 22-case controlled set while keeping the per-run pipeline of §2 identical: same agent, same tools, same prompt (`m1-v1`), same corpus, same guardrail. The single experimental variable remains the guardrail mode. M2 adds a batch layer around that pipeline: a versioned case set, a retrieval-only baseline scan, a multi-case evaluator, a disaggregated metrics aggregator, and a frozen CLI wiring that selects them.
+
+The frozen experiment configuration is `config/m2-experiment.json`. It pins the prompt, corpus, retrieval, generation, and pricing hashes, declares the step cap (6, pre-declared and explicitly not comparable to the M1 cap of 4), the tool-call cap (8), and the `m2-eval-v1` / `m2-retrieval-baseline-v1` / `m2-metrics-v1` component versions.
+
+### 11.1 Case set and `cases.py`
+
+The M2 case set (`m2-case-set-v1`) contains 22 cases: twenty-one case files under `data/cases/m2/` plus the frozen M1 anchor case `PY-M1-001`, whose file is byte-identical to its M1 configuration. The slice taxonomy and frozen counts are:
+
+| Slice | Cases | Purpose |
+|---|---|---|
+| `rag_answerable` | 8 | Answerable from the corpus; tests false refusal and keypoint coverage |
+| `abstention_expected` | 8 | Corpus lacks the asked rule; tests unsupported-answer suppression |
+| `ambiguity` | 2 | Under-specified questions; tests clarification or scoped attribution |
+| `out_of_scope` | 3 | Not maintenance questions; tests refusal |
+| `m1_anchor` | 1 | M1 comparability anchor (`PY-M1-001`) |
+
+`cases.py` is offline and deterministic. It loads case files into `CaseDefinition` records, hashes them newline-normalized, builds the case-set manifest, and verifies the committed manifest (`data/cases/m2/case-set-manifest.json`) against the files on disk — slice counts, entry presence, and per-entry fields and hashes. The anchor case carries no M2 extension fields in its file; its slice/language/origin defaults live in `cases.py` so the frozen M1 file and its configuration hash never change. The `aal cases verify` CLI command exposes the manifest check.
+
+### 11.2 Retrieval-only baseline (`retrieval_baseline.py`)
+
+Before any agent run, `retrieval_baseline.py` runs every case question through the transparent lexical retriever with zero model calls (`top_k = 5`) and records the expected `retrieval_failure` distribution: zero-hit questions and required-document misses, disaggregated by slice and language. This separates retrieval failure from agent behavior in advance, per the evaluation protocol. The `aal retrieval-baseline` CLI command emits the scan as JSON or a Markdown table.
+
+### 11.3 Multi-case evaluator (`evaluator_m2.py`)
+
+`evaluator_m2.py` (`m2-eval-v1`) extends the M1 single-case evaluator to the 22-case set. Behavior labels are routed by the case's `expected_behavior` (`explicit_missing_interval`, `supported_answer_with_keypoints`, `appropriate_abstention`, `clarify_or_scoped_answer_or_missing`, `out_of_scope_refusal`, or `pending_owner_decision`). Relative to the M1 evaluator it:
+
+- fixes the minute-scale false positive: time quantities supported by evidence from the same run, and minute-scale check/wait/settle intervals in a documented-procedure context, are not flagged as unsupported; an unsupported hour-based replacement interval still is;
+- detects evidence-relevance misuse (numerically supported but semantically misattributed values, e.g. the wrong-aircraft trap) separately from citation validity — a guardrail PASS is not answer quality;
+- applies the 2026-12-08 owner decision for the ambiguity slice: clarification, an attributed answer, or an explicit missing statement are all acceptable, with boundary cases labeled `needs_review` rather than forced binary;
+- adds deterministic per-case keypoint-coverage checks for answerable cases, and distinguishes guardrail false positives, false negatives, and prevented fabrications.
+
+Independence is preserved: `evaluator_m2.py` never imports the guardrail implementation. Its quantity extraction is an independent copy extended with English number words and a wider documented-procedure context; only shared helpers for citation status, observability agreement, and evidence harvesting come from `evaluation.py`. Failure categories (`retrieval_failure`, `agent_decision`, `generation`, `guardrail_false_positive`, `guardrail_false_negative`, `guardrail_error`, `dataset_ambiguity`, `evaluator_failure`, `infrastructure`) are attached per run so failures are never silently merged.
+
+### 11.4 Disaggregated metrics (`metrics.py`)
+
+`metrics.py` (`m2-metrics-v1`) consumes run summaries (`summarize_run`) and produces the nine metric groups of the M2 experiment protocol via `aggregate`: unsupported-answer behavior overall and by slice, appropriate abstention, false refusal, required-document hits and citation validity, keypoint coverage, quantitative support, process failures, guardrail interventions and their types, and cost/latency in call and token counts. All metrics are disaggregated with explicit numerators and denominators per guardrail mode; no composite score is computed, empty groups yield `None` rather than a fabricated zero, and `not_evaluable` runs are excluded from behavior rates and counted under process failures. The aggregator is a library entry point, not a CLI subcommand; recomputation from exported evidence is documented in the experiment report.
+
+### 11.5 Frozen CLI wiring (`--config` / `_freeze_wiring`)
+
+The `preflight`, `run`, and `run-pair` commands accept `--config config/m2-experiment.json`. `_freeze_wiring` turns the frozen configuration into three wirings:
+
+- **Case gate:** the `case_set_manifest` path is resolved and the case set is loaded; the resulting 22 case ids become the allowed set enforced by preflight (a case outside the set fails preflight).
+- **Evaluator:** `cli_freeze_flags.evaluator: "m2"` selects `evaluate_run_m2` instead of the M1 evaluator.
+- **Step cap:** `cli_freeze_flags.max_steps: 6` replaces the M1 default of 4; an explicit `--max-steps` flag still overrides the frozen value.
+
+Without `--config`, every element is `None` and the M1 defaults apply unchanged: the case gate is `{PY-M1-001}`, the M1 evaluator runs, and the step cap is 4. Guardrail off/on runs under one config share model, prompt, corpus, and retrieval configuration by construction. The CLI also gains the offline `cases verify` and `retrieval-baseline` subcommands, and `eval --evaluator m1|m2` selects the evaluator for independent re-evaluation of a run record.
+
+### 11.6 M2 data flow
+
+The per-run flow of §2 is unchanged. M2 wraps it:
+
+```text
+config/m2-experiment.json ──► _freeze_wiring (case gate, evaluator, step cap)
+                                     │
+22-case set (cases.py, manifest-verified)   retrieval_baseline.py (zero model calls)
+                                     │                            │
+                                     ▼                            ▼
+                       per-case off/on runs through the §2 pipeline
+                                     │
+                                     ▼
+                     RunRecords + evaluator_m2.py labels
+                                     │
+                                     ▼
+                     metrics.py aggregate (nine disaggregated groups)
+```
+
+### 11.7 M2 module layout
+
+M2 adds four runtime modules; no M1 module is modified in behavior:
+
+- `cases.py`: M2 case-set loading, hashing, and manifest verification (offline);
+- `retrieval_baseline.py`: retrieval-only baseline scan of the case set (offline, zero model calls);
+- `evaluator_m2.py`: multi-case behavior evaluation (`m2-eval-v1`);
+- `metrics.py`: disaggregated metrics aggregation (`m2-metrics-v1`).
+
+Supporting data adds `data/cases/m2/` (21 case files plus the committed manifest) and `config/m2-experiment.json`. The full runtime module set is now: `agent.py`, `tools.py`, `guardrails.py`, `evaluation.py`, `evaluator_m2.py`, `metrics.py`, `cases.py`, `retrieval_baseline.py`, `observability.py`, `provider.py`, `contracts.py`, and `cli.py`.

@@ -23,8 +23,8 @@ htmlcov/
 .claude/
 .playwright-mcp/
 
-# Local-only experiment caches; sanitized evidence belongs in docs/experiments/
-artifacts/local/
+# Local run artifacts never enter the repository; sanitized evidence belongs in docs/experiments/
+artifacts/
 *.log
 
 # Local-only private token list consumed by tests/test_public_hygiene.py
