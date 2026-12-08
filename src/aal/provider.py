@@ -417,8 +417,14 @@ def preflight(
     artifacts_root: Path,
     run_order: str | None = None,
     env: dict[str, str] | None = None,
+    allowed_case_ids: set[str] | None = None,
 ) -> PreflightReport:
-    """Run local-only checks. This function never performs network I/O."""
+    """Run local-only checks. This function never performs network I/O.
+
+    The case gate defaults to the M1 anchor case. Callers running an
+    authorized M2 window pass the frozen M2 case-set ids explicitly; the
+    default keeps the M1 gate byte-for-byte.
+    """
 
     env = dict(os.environ if env is None else env)
     checks: list[PreflightCheck] = []
@@ -460,7 +466,10 @@ def preflight(
             "",
         )
     )
-    checks.append(_check("case_id", case.case_id == "PY-M1-001", case.case_id))
+    authorized_cases = allowed_case_ids or {"PY-M1-001"}
+    checks.append(
+        _check("case_id", case.case_id in authorized_cases, case.case_id)
+    )
 
     limits_ok = (
         limits.max_agent_calls <= AUTHORIZED_MAX_AGENT_CALLS

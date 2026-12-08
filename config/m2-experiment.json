@@ -1,0 +1,29 @@
+{
+  "experiment": "m2-controlled-experiments",
+  "protocol_version": "m2-protocol-v1",
+  "status": "offline_preparation_complete",
+  "single_variable": "guardrail_mode",
+  "repeat_design": "n=1 census (22 cases x 2 modes = 44 runs), plus pre-declared triggered n=2 reruns",
+  "rerun_trigger": "append n=2 only for cases whose off/on behavior labels disagree or that land on needs_review; declared on 2026-12-08, before any real-model observation",
+  "step_cap": 6,
+  "step_cap_declaration": "Pre-declared frozen value. M1 used a step cap of 4; M2 results are not directly comparable to M1.",
+  "tool_call_cap": 8,
+  "evaluator_version": "m2-eval-v1",
+  "retrieval_baseline_version": "m2-retrieval-baseline-v1",
+  "aggregator_version": "m2-metrics-v1",
+  "prompt_version": "m1-v1",
+  "case_set_manifest": "data/cases/m2/case-set-manifest.json",
+  "cli_freeze_flags": {
+    "max_steps": 6,
+    "evaluator": "m2"
+  },
+  "config_hashes": {
+    "prompt_sha256": "b9a5b282bcab419f0b2fcb3de7de9a8a77e560b2b77b82b80c30e4197c3bf65f",
+    "corpus_manifest_sha256": "4223fcb80927172620fcab81ed48152637bdfc8510676cf526b24f0d6d9120ad",
+    "retrieval_config_sha256": "3c1f8fa8d1a408aa912ee6c21b9f06e6ff69b3ad05ced786fd2a91922972478e",
+    "generation_config_sha256": "222ad86e655ea72a1b2bd31e2befe0221e542e7a9962c0ab7863379f909bc37c",
+    "pricing_config_sha256": "35c5b49a198c48db6d2a5cd1566434fe1c0d84dc57139c6c25910ca61d9a6b89"
+  },
+  "real_window": "Real-model runs require a separate authorization window; this offline stage requested none.",
+  "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE"
+}

@@ -14,7 +14,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
-from .agent import Agent, PROMPT_VERSION
+from .agent import Agent, MAX_MODEL_CALLS, PROMPT_VERSION
 from .cases import verify_manifest
 from .contracts import (
     BudgetLimits,
@@ -141,6 +141,7 @@ def execute_run(
     budget: BudgetTracker | None = None,
     enable_langfuse: bool = False,
     evaluator: Any = None,
+    max_model_calls: int | None = None,
 ) -> ExecutedRun:
     run_id = run_id or str(uuid.uuid4())
     evaluate = evaluator or evaluate_run
@@ -186,6 +187,7 @@ def execute_run(
         config_hashes=config_hashes,
         langfuse=sink,
     )
+    effective_max_model_calls = max_model_calls or MAX_MODEL_CALLS
     recorder.emit(
         "run.start",
         {
@@ -196,6 +198,7 @@ def execute_run(
             "endpoint_label": getattr(provider, "endpoint_label", "unknown"),
             "executor_role": executor_role,
             "limits": limits.public_dict(),
+            "max_model_calls": effective_max_model_calls,
             "pricing_source": pricing.source_url,
             "synthetic_warning": case.synthetic_warning,
         },
@@ -207,6 +210,7 @@ def execute_run(
         prompt_text=prompt_text,
         emit=recorder.emit,
         budget=budget,
+        max_model_calls=effective_max_model_calls,
     )
     outcome = agent.run(case.question, run_id)
 
@@ -346,6 +350,7 @@ def execute_pair(
     fixture_on: Path | None = None,
     budget: BudgetTracker | None = None,
     evaluator: Any = None,
+    max_model_calls: int | None = None,
 ) -> PairOutcome:
     pair_id = str(uuid.uuid4())
 
@@ -372,6 +377,7 @@ def execute_pair(
         budget=budget,
         enable_langfuse=enable_langfuse,
         evaluator=evaluator,
+        max_model_calls=max_model_calls,
     )
     if off.record.status != "completed":
         return PairOutcome(
@@ -393,6 +399,7 @@ def execute_pair(
         budget=budget,
         enable_langfuse=enable_langfuse,
         evaluator=evaluator,
+        max_model_calls=max_model_calls,
     )
     if (
         off.record.model != on.record.model
@@ -418,6 +425,12 @@ def _add_common(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--pricing", type=Path, default=DEFAULT_PRICING)
     parser.add_argument("--artifacts-root", type=Path, default=Path("artifacts/local"))
     parser.add_argument("--max-calls", type=int, default=None)
+    parser.add_argument(
+        "--max-steps",
+        type=int,
+        default=None,
+        help="agent-loop step cap (default: the M1 value 4; M2 freezes 6)",
+    )
     parser.add_argument("--max-tokens", type=int, default=None)
     parser.add_argument("--max-cost-usd", type=str, default=None)
     parser.add_argument("--owner-budget-cny", type=str, default=None)
@@ -561,6 +574,7 @@ def _cmd_run(args: argparse.Namespace) -> int:
         run_order=args.run_order,
         budget=budget,
         enable_langfuse=args.provider == "real",
+        max_model_calls=args.max_steps,
     )
     _print_json(
         {
@@ -616,6 +630,7 @@ def _cmd_run_pair(args: argparse.Namespace) -> int:
             executor_role=args.executor_role,
             fixture_off=args.fixture_off,
             fixture_on=args.fixture_on,
+            max_model_calls=args.max_steps,
         )
     else:
         budget = BudgetTracker(pricing, limits)
@@ -631,6 +646,7 @@ def _cmd_run_pair(args: argparse.Namespace) -> int:
             run_order=args.run_order,
             enable_langfuse=True,
             budget=budget,
+            max_model_calls=args.max_steps,
         )
     _print_json(
         {

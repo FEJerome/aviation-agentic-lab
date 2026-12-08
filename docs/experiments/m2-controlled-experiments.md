@@ -91,7 +91,12 @@ values exactly, plus the step-cap declaration.
 
 Additional frozen M2 values: agent step cap **6** (pre-declared; M1 used 4),
 tool-call cap 8, evaluator `m2-eval-v1`, retrieval baseline
-`m2-retrieval-baseline-v1`, aggregator `m2-metrics-v1`.
+`m2-retrieval-baseline-v1`, aggregator `m2-metrics-v1`. The machine-checkable
+freeze record is [`config/m2-experiment.json`](../../config/m2-experiment.json);
+a test recomputes the five hashes against the live configuration, enforces the
+step-cap declaration, and confirms the CLI honors `--max-steps 6`. The
+local-only preflight was re-verified offline against an M2 case
+(fake provider, no network, no real gate).
 
 ## Retrieval baseline (zero model calls)
 

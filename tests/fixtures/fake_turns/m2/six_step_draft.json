@@ -1,0 +1,49 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "search_manual",
+      "arguments": {
+        "query": "PWR-40S oil"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s4"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "search_manual",
+      "arguments": {
+        "query": "oil capacity"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The PWR-40S oil capacity with the filter is 6.0 US quarts (the with-filter capacity, not the partial fill).",
+        "evidence_ids": [
+          "sample-engine-oil-check#s2"
+        ]
+      }
+    }
+  ]
+}
