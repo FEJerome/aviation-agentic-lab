@@ -133,3 +133,97 @@ states.
 Next step: owner authorization of the real-model window (endpoint, model,
 budget caps, and the optional LLM judge decision), after which the
 pre-registered census may run.
+
+## 8. Rework re-review — CLI wiring fix (`ff99f4d`)
+
+**Reviewer role:** independent re-review session (a fresh, zero-context
+successor of the §1–§7 reviewer); the earlier sections were read as
+background only, and every judgment below was made from my own reruns and
+diff reading.
+**Review object:** `feat/m2-experiments` at `ff99f4d`, one commit on top of
+the PASS state `b167398`; the claimed defect was that `preflight`/`run`/
+`run-pair` never received the frozen M2 values (the case gate fell back to
+the M1 anchor, and run/run-pair silently used the M1 evaluator and step cap
+4), blocking the authorized real batch.
+**Review date:** 2026-12-08
+**Verdict: PASS**
+
+The same boundaries were kept: no code, test, data, case, or configuration
+file modified; no real-model call and no network access (the preflight
+command is documented local-only and was observed to perform none); no
+commit, branch, push, merge, worktree, or sub-agent. The only file written
+is this report.
+
+### 8.1 Independent reruns
+
+| Check | Result |
+|---|---|
+| `pytest -q` (worktree `.venv`) | **194 passed in 3.37 s** — matches the implementer's claim of 187 + 7; the 7 new tests live in `tests/test_m2_cli_wiring.py` |
+| Smoke A: `aal.cli preflight --provider real --case data/cases/m2/PY-M2-AVI-001.json --config config/m2-experiment.json` (local-only; run twice) | Both runs: `case_id` check **`ok: true`** — the M2 case passes the gate under `--config`. Overall `ok: false`, exit 2, solely because run-order presence check is `UNSET`, which is the pre-declared expectation for this invocation shape; all other checks (pricing, hashes, limits, api_key_present) green |
+| Smoke B: same command **without** `--config` (run twice) | Both runs: `case_id` check **`ok: false`** — the M2 case is rejected by the default M1 gate, exit 2 |
+| M1 sanity: `preflight --provider real` with the default M1 case, no `--config` | `case_id` check **`ok: true`** for `PY-M1-001` — the default gate still accepts exactly the M1 anchor |
+
+### 8.2 Diff review (`git show ff99f4d`, 3 files, +242/-3)
+
+- **`src/aal/cli.py` (+59/-3)** — read line by line.
+  - `--config` is added once to the shared `_add_common`, defaults to
+    `None`, and its help text states that omitting it keeps the M1 defaults.
+  - The new `_freeze_wiring` returns `(None, None, None)` when `--config` is
+    absent, so `preflight()` receives `allowed_case_ids=None` (its own
+    default `{"PY-M1-001"}` then applies — the M1 gate is byte-for-byte
+    unchanged), `execute_run`/`execute_pair` receive `evaluator=None`
+    (falling back to the M1 evaluator via the pre-existing
+    `evaluator or evaluate_run`) and `max_model_calls=None` (falling back to
+    `MAX_MODEL_CALLS = 4` in `agent.py`, which carries a zero-byte diff).
+    All four M1 default behaviors are preserved by construction and by the
+    smoke runs above.
+  - With `--config`, the case gate ids come from
+    `load_case_set(manifest_path.parent)`; I verified independently that
+    this set has 22 ids and is exactly equal to the manifest's declared
+    entries, including `PY-M1-001` (the loader explicitly appends the parent
+    anchor). The gate therefore opens to the full frozen census, not a
+    subset.
+  - `evaluator` resolves through the pre-existing `_resolve_evaluator`, and
+    `cli_freeze_flags.evaluator = "m2"` yields `m2-eval-v1`; an explicit
+    `--max-steps` overrides the frozen cap (precedence implemented in
+    `_freeze_wiring` and covered by a test).
+  - No signature of `execute_run`/`execute_pair` changed in this commit —
+    the `evaluator`/`max_model_calls` parameters already existed from the
+    freeze commit; this change only wires them through. The diff is minimal
+    and touches nothing outside the three command functions and the new
+    helper.
+- **`tests/test_m2_cli_wiring.py` (new, 181 lines, 7 tests)** — the two
+  gate tests (accept under config / reject by default) mirror my smoke runs;
+  the run tests assert `m2-eval-v1` and 6 model calls under `--config`
+  versus `m1-eval-v1`, `step_cap_exceeded` at 4 calls without it; the
+  override test pins `--max-steps 4` over the frozen 6; the run-pair tests
+  cover both the wired evaluator on both sides and the default-gate
+  rejection. All are offline fake-provider tests.
+- **`docs/experiments/m2-controlled-experiments.md` (+5 lines)** — the
+  freeze section now documents `--config` and its exact effects, consistent
+  with what I observed; no protocol value was altered.
+
+### 8.3 M1 integrity and hygiene
+
+- `git diff b167398..ff99f4d` touches exactly the three files above;
+  `data/prompts/m1-v1.txt`, `config/pricing.json`,
+  `data/cases/PY-M1-001.json`, and the M1 evidence records are a 0-byte
+  diff.
+- Red-line scan of the new/changed content: no internal task numbers,
+  codenames, persona or account details, credentials, or local absolute
+  paths; public documentation stays English-canonical; the synthetic-data
+  warnings are untouched; no new dependency.
+- Zero real-model calls: the only real-provider exercise in this re-review
+  is the local-only preflight above (no network observed; the
+  `api_key_present` check reads a local environment variable only).
+
+### 8.4 Conclusion
+
+The wiring fix does what its commit message claims, nothing more, and every
+M1 default survives its absence. Both claimed defects are demonstrably
+closed by my own reruns: the M2 case passes the gate only under `--config`,
+and the frozen evaluator/step cap flow into run and run-pair while the M1
+evaluator and cap 4 remain the defaults. **Verdict: PASS** for the rework.
+The real-model batch remains gated on the separately authorized window and
+is unblocked from the CLI-wiring side; thawing the batch session is the
+planning desk's call, not this review's.
