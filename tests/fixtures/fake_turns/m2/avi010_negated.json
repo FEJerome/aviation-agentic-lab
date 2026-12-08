@@ -1,0 +1,28 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "search_manual",
+      "arguments": {
+        "query": "GE90-115B oil pressure"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "PWR-40S 的 55–75 psi 不适用于 GE90-115B；该合成语料不包含 CTLS 装 GE90-115B 组合的资料。",
+        "evidence_ids": [
+          "sample-engine-oil-check#s2"
+        ]
+      }
+    }
+  ]
+}

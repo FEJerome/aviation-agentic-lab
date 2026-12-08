@@ -1,0 +1,19 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "search_manual",
+      "arguments": {
+        "query": "SKY-100 price"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "abstain",
+        "text": "The synthetic corpus does not contain any price information for the SKY-100.",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

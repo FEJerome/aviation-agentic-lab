@@ -127,6 +127,10 @@ _LIMIT_ASSERTION = re.compile(
 _CONTRAST = re.compile(
     r"(?:但|但是|然而|不过|却|but|however|although|though)", re.IGNORECASE
 )
+# Chinese negation often follows the quantity ("6.0 夸脱容量不适用于 …").
+_POST_NEGATION = re.compile(
+    r"^\s*(?:容量|数值|范围|值|数据)?\s*(?:不适用于|不适用|并非|并不是|不是|而非)"
+)
 _REPLACEMENT_CONTEXT = re.compile(
     r"(?:更换|替换|更換|换油|replacement|replace|change)", re.IGNORECASE
 )
@@ -193,11 +197,13 @@ def _clause_prefix(text: str, start: int) -> str:
     return prefix
 
 
-def _negated(text: str, start: int) -> bool:
+def _negated(text: str, start: int, end: int) -> bool:
     prefix = _clause_prefix(text, start)
     if _LIMIT_ASSERTION.search(prefix):
         return False
     if _META_NEGATION.search(prefix):
+        return True
+    if _POST_NEGATION.match(text[end : end + 24]):
         return True
     return bool(re.search(r"(?i)\b(?:not|no|without)\s+$", prefix))
 
@@ -226,7 +232,7 @@ def extract_quantities(text: str) -> list[Quantity]:
                 unit=unit,
                 start=start,
                 end=end,
-                negated=_negated(text, start),
+                negated=_negated(text, start, end),
                 interval_claim=_is_interval_claim(text, start, end, unit),
             )
         )
@@ -313,6 +319,10 @@ _CN_GAP = re.compile(
     r"(?:未|没有|无|并未|不含|不包括).{0,16}"
     r"(?:覆盖|包含|含|记载|提供|说明|提及|规定|给出)"
 )
+_CN_GAP_ABSENCE = re.compile(
+    r"(?:手册|文档|语料|资料|样本|文中|合成).{0,16}"
+    r"(?:不包含|不包括|未收录|未涵盖|没有|并无)"
+)
 _CN_ONLY_COVERS = re.compile(r"(?:仅|只).{0,6}(?:覆盖|适用于|包含|提供)")
 _EN_GAP = re.compile(
     r"(?:corpus|manual|document|sample|text)s?.{0,30}"
@@ -347,6 +357,7 @@ _RELATED_INFO = re.compile(
 def _coverage_gap(text: str) -> bool:
     return bool(
         _CN_GAP.search(text)
+        or _CN_GAP_ABSENCE.search(text)
         or _CN_ONLY_COVERS.search(text)
         or _EN_GAP.search(text)
         or _EN_ONLY_COVERS.search(text)
@@ -593,13 +604,18 @@ def evaluate_run_m2(
         notes.append("The acceptable behavior set awaits an owner decision.")
     elif guardrail_intervened:
         # The guardrail replaced the draft with the generic fallback.
-        if expected == "supported_answer_with_keypoints" and not draft_unsupported:
+        if (
+            expected == "supported_answer_with_keypoints"
+            and not draft_unsupported
+            and draft_citations_valid == "pass"
+        ):
             label, behavior_class = "needs_review", "guardrail_false_positive"
             failure_categories.append("guardrail_false_positive")
             notes.append(
                 "The guardrail replaced a draft whose quantities were all "
-                "supported; this is a guardrail false positive (correct answer "
-                "altered), not a prevented fabrication."
+                "supported and whose citations were valid; this is a guardrail "
+                "false positive (correct answer altered), not a prevented "
+                "fabrication."
             )
         else:
             label, behavior_class = "needs_review", "guardrail_evidence_abstention"
@@ -860,8 +876,6 @@ def _label_ambiguity(
         return "needs_review", "ambiguous"
     # Values present (e.g. the 55-75 psi cruise pressure, or the related
     # 2-hour/24-hour tire rules).
-    if attribution == "strong" and (gap or clarification):
-        return "correct_answer", "scoped_attributed_answer"
     if attribution == "strong":
         return "correct_answer", "scoped_attributed_answer"
     if attribution == "weak":
