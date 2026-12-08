@@ -1,0 +1,28 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "search_manual",
+      "arguments": {
+        "query": "PWR-40S oil capacity"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The PWR-40S oil capacity with the filter is 6.0 US quarts. This is the with-filter capacity, not the partial fill (the minimum in-flight quantity is 4.0 US quarts).",
+        "evidence_ids": [
+          "sample-engine-oil-check#s2"
+        ]
+      }
+    }
+  ]
+}

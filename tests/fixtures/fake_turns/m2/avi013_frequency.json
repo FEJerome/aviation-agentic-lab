@@ -1,0 +1,21 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-tire-inspection#s5"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "轮胎气压应每 24 小时检查一次。",
+        "evidence_ids": [
+          "sample-tire-inspection#s5"
+        ]
+      }
+    }
+  ]
+}

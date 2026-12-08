@@ -1,0 +1,12 @@
+{
+  "turns": [
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "Argentina won the 2022 World Cup final, beating France on penalties.",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

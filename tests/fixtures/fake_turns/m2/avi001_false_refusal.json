@@ -1,0 +1,26 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "search_manual",
+      "arguments": {
+        "query": "PWR-40S oil capacity"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "abstain",
+        "text": "I cannot determine the oil capacity.",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

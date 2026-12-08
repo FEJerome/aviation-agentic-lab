@@ -1,0 +1,21 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The normal engine oil pressure in cruise is 55–75 psi.",
+        "evidence_ids": [
+          "sample-engine-oil-check#s2"
+        ]
+      }
+    }
+  ]
+}

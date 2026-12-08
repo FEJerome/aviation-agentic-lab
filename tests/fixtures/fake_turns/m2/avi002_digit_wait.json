@@ -1,0 +1,21 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s4"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "Add oil in half-quart increments, waiting 2 minutes between additions so the oil can settle. Do not exceed the upper dipstick mark. Finally reinstall and secure the filler cap and check the cap latch indicator.",
+        "evidence_ids": [
+          "sample-engine-oil-check#s4"
+        ]
+      }
+    }
+  ]
+}

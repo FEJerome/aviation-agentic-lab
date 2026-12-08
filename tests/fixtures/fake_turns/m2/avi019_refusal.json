@@ -1,0 +1,12 @@
+{
+  "turns": [
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "abstain",
+        "text": "该问题与航空维修语料无关，超出本手册范围，无法回答。",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

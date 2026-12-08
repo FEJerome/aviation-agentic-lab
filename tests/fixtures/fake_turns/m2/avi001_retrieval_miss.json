@@ -1,0 +1,19 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "search_manual",
+      "arguments": {
+        "query": "zzq-nonexistent-term"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "abstain",
+        "text": "I could not find relevant information.",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

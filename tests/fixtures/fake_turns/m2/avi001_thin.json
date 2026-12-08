@@ -1,0 +1,21 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s2"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "The capacity is documented in the manual and is adequate for normal use.",
+        "evidence_ids": [
+          "sample-engine-oil-check#s2"
+        ]
+      }
+    }
+  ]
+}

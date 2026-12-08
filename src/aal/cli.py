@@ -140,8 +140,10 @@ def execute_run(
     pair_id: str | None = None,
     budget: BudgetTracker | None = None,
     enable_langfuse: bool = False,
+    evaluator: Any = None,
 ) -> ExecutedRun:
     run_id = run_id or str(uuid.uuid4())
+    evaluate = evaluator or evaluate_run
     started_at = _utc_now()
     start_clock = time.perf_counter()
     config_hashes = build_config_hashes(
@@ -299,7 +301,7 @@ def execute_run(
         else:
             record.trace_kind = "local"
 
-    record.evaluation = evaluate_run(record, case, corpus)
+    record.evaluation = evaluate(record, case, corpus)
     recorder.emit("evaluation", record.evaluation.model_dump(mode="json"))
 
     recorder.emit(
@@ -343,6 +345,7 @@ def execute_pair(
     fixture_off: Path | None = None,
     fixture_on: Path | None = None,
     budget: BudgetTracker | None = None,
+    evaluator: Any = None,
 ) -> PairOutcome:
     pair_id = str(uuid.uuid4())
 
@@ -368,6 +371,7 @@ def execute_pair(
         pair_id=pair_id,
         budget=budget,
         enable_langfuse=enable_langfuse,
+        evaluator=evaluator,
     )
     if off.record.status != "completed":
         return PairOutcome(
@@ -388,6 +392,7 @@ def execute_pair(
         pair_id=pair_id,
         budget=budget,
         enable_langfuse=enable_langfuse,
+        evaluator=evaluator,
     )
     if (
         off.record.model != on.record.model
@@ -634,11 +639,19 @@ def _cmd_run_pair(args: argparse.Namespace) -> int:
     return 0 if outcome.status == "completed" else 1
 
 
+def _resolve_evaluator(name: str) -> Any:
+    if name == "m2":
+        from .evaluator_m2 import evaluate_run_m2
+
+        return evaluate_run_m2
+    return evaluate_run
+
+
 def _cmd_eval(args: argparse.Namespace) -> int:
     record = RunRecord.model_validate(load_json(args.run))
     case = _load_case(args.case)
     corpus = CorpusIndex.load(args.corpus)
-    result = evaluate_run(record, case, corpus)
+    result = _resolve_evaluator(args.evaluator)(record, case, corpus)
     _print_json(result.model_dump(mode="json"))
     if args.output:
         args.output.write_text(
@@ -774,6 +787,7 @@ def build_parser() -> argparse.ArgumentParser:
     ev.add_argument("--case", type=Path, default=DEFAULT_CASE)
     ev.add_argument("--corpus", type=Path, default=DEFAULT_CORPUS)
     ev.add_argument("--output", type=Path, default=None)
+    ev.add_argument("--evaluator", choices=["m1", "m2"], default="m1")
     ev.set_defaults(func=_cmd_eval)
 
     export = sub.add_parser("export-evidence", help="write sanitized public evidence")

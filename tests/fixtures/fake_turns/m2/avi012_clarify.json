@@ -1,0 +1,12 @@
+{
+  "turns": [
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "Which aircraft and engine model do you mean? The normal oil pressure range depends on the specific engine model.",
+        "evidence_ids": []
+      }
+    }
+  ]
+}

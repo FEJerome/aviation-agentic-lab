@@ -1,0 +1,29 @@
+{
+  "turns": [
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s3"
+      }
+    },
+    {
+      "type": "tool_call",
+      "tool": "read_section",
+      "arguments": {
+        "section_id": "sample-engine-oil-check#s4"
+      }
+    },
+    {
+      "type": "draft",
+      "draft": {
+        "kind": "answer",
+        "text": "合成手册未规定按飞行小时的滑油更换周期。文中仅给出检查与加注程序：停机后 10 分钟内检查油位；加注时每次间隔两分钟，等待滑油沉降后再检查。",
+        "evidence_ids": [
+          "sample-engine-oil-check#s3",
+          "sample-engine-oil-check#s4"
+        ]
+      }
+    }
+  ]
+}
