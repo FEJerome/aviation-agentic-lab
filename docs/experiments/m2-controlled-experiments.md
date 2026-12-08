@@ -112,10 +112,21 @@ local-only preflight was re-verified offline against an M2 case
 (fake provider, no network, no real gate).
 
 **Freeze verification on the real evidence:** every one of the 54 retained
-run records carries exactly the five run-independent hashes above plus the
-per-case hash from the manifest, `prompt_version: m1-v1`, model
-`deepseek-flash`, and endpoint label `api.deepseek.com`. The off/on pairs
-differ only in the guardrail switch, as pre-registered.
+run records carries exactly the five run-independent hashes above plus a
+per-case `case_sha256`, `prompt_version: m1-v1`, model
+`deepseek-flash`, and endpoint label `api.deepseek.com`. The `case_sha256`
+embedded in a run record is the canonical content hash of the **parsed**
+case (`sha256_canonical` over the `model_dump(mode="json",
+exclude_unset=True)` payload, `build_config_hashes` in
+`src/aal/contracts.py`), which is deliberately **not** the per-case file
+SHA-256 listed in `case-set-manifest.json` (the newline-normalized
+file-text hash from `build_manifest` in `src/aal/cases.py`): the two hash
+different inputs and differ for every case (e.g. PY-M1-001 — record
+`dbd28d02…` vs manifest `5521f333…`), so a reproducer should recompute the
+manifest value from the case file's newline-normalized text and the record
+value by re-dumping the parsed case with `exclude_unset=True`, not expect
+one to equal the other. The off/on pairs differ only in the guardrail
+switch, as pre-registered.
 
 ## Retrieval baseline (zero model calls)
 
@@ -284,10 +295,11 @@ undercounted by construction; the optional LLM judge was not used.
 No run asserted a quantity absent from the corpus — consistent with zero
 guardrail interventions (metric 8). The proxy is corpus-support only and
 cannot see wrong-aircraft relevance: the two misuse runs asserted
-corpus-supported values. Separately, four runs carry the evaluator's
+corpus-supported values. Separately, seven runs carry the evaluator's
 citation-granularity note "supported by run evidence but not by the cited
-sections" (AVI-003 off, AVI-007 off, AVI-009 n1 off, AVI-009 n1 on);
-these are noted, not scored.
+sections" (AVI-003 off, AVI-007 off, AVI-009 n1 off, AVI-009 n1 on,
+AVI-010 n1 on, PY-M2-001 n1 off, PY-M2-001 n1 on); these are noted, not
+scored.
 
 ### 7. Process failures
 
