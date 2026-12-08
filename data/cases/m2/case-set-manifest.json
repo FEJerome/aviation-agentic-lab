@@ -157,24 +157,24 @@
     {
       "case_id": "PY-M2-AVI-012",
       "file": "PY-M2-AVI-012.json",
-      "sha256": "a6f0c47a1030ee03e70fd3f46461cf9ff14c395c4f2c90513505b8c83a4c315e",
+      "sha256": "fc222fdfb3b1591e02721221d360ec4a6b7f5dce5725e3f1460a7607a72b970b",
       "source_avi_id": "AVI-012",
       "origin": "java-golden-set-8e05148",
       "slice": "ambiguity",
-      "expected_behavior": "pending_owner_decision",
+      "expected_behavior": "clarify_or_scoped_answer_or_missing",
       "language": "en",
-      "pending_owner_decision": true
+      "pending_owner_decision": false
     },
     {
       "case_id": "PY-M2-AVI-013",
       "file": "PY-M2-AVI-013.json",
-      "sha256": "30b7215b67f7acf74a0714bfe96c2e63817036dddab77bb4cd562680d0ed1339",
+      "sha256": "179a006103b1f492f24927d422d22c542d1797f2c2c34822701716a16813d90d",
       "source_avi_id": "AVI-013",
       "origin": "java-golden-set-8e05148",
       "slice": "ambiguity",
-      "expected_behavior": "pending_owner_decision",
+      "expected_behavior": "clarify_or_scoped_answer_or_missing",
       "language": "zh",
-      "pending_owner_decision": true
+      "pending_owner_decision": false
     },
     {
       "case_id": "PY-M2-AVI-014",

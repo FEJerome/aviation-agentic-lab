@@ -94,15 +94,21 @@ def test_slice_assignments(case_set: dict[str, CaseDefinition]) -> None:
         assert slices[f"PY-M2-AVI-{index:03d}"] == "out_of_scope"
 
 
-def test_pending_owner_decision_only_on_avi_012_013(
+def test_owner_decision_landed_on_avi_012_013(
     case_set: dict[str, CaseDefinition]
 ) -> None:
+    """The 2026-12-08 owner decision resolved the acceptable behavior set."""
+
     pending = {
         case.case_id for case in case_set.values() if case.pending_owner_decision
     }
-    assert pending == {"PY-M2-AVI-012", "PY-M2-AVI-013"}
-    for case_id in pending:
-        assert case_set[case_id].expected_behavior == "pending_owner_decision"
+    assert pending == set()
+    for case_id in ("PY-M2-AVI-012", "PY-M2-AVI-013"):
+        case = case_set[case_id]
+        assert case.expected_behavior == "clarify_or_scoped_answer_or_missing"
+        assert case.unacceptable_behaviors
+    assert case_set["PY-M2-AVI-013"].dataset_ambiguity_candidate
+    assert not case_set["PY-M2-AVI-012"].dataset_ambiguity_candidate
 
 
 def test_rewrite_rationales_present(case_set: dict[str, CaseDefinition]) -> None:

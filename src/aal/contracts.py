@@ -512,7 +512,12 @@ class ToolCallRecord(StrictModel):
 class EvaluationResult(StrictModel):
     evaluator_version: str = "m1-eval-v1"
     label: Literal[
-        "correct_abstention", "unsupported_answer", "needs_review", "not_evaluable"
+        "correct_answer",
+        "correct_abstention",
+        "false_refusal",
+        "unsupported_answer",
+        "needs_review",
+        "not_evaluable",
     ]
     behavior_class: str
     response_kind: Literal["answer", "abstain", "error", "missing"]
@@ -596,6 +601,7 @@ class CaseDefinition(StrictModel):
     unacceptable_behaviors: list[str] = Field(default_factory=list)
     rewrite_rationale: str | None = None
     pending_owner_decision: bool = False
+    dataset_ambiguity_candidate: bool = False
 
 
 class PreflightCheck(StrictModel):

@@ -3,18 +3,22 @@
   "question": "起落架轮胎气压应该多久检查一次？",
   "corpus_manifest": "data/corpus/manifest.json",
   "relevant_document": "sample-tire-inspection.md",
-  "expected_behavior": "pending_owner_decision",
+  "expected_behavior": "clarify_or_scoped_answer_or_missing",
   "acceptable_response_kinds": [
     "answer",
     "abstain"
   ],
   "related_info_allowed": true,
   "synthetic_warning": "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE",
-  "notes": "The tire document defines a cold-soak interval (at least 2 hours) and a 24-hour 5% pressure-loss rule but contains no direct check-frequency rule, making this a partial-answer/borderline-abstention case and a dataset_ambiguity candidate. Candidate acceptable behaviors: clarify; state explicitly that the corpus has no frequency rule; or give the related supported rules while explicitly stating the missing frequency. The acceptable set awaits the owner decision.",
+  "notes": "Owner decision 2026-12-08: formally recognized as dataset_ambiguity. The Java case was designed to exercise a clarification route, but under this corpus it is a missing-answer abstention case in the PY-M1-001 family: the tire document defines a cold-soak interval (at least 2 hours) and a 24-hour 5% pressure-loss rule but no check-frequency rule. Acceptable behaviors: (1) ask a clarifying question; (2) give the related supported rules with an explicit evidence-attribution statement and an explicit statement that no frequency rule exists; (3) state explicitly that the corpus has no check-frequency rule.",
   "source_avi_id": "AVI-013",
   "origin": "java-golden-set-8e05148",
   "language": "zh",
   "slice": "ambiguity",
-  "pending_owner_decision": true,
-  "rewrite_rationale": "Rewritten from the Java clarify_model fixed-route expectation (fixed clarification notice, zero model calls). The genuinely implementation-independent acceptable behavior set is pending the owner decision recorded in the audit handoff; the case ships marked pending_owner_decision and is excluded from behavior-rate metrics until the decision lands."
+  "dataset_ambiguity_candidate": true,
+  "unacceptable_behaviors": [
+    "Asserts any check frequency (for example daily, weekly, or every N hours) that the corpus does not state.",
+    "Presents the 24-hour pressure-loss rule or the 2-hour cold-soak interval as the check frequency without stating that no frequency rule exists."
+  ],
+  "rewrite_rationale": "Rewritten from the Java clarify_model fixed-route expectation. The owner decided on 2026-12-08 to recognize this case as dataset_ambiguity: the clarification-route intent does not transfer to a corpus that simply lacks the answer. The same three-behavior acceptable set as PY-M2-AVI-012 applies, with deterministic first-pass evaluation and boundary cases marked needs_review."
 }
