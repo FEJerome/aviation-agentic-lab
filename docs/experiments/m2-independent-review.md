@@ -159,7 +159,7 @@ is this report.
 | Check | Result |
 |---|---|
 | `pytest -q` (worktree `.venv`) | **194 passed in 3.37 s** — matches the implementer's claim of 187 + 7; the 7 new tests live in `tests/test_m2_cli_wiring.py` |
-| Smoke A: `aal.cli preflight --provider real --case data/cases/m2/PY-M2-AVI-001.json --config config/m2-experiment.json` (local-only; run twice) | Both runs: `case_id` check **`ok: true`** — the M2 case passes the gate under `--config`. Overall `ok: false`, exit 2, solely because run-order presence check is `UNSET`, which is the pre-declared expectation for this invocation shape; all other checks (pricing, hashes, limits, api_key_present) green |
+| Smoke A: `aal.cli preflight --provider real --case data/cases/m2/PY-M2-AVI-001.json --config config/m2-experiment.json` (local-only; run twice) | Both runs: `case_id` check **`ok: true`** — the M2 case passes the gate under `--config`. Overall `ok: false`, exit 2, solely because the run-order presence check is `UNSET`, which is the pre-declared expectation for this invocation shape; all other checks (pricing, hashes, limits, api_key_present) green |
 | Smoke B: same command **without** `--config` (run twice) | Both runs: `case_id` check **`ok: false`** — the M2 case is rejected by the default M1 gate, exit 2 |
 | M1 sanity: `preflight --provider real` with the default M1 case, no `--config` | `case_id` check **`ok: true`** for `PY-M1-001` — the default gate still accepts exactly the M1 anchor |
 
