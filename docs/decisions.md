@@ -77,6 +77,7 @@ This log preserves confirmed decisions, their rationale, rejected alternatives, 
 **Decision:** Engineering canon lives in `aviation-agentic-lab`; private task orchestration lives in the separate planning system. Public repository documentation uses one canonical language: English.
 **Why:** This avoids temporary-document migration, mixed public/private state, and bilingual drift while keeping implementation sessions close to their code and specifications.
 **Revisit:** Only if the document map becomes too heavy for a new planning or implementation session to restore accurately.
+**Note (2026-12-09):** D017 adds a Chinese reader layer (`README.zh-CN.md`, `docs/guide.zh-CN.md`) alongside this decision. The canonical single source remains English; the Chinese files are labeled reader-layer translations and are updated in lockstep with the English canon. This D010 entry is otherwise unchanged.
 
 ## D011 — Local dependency mechanism for M1
 
@@ -131,3 +132,11 @@ This log preserves confirmed decisions, their rationale, rejected alternatives, 
 **Consequence:** The M1/M2 completion criteria in `docs/research-contract.md` and `docs/evaluation.md` are amended accordingly. The §4.4 maintainer-mastery capability goals are unchanged: the walkthrough and public defense still require the maintainer to defend the work without a script. The `executor_role: implementation` labeling of existing runs is unchanged.
 **Rejected:** Fully waiving the Understanding layer (the unchosen alternative).
 **Revisit:** Before the public walkthrough recording; the maintainer may voluntarily upgrade by executing a hands-on pair.
+
+## D017 — Bilingual reader layer, English canonical
+
+**Date:** 2026-12-09
+**Decision:** Add a Chinese reader layer consisting of `README.zh-CN.md` (a full Chinese rendering of the README) and `docs/guide.zh-CN.md` (a one-page Chinese tour: research question, core case stories, reproduction pointers, the nine metric groups, and limitations). The English documentation under `docs/` and the committed evidence remain the single canonical source; no Chinese copy of any canonical document is maintained.
+**Why:** The project needs to present to both English- and Chinese-reading audiences as a public repository, while maintaining two full documentation trees would invite drift. A thin, clearly labeled reader layer gives Chinese readers entry-level access without duplicating the canon.
+**Consequence:** Each Chinese file is labeled at the top that the English version is canonical, and both files cross-link to their English counterparts. Whenever the README or the reported numbers change, the Chinese layer is updated in the same commit. Numbers and conclusions in the reader layer must match the committed English reports exactly; the reader layer never introduces new figures.
+**Revisit:** If the README or headline results change materially, or if the reader layer begins drifting from the English canon.

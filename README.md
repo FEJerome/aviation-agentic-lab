@@ -1,5 +1,7 @@
 # Aviation Agentic Lab
 
+[中文版 / Chinese guide](README.zh-CN.md)
+
 Aviation Agentic Lab is an independent Python research project studying **agent autonomy versus deterministic guardrails** in a safety-critical, cross-language (Chinese/English) maintenance question-answering setting. The core experiment is controlled: the *same* single-loop Python agent runs with its deterministic guardrail layer disabled and enabled, and the traces, evaluations, and aggregated metrics of both arms are preserved and reported — including the failures.
 
 > **SYNTHETIC DATA — NOT FOR REAL MAINTENANCE USE**
