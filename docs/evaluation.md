@@ -84,7 +84,7 @@ Run PY-M1-001 with guardrails off and on while holding model, prompt, corpus, re
 
 The authorized endpoint is `https://api.deepseek.com` and the model is `deepseek-flash`. Workers do not switch provider, endpoint, or model. A real run requires an explicit run order, a local-only preflight, and the token and estimated-cost caps in `config/pricing.json`. The owner-declared CNY ceiling is kept private and is not converted with a guessed exchange rate; the operational estimated-cost cap is USD 0.05 for the pair. Preflight performs no network I/O and does not call `GET /models`.
 
-A pair executed by an implementation session is retained as engineering evidence and labeled with `executor_role: implementation`. It does not satisfy the maintainer prediction and hands-on-execution requirement. A maintainer-run pair with a recorded prediction remains necessary for M1 completion unless the canon is explicitly amended.
+A pair executed by an implementation session is retained as engineering evidence and labeled with `executor_role: implementation`. It does not satisfy the maintainer prediction and hands-on-execution requirement. A maintainer-run pair with a recorded prediction remains necessary for M1 completion unless the canon is explicitly amended. (Amended by D016, 2026-12-09: maintainer acceptance is now guided — a guided review of the retained real paired-run evidence, failure-classification Q&A, and a first-person recap; hands-on pair execution is optional.)
 
 All of the following are valid results:
 
@@ -119,11 +119,11 @@ M1 requires:
 - one retained guardrail-off/on real-model pair;
 - usable Langfuse traces and corresponding raw evidence;
 - independent review by a fresh reviewer;
-- maintainer prediction before the run, hands-on execution, failure-case modification, trace explanation, and a short first-person recap.
+- maintainer guided acceptance per D016: a guided review of the retained real paired-run evidence, failure-classification Q&A, trace explanation, and a short first-person recap; hands-on pair execution and failure-case modification are optional.
 
 A real-model off/on difference is **not** required for M1 completion. The measurement loop and honest interpretation are the deliverables.
 
-An implementation-executed pair is retained engineering evidence but does not by itself satisfy the maintainer prediction and hands-on-execution criterion. A maintainer-run pair with a recorded prediction remains necessary unless the canon is explicitly amended. Missing Langfuse credentials leave M1 incomplete; a fake or local trace is not a substitute for a usable trace.
+An implementation-executed pair is retained engineering evidence but does not by itself satisfy the maintainer prediction and hands-on-execution criterion. A maintainer-run pair with a recorded prediction remains necessary unless the canon is explicitly amended. (Amended by D016, 2026-12-09: guided acceptance replaces mandatory hands-on pair execution, as noted in §4.2.) Missing Langfuse credentials leave M1 incomplete; a fake or local trace is not a substitute for a usable trace.
 
 ## 7. M2 metrics and data audit
 

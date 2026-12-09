@@ -122,3 +122,12 @@ This log preserves confirmed decisions, their rationale, rejected alternatives, 
 **Rejected:** Expanding each Beijing holiday into UTC date pairs (ambiguous at the edges and error-prone to maintain), pasting Beijing dates into a UTC comparison, or adding a timezone-database dependency for a single fixed-offset zone.
 **Consequence:** Real preflight passes with a verified calendar; an unverified or year-mismatched calendar blocks pricing resolution. The earlier review snapshot (`docs/experiments/m1-independent-review.md` §1) records the pre-rework configuration hashes.
 **Revisit:** When the 2027 holiday notice is published, when the provider changes its peak-window timezone definition, or when the calendar source URL changes.
+
+## D016 — Guided maintainer acceptance
+
+**Date:** 2026-12-09
+**Decision:** Maintainer understanding acceptance is a guided review of the retained real paired-run evidence, failure-classification Q&A against that evidence, and a first-person recap. Hands-on maintainer execution of a real pair is no longer a completion requirement; it is optional.
+**Why:** The owner's time budget does not accommodate mandatory hands-on pair execution. The retained implementation-executed pairs and the 54 recorded M2 runs already provide sufficient real evidence, and the understanding evidence is preserved in guided Q&A form rather than the Understanding layer being dropped.
+**Consequence:** The M1/M2 completion criteria in `docs/research-contract.md` and `docs/evaluation.md` are amended accordingly. The §4.4 maintainer-mastery capability goals are unchanged: the walkthrough and public defense still require the maintainer to defend the work without a script. The `executor_role: implementation` labeling of existing runs is unchanged.
+**Rejected:** Fully waiving the Understanding layer (the unchosen alternative).
+**Revisit:** Before the public walkthrough recording; the maintainer may voluntarily upgrade by executing a hands-on pair.

@@ -126,7 +126,7 @@ No milestone automatically authorizes the next one.
 | Engineering | Clean-environment reproduction; justified dependencies; offline tests separated from real-model runs; guardrail switch changes only guardrail enforcement; traces and raw outputs are correlated; failures are not silently green; no credentials in the repository or public traces |
 | Research | Metrics and expectations precede full runs; paired conditions; stochastic effects acknowledged; raw failures and judge disagreements preserved; false refusals and costs reported alongside benefits; no broad claims from a tiny sample |
 | Public | Clear architecture, reproduction steps, synthetic-data notice, evaluation report, safety limitations, and license decision before publication; no private orchestration, credentials, internal personas, or personal application strategy |
-| Understanding | Maintainer predicts behavior, runs both modes, changes or adds a failure case, explains traces and counterexamples, and completes the walkthrough without relying on a generated script |
+| Understanding | Maintainer predicts behavior, reviews retained real paired-run evidence in a guided trace walkthrough, answers failure-classification questions and explains counterexamples, and completes the walkthrough without relying on a generated script; hands-on pair execution and failure-case modification are optional (D016) |
 
 ## 8. Maintainer participation model
 
@@ -137,8 +137,8 @@ The planning role challenges design intuition, presents alternatives and costs, 
 Each milestone includes a short understanding check:
 
 1. Explain the data flow through a small set of key files.
-2. Run the system or change a switch/failure case.
-3. Predict before observing the output and trace.
+2. Review a retained run through a guided trace walkthrough; running the system or changing a switch/failure case is optional (D016).
+3. Predict behavior and answer failure-classification questions during the guided review of the retained output and trace.
 4. Explain why the design exists and what happens without it.
 5. Leave a short first-person recap for the eventual walkthrough.
 

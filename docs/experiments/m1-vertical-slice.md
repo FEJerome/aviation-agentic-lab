@@ -237,6 +237,9 @@ PYTHONPATH=src python -m aal.cli export-pair \
    canon is explicitly amended. The 2026-12-01 implementation-executed pair is
    engineering evidence and does not alone complete M1; its on-run also failed
    at the step cap, so it provides no guardrail-difference observation.
+   (Amended by D016, 2026-12-09: guided acceptance — a guided review of the
+   retained real paired-run evidence, failure-classification Q&A, and a
+   first-person recap replaces mandatory hands-on pair execution.)
 5. Independent review by a fresh reviewer, including an independent rerun of
    the 2026-12-01 evidence.
 6. All real run records, failures, and negative results retained and sanitized;
