@@ -86,6 +86,7 @@ The honest negative results, stated plainly:
 | [Decision log](docs/decisions.md) | Confirmed technical decisions, rejected alternatives, consequences, and revisit triggers |
 | [Reproduction guide](docs/reproduction.md) | Clean-environment reproduction SOP with verified outputs, authorization boundaries, and known limitations |
 | [M1 report](docs/experiments/m1-vertical-slice.md) · [M2 report](docs/experiments/m2-controlled-experiments.md) | Milestone evidence, failure analysis, and limitations; independent reviews alongside each |
+| [Video walkthrough script](docs/walkthrough-script.md) · [中文稿](docs/walkthrough-script.zh-CN.md) | 5-minute facecam + screenshare recording script; English canonical |
 | [Project collaboration rules](CLAUDE.md) | Stable rules for implementation, testing, documentation, Git, and public safety |
 
 ## Scope and safety

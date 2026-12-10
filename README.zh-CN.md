@@ -88,6 +88,7 @@ fake provider 是确定性的脚本播放器——没有模型、没有网络、
 | [复现指南](docs/reproduction.md) | 干净环境复现 SOP，含已验证输出、授权边界与已知局限 |
 | [M1 报告](docs/experiments/m1-vertical-slice.md) · [M2 报告](docs/experiments/m2-controlled-experiments.md) | 里程碑证据、失败分析与局限；各自附有独立评审 |
 | [一页式中文导览](docs/guide.zh-CN.md) | 研究问题、核心故事与九项指标的中文速览（英文报告为正典） |
+| [视频逐字稿](docs/walkthrough-script.zh-CN.md)（[英文正典](docs/walkthrough-script.md)） | 5 分钟 facecam＋screenshare 录制逐字稿，含分段画面提示 |
 | [项目协作规则](CLAUDE.md) | 实现、测试、文档、Git 与公共安全的稳定规则 |
 
 ## 范围与安全
