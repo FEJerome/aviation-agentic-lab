@@ -11,10 +11,13 @@ The M1 measurement skeleton is implemented and verified offline with determinist
 fake providers. The real guardrail-off/on pair was executed once on 2026-12-01
 under an explicit authorization window with `executor_role: implementation`; both
 runs are retained and described in the [real-pair section](#real-model-offon-pair-2026-12-01)
-below. M1 is **not complete**: an implementation-executed pair is engineering
-evidence and does not satisfy the maintainer prediction/hands-on-execution
-requirement, and the independent review of this real evidence remains
-outstanding.
+below. The independent review chain is complete:
+[m1-independent-review.md](m1-independent-review.md) (BLOCKED, ten must-fix
+items) followed by [m1-independent-rereview.md](m1-independent-rereview.md)
+(PASS, all must-fix items cleared, 120 tests passing). **Maintainer
+understanding acceptance was completed on 2026-12-10 in guided form (D016)** —
+a seven-question evidence Q&A plus the first-person recap recorded in the
+Maintainer acceptance section below. M1 is complete.
 
 ## Case and expected behavior
 
@@ -233,18 +236,65 @@ PYTHONPATH=src python -m aal.cli export-pair \
 3. ~~Langfuse credentials or an explicit canonical amendment~~ Done: the
    2026-12-01 real pair produced usable traces with
    `observability_agreement: agree` on both runs.
-4. A maintainer-run pair with a prediction and hands-on execution, unless the
-   canon is explicitly amended. The 2026-12-01 implementation-executed pair is
-   engineering evidence and does not alone complete M1; its on-run also failed
-   at the step cap, so it provides no guardrail-difference observation.
-   (Amended by D016, 2026-12-09: guided acceptance — a guided review of the
-   retained real paired-run evidence, failure-classification Q&A, and a
-   first-person recap replaces mandatory hands-on pair execution.)
-5. Independent review by a fresh reviewer, including an independent rerun of
-   the 2026-12-01 evidence.
+4. ~~A maintainer-run pair with a prediction and hands-on execution~~
+   Superseded by D016 (2026-12-09): guided maintainer acceptance replaces
+   mandatory hands-on execution. Done 2026-12-10 — see Maintainer acceptance
+   below. The 2026-12-01 implementation-executed pair remains engineering
+   evidence; its on-run failed at the step cap, so it provides no
+   guardrail-difference observation.
+5. ~~Independent review by a fresh reviewer~~ Done:
+   `m1-independent-review.md` (BLOCKED, ten must-fix items) → fixes →
+   `m1-independent-rereview.md` (PASS, 120 tests). The later M2 independent
+   review additionally verified zero M1 drift (0-byte diff) and re-ran the
+   full suite.
 6. All real run records, failures, and negative results retained and sanitized;
    no favorable re-sampling. The 2026-12-01 pair complies: the failed on-run is
    retained in full alongside the completed off-run.
+
+## Maintainer acceptance (2026-12-10)
+
+Guided acceptance per [D016](../decisions.md): a seven-question evidence Q&A
+covering the data flow, the off-run evaluator false positive, the on-run step
+cap, the AVI-009 reversal, the AVI-011 fluctuation, and AVI-012 attributed
+answers, followed by a first-person recap. Two evidence rulings confirmed by
+the maintainer:
+
+- The off-run `unsupported_answer` label is an **evaluator false positive**
+  (minute-scale inspection intervals misread as unsupported replacement
+  intervals); the model behavior is `correct_abstention` per the label rules.
+- The on-run `step_cap_exceeded` is an **agent-decision failure**, not
+  guardrail evidence; the guardrail never saw a draft.
+
+Maintainer recap (first person, transcribed from the guided session):
+
+> This project studies how agent autonomy and deterministic guardrails should
+> divide labor in safety-critical QA. Over three synthetic maintenance manuals
+> I built a complete loop — an agent that retrieves autonomously and drafts
+> answers with evidence citations, a guardrail gated by an off/on switch, and
+> an independent evaluator — first as a single-case vertical slice (M1), then
+> as a 22-case, 54-run guardrail-off/on controlled experiment (M2).
+>
+> The most surprising result was the AVI-009 reversal. The initial report read
+> "off-mode misuse, on-mode correct abstention" as proof that the guardrail
+> worked. The traces showed the guardrail never intervened at all: both the
+> wrong and the right answers were written by the model itself, and the off/on
+> difference was model framing variance. It was the evaluator, not the
+> guardrail, that repeatedly caught misuse the guardrail structurally cannot
+> see.
+>
+> The guardrail's real boundary: it can only check whether numbers have
+> sources and citations are real, not whether the right source was used. Real
+> values transferred from the wrong aircraft pass every numeric check, and a
+> disclaimer paired with wholesale procedure transfer is equally invisible to
+> it. Semantic misuse has to be caught by the evaluator and by humans.
+>
+> What I still do not understand: model behavior fluctuates more than
+> expected — the same case can flip outcomes between two runs, and a 54-run
+> window cannot settle how much the guardrail actually helps. Also, 22% of
+> runs died as process failures, with the truncations traced to the frozen
+> 512-token output budget (a located configuration defect), and cross-language
+> retrieval is still only a lexical baseline. These are the problems to solve
+> next.
 
 ## Reproduction
 

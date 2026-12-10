@@ -20,6 +20,8 @@ manifest `export-hashes-sha256.txt`; the aggregated metrics artifact is
 produced by `m2-metrics-v1` directly from those exported run records.
 Negative results, process failures, evaluator limits, and configuration
 defects are reported as observed. No composite score is computed anywhere.
+Maintainer understanding acceptance was completed on 2026-12-10 in guided
+form (D016); see the Maintainer acceptance section below.
 
 ## Case set
 
@@ -644,6 +646,27 @@ flag and the pre-registered risk stand for future windows.
   correct abstention is the comparable behavioral observation.
 - The case set is small (22) and synthetic; it supports mechanism analysis,
   not statistical superiority claims.
+
+## Maintainer acceptance (2026-12-10)
+
+Guided acceptance per [D016](../decisions.md): a seven-question evidence Q&A
+over the M1 pair and this window, followed by a first-person recap. The
+recap itself is recorded verbatim (single source) in the M1 report's
+[Maintainer acceptance section](m1-vertical-slice.md#maintainer-acceptance-2026-12-10).
+Two evidence rulings confirmed by the maintainer for this window:
+
+- **AVI-009**: the off/on difference is model framing variance, not a
+  guardrail effect — guardrail `action=pass` with zero interventions in every
+  run, final response identical to the draft, and the n2 off run shows the
+  same self-scoping language. The evaluator, not the guardrail, caught the
+  wrong-aircraft misuse; the same misuse would have passed the guardrail
+  even in on mode, because the transferred values are corpus-supported.
+- **AVI-011**: fluctuation only. The n1-on misuse is the window's sole
+  guardrail false negative (caught by the evaluator); with n2 on correct and
+  no evaluable off runs, neither an effectiveness nor an ineffectiveness
+  claim is supported. The off-side truncations were traced to the frozen
+  512-token output budget, upstream of the guardrail — off mode removes the
+  post-draft check, not the generation budgets.
 
 ## Reproduction
 
