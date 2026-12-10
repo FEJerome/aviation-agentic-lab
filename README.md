@@ -101,4 +101,4 @@ This is a **CLI-first research repository**, not a product: contributions that a
 
 ## License
 
-*License to be confirmed by the project owner before public release. Until a LICENSE file lands, no reuse rights are granted.*
+The project code and original documentation are released under the [MIT License](LICENSE). The synthetic corpus under `data/corpus/` is copied from the upstream Aviation Maintenance Assistant repository and remains under its own MIT license — see [NOTICE](NOTICE) and [data/corpus/PROVENANCE.md](data/corpus/PROVENANCE.md).

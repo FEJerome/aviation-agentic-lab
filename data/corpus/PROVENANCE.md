@@ -43,3 +43,10 @@ the retrieval and evaluation tests.
 Each document retains its original first-line synthetic-data warning. The
 warning must remain attached to the document and to any derived experiment
 material that quotes it.
+
+## Project license relationship
+
+The repository-root LICENSE (MIT) covers the project code and original
+documentation; the copied files in this directory remain under the upstream
+MIT license reproduced in `LICENSE` here. See the root `NOTICE` for the
+two-way pointer.

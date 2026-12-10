@@ -1,0 +1,10 @@
+Aviation Agentic Lab
+Copyright (c) 2026 Ma Haoyu (FEJerome)
+
+The repository-root LICENSE (MIT) covers the project code and original
+documentation.
+
+The copied samples under data/corpus/ are additionally subject to the upstream
+MIT license of the Aviation Maintenance Assistant project; their origin,
+pinned commit, and copyright are recorded in data/corpus/PROVENANCE.md, and
+the upstream license text is reproduced in data/corpus/LICENSE.

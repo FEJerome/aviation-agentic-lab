@@ -103,4 +103,4 @@ fake provider 是确定性的脚本播放器——没有模型、没有网络、
 
 ## 许可证
 
-*许可证待项目所有者在公开发布前确认。在 LICENSE 文件落地之前，不授予任何复用权利。*
+项目代码与原创文档以 [MIT 许可证](LICENSE) 发布。`data/corpus/` 下的合成语料复制自上游 Aviation Maintenance Assistant 仓库，仍受上游 MIT 许可证约束——见 [NOTICE](NOTICE) 与 [data/corpus/PROVENANCE.md](data/corpus/PROVENANCE.md)。
