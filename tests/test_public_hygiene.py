@@ -52,8 +52,8 @@ def test_experiment_report_exists_and_is_labeled(repo_root: Path) -> None:
     assert report.is_file()
     text = report.read_text(encoding="utf-8")
     assert "SYNTHETIC SAMPLE — NOT FOR REAL MAINTENANCE USE" in text
-    assert "not complete" in text.lower()
-    assert "pending" in text.lower()
+    assert "m1 is complete" in text.lower()
+    assert "maintainer acceptance" in text.lower()
     assert _scan(report) == []
 
 
